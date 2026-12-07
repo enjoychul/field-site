@@ -6,6 +6,7 @@ cat: m
 episode: 1
 date: 2026-11-30
 summary: RS-485 sends data as the difference between two wires, so it shrugs off noise. But every device sits on a slightly different ground, and if that offset exceeds the transceiver's range the link drops. On site, wire GND too.
+video: https://www.youtube.com/shorts/K4SypeHQ3M8
 links: [ab-swap, termination, daisy-chain, baud-8n1, modbus-40001]
 ---
 

@@ -6,6 +6,7 @@ cat: m
 episode: 11
 date: 2026-12-02
 summary: 485는 이더넷이 아니다. 판넬에서 장비마다 따로 빼는 별 모양(스타)이 아니라, 한 줄로 쭉 빨랫줄처럼 단자에서 단자로 잇는다. 가지는 짧게, 종단은 양 끝.
+video: https://www.youtube.com/shorts/_1e4aiiN3dA
 links: [rs485-basics, termination]
 ---
 

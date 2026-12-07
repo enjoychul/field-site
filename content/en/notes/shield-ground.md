@@ -6,6 +6,7 @@ cat: s
 episode: 7
 date: 2026-12-01
 summary: When the sensor supply and the PLC are grounded at different points, the voltage difference between those grounds shows up as jumps in the reading. Bring grounds to one point and ground the shield at one end, usually the panel.
+video: https://www.youtube.com/shorts/S2Hw-A2q9lk
 links: [sensor-output, rs485-basics, do-sensor]
 ---
 

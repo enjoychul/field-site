@@ -6,6 +6,7 @@ cat: m
 episode: 10
 date: 2026-12-03
 summary: Matching the baud rate is not enough. Data bits, parity and stop bits (8N1) must match as a set. The longer the run, the lower the speed; if that still fails, add a repeater.
+video: https://www.youtube.com/shorts/9AUIzQznBzY
 links: [rs485-basics, tool-485-check, modbus-40001]
 ---
 

@@ -6,6 +6,7 @@ cat: m
 episode: 6
 date: 2026-12-02
 summary: Swapping A and B normally burns nothing. The bits just invert and communication fails. Vendors even label A/B the opposite way, so the field habit is simple — if it won't talk, swap them and try.
+video: https://www.youtube.com/shorts/J_QnzFk5L1E
 links: [rs485-basics, tool-485-check]
 ---
 

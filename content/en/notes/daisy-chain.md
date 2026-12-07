@@ -6,6 +6,7 @@ cat: m
 episode: 11
 date: 2026-12-02
 summary: RS-485 is not Ethernet. Don't run a separate cable from the panel to every device (star). Run one line terminal to terminal, like a clothesline. Keep stubs short and terminate both ends.
+video: https://www.youtube.com/shorts/_1e4aiiN3dA
 links: [rs485-basics, termination]
 ---
 

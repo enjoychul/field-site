@@ -6,6 +6,7 @@ cat: m
 episode: 1
 date: 2026-11-30
 summary: 485는 두 선의 차이로 신호를 보내 노이즈에 강하다. 그래도 장비마다 바닥 전압(GND)이 달라 칩 허용 범위를 넘으면 끊긴다. 현장에선 GND까지 같이 잇는다.
+video: https://www.youtube.com/shorts/K4SypeHQ3M8
 links: [ab-swap, termination, daisy-chain, baud-8n1, modbus-40001]
 ---
 

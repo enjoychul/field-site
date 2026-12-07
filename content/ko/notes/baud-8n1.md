@@ -6,6 +6,7 @@ cat: m
 episode: 10
 date: 2026-12-03
 summary: 속도만 맞추면 안 된다. 데이터 비트, 패리티, 정지 비트(8N1)까지 세트로 맞춰야 한다. 멀리 보낼수록 속도를 낮추고, 그래도 안 되면 리피터.
+video: https://www.youtube.com/shorts/9AUIzQznBzY
 links: [rs485-basics, tool-485-check, modbus-40001]
 ---
 

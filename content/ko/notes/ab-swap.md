@@ -6,6 +6,7 @@ cat: m
 episode: 6
 date: 2026-12-02
 summary: A와 B를 바꿔 꽂아도 보통 장비는 타지 않는다. 0과 1이 뒤집혀 통신만 안 될 뿐. 회사마다 A/B 표시가 반대인 경우도 있어서, 안 되면 일단 바꿔 꽂아 보는 게 현장 국룰.
+video: https://www.youtube.com/shorts/J_QnzFk5L1E
 links: [rs485-basics, tool-485-check]
 ---
 

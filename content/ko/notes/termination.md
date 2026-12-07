@@ -6,6 +6,7 @@ cat: m
 episode: 5
 date: 2026-12-01
 summary: 일부 장비만 안 되면 주소 중복, 버스 전체가 흔들리면 중간에 켜진 종단저항. 종단저항은 맨 끝 두 개만, 점검은 저항 먼저 주소는 그다음.
+video: https://www.youtube.com/shorts/osqp5Ib6WZU
 links: [rs485-basics, daisy-chain, tool-485-check]
 ---
 
