@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RS-485 통신 안 될 때 점검표 · 현장맨 김폭기</title>
+<meta name="description" content="485 통신이 안 될 때 현장에서 보는 순서대로 정리한 체크리스트. 하나씩 체크하면 남은 항목과 다음에 볼 것을 알려 줍니다.">
+<link rel="canonical" href="https://field.naturewide.co.kr/tools/rs485-check/"><link rel="alternate" hreflang="ko" href="https://field.naturewide.co.kr/tools/rs485-check/"><link rel="alternate" hreflang="en" href="https://field.naturewide.co.kr/en/tools/rs485-check/"><link rel="alternate" hreflang="x-default" href="https://field.naturewide.co.kr/en/tools/rs485-check/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="현장맨 김폭기"><meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="RS-485 통신 안 될 때 점검표 · 현장맨 김폭기"><meta property="og:description" content="485 통신이 안 될 때 현장에서 보는 순서대로 정리한 체크리스트. 하나씩 체크하면 남은 항목과 다음에 볼 것을 알려 줍니다."><meta property="og:url" content="https://field.naturewide.co.kr/tools/rs485-check/">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0a111d">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.20/400.css">
+<link rel="stylesheet" href="/assets/site.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "RS-485 통신 안 될 때 점검표", "description": "485 통신이 안 될 때 현장에서 보는 순서대로 정리한 체크리스트. 하나씩 체크하면 남은 항목과 다음에 볼 것을 알려 줍니다.", "url": "https://field.naturewide.co.kr/tools/rs485-check/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "Naturewide", "url": "https://naturewide.co.kr"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "현장맨 김폭기", "item": "https://field.naturewide.co.kr/"}, {"@type": "ListItem", "position": 2, "name": "무료 도구", "item": "https://field.naturewide.co.kr/#tools"}, {"@type": "ListItem", "position": 3, "name": "RS-485 통신 안 될 때 점검표", "item": "https://field.naturewide.co.kr/tools/rs485-check/"}]}</script>
+</head><body>
+<header class="top"><div class="topin">
+<a class="brand" href="/"><span class="led"></span>현장맨 김폭기</a>
+<nav class="tabs"><a href="/#notes">고장 노트</a><a href="/#tools">무료 도구</a><a href="https://www.youtube.com/@">YouTube</a><a href="#">전자책</a><a class="lang" href="/en/tools/rs485-check/" hreflang="en">English</a><a class="cta" href="/contact/">현장 문의</a></nav>
+<button class="menu" type="button" aria-label="menu" aria-expanded="false">☰</button></div></header>
+<div class="page">
+<aside class="left">
+<div class="ts"><label for="ts" class="sr">사이트 검색</label><input id="ts" type="search" placeholder="검색 (예: 22억)" autocomplete="off"><div id="tsr" class="tsr" hidden></div></div>
+<nav class="exp"><details open class="cat" style="--c:#1f47b8"><summary><svg class="ic" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h3l2-4 2 8 2-4h3"/></svg><span class="cn">485·Modbus</span><span class="n">7<small>/7</small></span></summary><div class="bar"><i style="width:100%"></i></div><ul><li><a href="/notes/ab-swap/"><span class="nd"></span>A/B 반대로 꽂기</a></li><li><a href="/notes/baud-8n1/"><span class="nd"></span>통신 속도 8N1</a></li><li><a href="/notes/daisy-chain/"><span class="nd"></span>데이지체인</a></li><li><a href="/notes/modbus-40001/"><span class="nd"></span>40001 번지</a></li><li><a href="/notes/rs485-basics/"><span class="nd"></span>485 기초</a></li><li><a href="/notes/termination/"><span class="nd"></span>종단저항</a></li><li><a href="/notes/word-swap/"><span class="nd"></span>워드 스왑</a></li></ul></details><details open class="cat" style="--c:#17805a"><summary><svg class="ic" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="2.5"/><path d="M3.5 3.5a6.4 6.4 0 0 0 0 9M12.5 3.5a6.4 6.4 0 0 1 0 9"/></svg><span class="cn">센서·현장</span><span class="n">3<small>/3</small></span></summary><div class="bar"><i style="width:100%"></i></div><ul><li><a href="/notes/do-sensor/"><span class="nd"></span>폭기조 DO 센서</a></li><li><a href="/notes/sensor-output/"><span class="nd"></span>센서 출력 타입</a></li><li><a href="/notes/shield-ground/"><span class="nd"></span>센서값 튐·실드 접지</a></li></ul></details><details open class="cat" style="--c:#9b2318"><summary><svg class="ic" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="8" height="8" rx="1"/><path d="M6 2v2M10 2v2M6 12v2M10 12v2M2 6h2M2 10h2M12 6h2M12 10h2"/></svg><span class="cn">전원부·PCB</span><span class="n">4<small>/4</small></span></summary><div class="bar"><i style="width:100%"></i></div><ul><li><a href="/notes/pcb-boot-cap/"><span class="nd"></span>BOOT 커패시터</a></li><li><a href="/notes/pcb-cheap-diode/"><span class="nd"></span>싼 다이오드 핀 반대</a></li><li><a href="/notes/pcb-dc-bias/"><span class="nd"></span>22µF가 12µF?</a></li><li><a href="/notes/pcb-tvs-rating/"><span class="nd"></span>TVS와 커패시터 정격</a></li></ul></details><details open class="cat here" style="--c:#b07a00"><summary><svg class="ic" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 2.5a3 3 0 0 0-3.8 3.8L2.5 10.5l3 3 4.2-4.2a3 3 0 0 0 3.8-3.8l-2 2-1.5-.5-.5-1.5z"/></svg><span class="cn">무료 도구</span><span class="n">4<small>/4</small></span></summary><div class="bar"><i style="width:100%"></i></div><ul><li><a href="/tools/4-20ma/"><span class="nd"></span>4-20mA 환산기</a></li><li><a href="/tools/rs485-check/" class=cur><span class="nd"></span>485 점검표</a></li><li><a href="/tools/modbus-address/"><span class="nd"></span>번지 변환기</a></li><li><a href="/tools/modbus-float/"><span class="nd"></span>Float 변환기</a></li></ul></details><details open class="cat" style="--c:#5b4fc4"><summary><svg class="ic" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h4a2 2 0 0 1 2 2v8a1.5 1.5 0 0 0-1.5-1.5H3zM13 3H9.5"/><path d="M13 3v8.5H9"/></svg><span class="cn">전자책·문의</span><span class="n">2<small>/2</small></span></summary><div class="bar"><i style="width:100%"></i></div><ul><li><a href="#"><span class="nd"></span>전자책</a></li><li><a href="/contact/"><span class="nd"></span>현장 문의</a></li></ul></details>
+</nav>
+</aside>
+<main class="center"><article class="doc">
+<p class="crumbs"><a href="/">현장맨 김폭기</a> › <span>무료 도구</span></p>
+<h1>RS-485 통신 안 될 때 점검표</h1>
+<a class="shorts" href="https://www.youtube.com/@"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="#ff0033"/><path d="M10 8.5v7l6-3.5z" fill="#fff"/></svg><span class="sl">쇼츠 보기 · YouTube</span><span class="se">1편</span><span class="st">RS-485 기초 — A, B 두 선이면 된다면서 GND 단자는 왜 있을까</span></a>
+<p class="lede">485 통신이 안 될 때 현장에서 보는 순서대로 정리한 체크리스트. 하나씩 체크하면 남은 항목과 다음에 볼 것을 알려 줍니다.</p>
+<div class="tool" id="chk">
+  <p class="muted">증상에 맞는 항목부터 위에서 아래로 체크하세요. 체크 상태는 이 브라우저 안에서만 쓰입니다.</p>
+  <ol class="chk"></ol>
+  <div class="row"><button type="button" id="c-reset">처음부터 다시</button></div>
+  <dl class="out">
+    <div><dt>확인 완료</dt><dd id="c-n">0</dd></div>
+    <div><dt>다음에 볼 것</dt><dd id="c-next" style="font-size:15px">—</dd></div>
+  </dl>
+</div>
+
+<script>
+(()=>{
+const L=[
+ ['전원과 통신 LED','장비 전원이 들어와 있고, 질문을 보낼 때 TX/RX LED가 깜빡이는지',''],
+ ['주소','장비 주소가 설정값과 같고, 같은 버스에 겹치는 주소가 없는지','notes/termination/'],
+ ['속도 + 8N1','속도·데이터 비트·패리티·정지 비트 네 개가 양쪽 모두 같은지','notes/baud-8n1/'],
+ ['A/B 극성','A·B를 바꿔 꽂아 봤는지 (안 탄다)','notes/ab-swap/'],
+ ['GND 연결','A·B만이 아니라 GND(신호 공통)까지 이어져 있는지','notes/rs485-basics/'],
+ ['종단저항','맨 끝 두 곳만 켜져 있는지 · 전원 끄고 A–B 약 60Ω','notes/termination/'],
+ ['배선 모양','별 모양이 아니라 한 줄(데이지체인)인지 · 가지는 짧게','notes/daisy-chain/'],
+ ['번지 한 칸','40001을 0번으로 읽는지 · 한 칸 앞뒤로 읽어 봤는지','notes/modbus-40001/'],
+ ['거리와 노이즈','길면 속도를 9600으로 · 동력선과 떨어져 있는지','notes/baud-8n1/']
+];
+const R=(document.querySelector('link[href*="site.css"]').getAttribute('href')||'/assets/site.css').replace(/assets\/site\.css.*$/,''), LC=document.documentElement.dataset.local==='1';
+const ol=document.querySelector('#chk ol'), $=id=>document.getElementById(id);
+ol.innerHTML=L.map((x,i)=>'<li><label><input type="checkbox" data-i="'+i+'"> <b>'+x[0]+'</b> — '+x[1]+'</label>'+(x[2]?' <a href="'+R+x[2]+(LC?'index.html':'')+'">설명</a>':'')+'</li>').join('');
+const box=[...ol.querySelectorAll('input')];
+function run(){
+  const n=box.filter(b=>b.checked).length; $('c-n').textContent=n+' / '+L.length;
+  const i=box.findIndex(b=>!b.checked);
+  $('c-next').textContent=i<0?'다 봤는데도 안 되면 다른 장비(PC 컨버터)로 1:1 연결해 장비 자체를 확인':L[i][0];
+}
+box.forEach(b=>b.addEventListener('change',run));
+$('c-reset').onclick=()=>{box.forEach(b=>b.checked=false);run();};
+run();
+})();
+</script>
+
+<h2 id="s1">순서의 이유</h2>
+<ul>
+<li><strong>전원·LED → 설정(주소·속도·8N1) → 배선(A/B·GND·종단·모양) → 데이터(번지)</strong> 순서입니다. 손 안 대고 볼 수 있는 것부터 봅니다.</li>
+<li>특정 장비만 안 되면 <strong>주소·설정</strong>, 버스 전체가 흔들리면 <strong>종단저항·배선</strong> 쪽을 먼저 봅니다.</li>
+<li>링크가 걸린 항목은 각각의 노트에서 이유를 설명합니다.</li>
+</ul>
+<aside class="rel"><h2>연결된 항목</h2><div><a class="chip" href="/notes/rs485-basics/"><span class='dot' style='background:#1f47b8'></span>RS-485 기초 — A, B 두 선이면 된다면서 GND 단자는 왜 있을까</a><a class="chip" href="/notes/termination/"><span class='dot' style='background:#1f47b8'></span>장비 하나 더 달았더니 전체가 먹통 — 종단저항과 주소</a><a class="chip" href="/notes/ab-swap/"><span class='dot' style='background:#1f47b8'></span>A, B 바꿔 꽂았는데 고장 난 거예요?</a><a class="chip" href="/notes/baud-8n1/"><span class='dot' style='background:#1f47b8'></span>속도 9600 맞췄는데 왜 안 돼요 — 8N1과 통신 거리</a><a class="chip" href="/notes/daisy-chain/"><span class='dot' style='background:#1f47b8'></span>따로따로 선 뺐는데 안 돼요 — 데이지체인 vs 스타</a><a class="chip" href="/notes/modbus-40001/"><span class='dot' style='background:#1f47b8'></span>매뉴얼엔 40001인데 프로그램엔 0번?</a></div></aside>
+</article><section class="band"><div><h2>현장에서 막혔나요?</h2><p>485·Modbus 통신, 센서 연결, STM32 보드·펌웨어, 모니터링(InfluxDB·Grafana) 구축까지 직접 해결합니다.</p></div>
+<div class="bandbtn"><a class="btn" href="/contact/">현장 문의</a><a class="btn line" href="#">전자책 보기</a></div></section></main>
+<aside class="right"><section class="panel hud lg"><h3>연결 지도</h3><div class="lgraph" data-focus="tool-485-check"></div></section><section class="panel yt"><h3><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="#ff0033"/><path d="M10 8.5v7l6-3.5z" fill="#fff"/></svg><span>쇼츠 바로가기</span></h3><ul><li><a href="https://www.youtube.com/@"><span class="th"><img src="/assets/img/shorts/ep16.jpg" alt="" loading="lazy" width="72" height="128"><i class="pl"></i></span><span class="tx"><span class="hd"><b>16편</b>BOOT 커패시터</span><span class="ti">100nF 하나 빠지면 PCB가 꽝 — BOOT 커패시터</span></span></a></li><li><a href="https://www.youtube.com/@"><span class="th"><img src="/assets/img/shorts/ep15.jpg" alt="" loading="lazy" width="72" height="128"><i class="pl"></i></span><span class="tx"><span class="hd"><b>15편</b>센서 출력 타입</span><span class="ti">센서 출력이 세 종류? — 4-20mA, 0-5V, RS-485</span></span></a></li><li><a href="https://www.youtube.com/@"><span class="th"><img src="/assets/img/shorts/ep14.jpg" alt="" loading="lazy" width="72" height="128"><i class="pl"></i></span><span class="tx"><span class="hd"><b>14편</b>워드 스왑</span><span class="ti">적산 유량 10만인데 22억이 찍힌다</span></span></a></li><li><a href="https://www.youtube.com/@"><span class="th"><img src="/assets/img/shorts/ep13.jpg" alt="" loading="lazy" width="72" height="128"><i class="pl"></i></span><span class="tx"><span class="hd"><b>13편</b>40001 번지</span><span class="ti">매뉴얼엔 40001인데 프로그램엔 0번?</span></span></a></li><li><a href="https://www.youtube.com/@"><span class="th"><img src="/assets/img/shorts/ep11.jpg" alt="" loading="lazy" width="72" height="128"><i class="pl"></i></span><span class="tx"><span class="hd"><b>11편</b>데이지체인</span><span class="ti">따로따로 선 뺐는데 안 돼요 — 데이지체인 vs 스타</span></span></a></li><li><a href="https://www.youtube.com/@"><span class="th"><img src="/assets/img/shorts/ep10.jpg" alt="" loading="lazy" width="72" height="128"><i class="pl"></i></span><span class="tx"><span class="hd"><b>10편</b>통신 속도 8N1</span><span class="ti">속도 9600 맞췄는데 왜 안 돼요 — 8N1과 통신 거리</span></span></a></li></ul><a class="more" href="https://www.youtube.com/@">채널 전체 보기 →</a></section>
+
+<section class="panel book"><h3>전자책</h3><p class="bt">「AI와 함께, 산업용 보드를 혼자 만들다」</p><p class="sm">STM32H743 산업용 보드를 AI와 함께 설계한 전 과정</p><a class="btn" href="#">전자책 보기</a></section>
+<section class="panel"><h3>현장 문의</h3><p class="sm">485·Modbus·센서·STM32 현장 문제를 직접 해결합니다.</p><a class="btn line" href="/contact/">현장 문의</a></section><section class="panel"><h3>이 글을 참조하는 노트</h3><ul class="back"><li><a href="/notes/ab-swap/">A, B 바꿔 꽂았는데 고장 난 거예요?</a></li><li><a href="/notes/baud-8n1/">속도 9600 맞췄는데 왜 안 돼요 — 8N1과 통신 거리</a></li><li><a href="/notes/termination/">장비 하나 더 달았더니 전체가 먹통 — 종단저항과 주소</a></li></ul></section></aside>
+</div>
+<footer class="foot"><span>현장맨 김폭기 · Naturewide</span><span><a href="mailto:enjoychul@naver.com">enjoychul@naver.com</a></span></footer>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.8.5/dist/d3.min.js"></script>
+<script src="/assets/graph.js"></script>
+<script src="/assets/search.js"></script>
+</body></html>
