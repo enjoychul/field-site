@@ -23,7 +23,7 @@ lang:
     tagline: 현장에서 실제로 터진 고장과, 고친 방법
     author: 현장맨 김폭기
     search: 사이트 검색
-    search_ph: "증상으로 검색 — 예: 22억, 40001, 출력 0V"
+    search_ph: "검색 (예: 22억)"
     nav_notes: 고장 노트
     nav_tools: 무료 도구
     soon: 준비 중
@@ -52,8 +52,11 @@ lang:
       - STM32 보드 설계·펌웨어 수정
       - 설비 가동률·현장 데이터 원격 감시
     graph_label: 항목 연결 지도
-    graph_hint: 점을 누르면 연결된 항목이 보이고, 한 번 더 누르면 그 페이지로 갑니다.
+    graph_hint: 점에 마우스를 올리면 연결이 보이고, 누르면 그 페이지로 갑니다. 점선은 준비 중인 주제입니다.
     sheet: 현장 노트 지도
+    graph_h: 연결 지도
+    toc_h: 목차
+    back_h: 이 글을 참조하는 노트
     ad: 광고
     ad_ph: 광고 자리
   en:
@@ -62,7 +65,7 @@ lang:
     tagline: Real failures from industrial sites — and how they were fixed
     author: Field Fix Notes
     search: Search
-    search_ph: "Search by symptom — e.g. 40001, huge value, 0V output"
+    search_ph: "Search (e.g. 40001)"
     nav_notes: Field notes
     nav_tools: Free tools
     soon: coming soon
@@ -91,8 +94,11 @@ lang:
       - STM32 board design and firmware fixes
       - Remote monitoring of equipment uptime and field data
     graph_label: Map of linked topics
-    graph_hint: Tap a dot to see what it connects to; tap it again to open the page.
+    graph_hint: Hover a dot to see its links; click to open the page. Dashed dots are topics coming soon.
     sheet: Field note map
+    graph_h: Graph view
+    toc_h: Contents
+    back_h: Backlinks
     ad: Advertisement
     ad_ph: Ad slot
 

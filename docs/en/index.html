@@ -6,229 +6,39 @@
 <link rel="canonical" href="https://field.naturewide.co.kr/en/"><link rel="alternate" hreflang="ko" href="https://field.naturewide.co.kr/"><link rel="alternate" hreflang="en" href="https://field.naturewide.co.kr/en/"><link rel="alternate" hreflang="x-default" href="https://field.naturewide.co.kr/en/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Field Fix Notes"><meta property="og:locale" content="en_US">
 <meta property="og:title" content="Field Fix Notes — Real failures from industrial sites — and how they were fixed"><meta property="og:description" content="Real failures from industrial sites — and how they were fixed"><meta property="og:url" content="https://field.naturewide.co.kr/en/">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0a111d">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.20/400.css">
 <link rel="stylesheet" href="/assets/site.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Field Fix Notes", "url": "https://field.naturewide.co.kr/en/", "inLanguage": "en", "description": "Real failures from industrial sites — and how they were fixed", "publisher": {"@type": "Organization", "name": "Naturewide", "url": "https://naturewide.co.kr"}}</script>
 </head><body>
-<header class="top"><a class="brand" href="/en/">Field Fix Notes</a>
-<div class="ts"><label for="ts" class="sr">Search</label><input id="ts" type="search" placeholder="Search by symptom — e.g. 40001, huge value, 0V output" autocomplete="off"><div id="tsr" class="tsr" hidden></div></div>
-<nav><a href="/en/#notes">Field notes</a><a href="/en/#tools">Free tools</a><a href="https://www.youtube.com/@">YouTube</a><a class="lang" href="/" hreflang="ko">한국어</a><a class="cta" href="/en/contact/">Contact</a></nav></header>
-<section class="hero">
-  <p class="kicker">Real failures from industrial sites — and how they were fixed</p>
-  <div class="sheet">
-    <div id="graph" aria-label="Map of linked topics"></div>
-    <div class="legend"><span><i style='background:#1f47b8'></i>RS-485 &amp; Modbus</span><span><i style='background:#17805a'></i>Sensors &amp; Field</span><span><i style='background:#9b2318'></i>Power &amp; PCB</span><span><i style='background:#b07a00'></i>Free tools</span><span><i style='background:#5b4fc4'></i>Book &amp; contact</span><span><i class="g"></i>coming soon</span></div>
-    <table class="titleblock" aria-hidden="true">
-      <tr><td>Sheet</td><td>Field note map</td></tr><tr><td>Items</td><td>5 / 20</td></tr><tr><td>Update</td><td>2026-12-07</td></tr>
-    </table>
-  </div>
-  <p class="gh">Tap a dot to see what it connects to; tap it again to open the page.</p>
-</section>
-<div class="wrap"><main><section id="tools"><h2>Free tools</h2><div class="grid"><a class="card" href="/en/tools/modbus-address/" data-q="Modbus address converter Enter an address like 40001 or 30010 and get the register type, function code and zero-based protocol address.  
-   Address from the manual 
-   
-     
-     40001 
-     30010 
-     400123 
-   
-    
-   
-      Type  —  
-      Function code  —  
-      Protocol address (0-based)  —  
-      Hex  —  
-   
-    
- 
+<header class="top"><div class="topin">
+<a class="brand" href="/en/"><span class="led"></span>Field Fix Notes</a>
+<nav class="tabs"><a href="/en/#notes">Field notes</a><a href="/en/#tools">Free tools</a><a href="https://www.youtube.com/@">YouTube</a><a href="#">Book</a><a class="lang" href="/" hreflang="ko">한국어</a><a class="cta" href="/en/contact/">Contact</a></nav>
+<button class="menu" type="button" aria-label="menu" aria-expanded="false">☰</button></div></header>
+<div class="page wide">
+<aside class="left">
+<div class="ts"><label for="ts" class="sr">Search</label><input id="ts" type="search" placeholder="Search (e.g. 40001)" autocomplete="off"><div id="tsr" class="tsr" hidden></div></div>
+<nav class="exp"><details open><summary><i style="--c:#1f47b8"></i>RS-485 &amp; Modbus<span class="n">2</span></summary><ul><li><a href="/en/notes/modbus-40001/">Address 40001</a></li><li><a href="/en/notes/word-swap/">Word swap</a></li><li class="gh">RS-485 basics</li><li class="gh">Baud rate &amp; 8N1</li><li class="gh">Daisy chain wiring</li><li class="gh">Termination resistor</li><li class="gh">A/B swapped</li></ul></details><details open><summary><i style="--c:#17805a"></i>Sensors &amp; Field<span class="n">0</span></summary><ul><li class="gh">Noisy readings &amp; shield ground</li><li class="gh">Sensor output types</li><li class="gh">DO sensor in aeration tank</li></ul></details><details open><summary><i style="--c:#9b2318"></i>Power &amp; PCB<span class="n">1</span></summary><ul><li><a href="/en/notes/pcb-boot-cap/">Bootstrap cap</a></li><li class="gh">Cheaper diode</li><li class="gh">22µF becomes 12µF</li><li class="gh">TVS clamp vs cap rating</li></ul></details><details open><summary><i style="--c:#b07a00"></i>Free tools<span class="n">2</span></summary><ul><li><a href="/en/tools/modbus-address/">Address converter</a></li><li><a href="/en/tools/modbus-float/">Float converter</a></li><li class="gh">4-20mA scaler</li><li class="gh">RS-485 checklist</li></ul></details><details open><summary><i style="--c:#5b4fc4"></i>Book &amp; contact<span class="n">2</span></summary><ul><li><a href="#">Book</a></li><li><a href="/en/contact/">Contact</a></li></ul></details>
+</nav>
+</aside>
+<main class="center"><header class="phead"><p class="crumbs mono">~/en/index</p>
+<h1 class="kicker">Real failures from industrial sites — and how they were fixed</h1>
+<p class="meta mono"><span class="ok">●</span> 5 pages · 20 nodes · 24 links · 2026-12-07</p></header>
+<section class="gpanel hud"><div id="graph" data-mode="global" aria-label="Map of linked topics"></div>
+<div class="legend"><span><i style='--c:#1f47b8'></i>RS-485 &amp; Modbus</span><span><i style='--c:#17805a'></i>Sensors &amp; Field</span><span><i style='--c:#9b2318'></i>Power &amp; PCB</span><span><i style='--c:#b07a00'></i>Free tools</span><span><i style='--c:#5b4fc4'></i>Book &amp; contact</span><span><i class="gh"></i>coming soon</span></div></section>
+<p class="hint">Hover a dot to see its links; click to open the page. Dashed dots are topics coming soon.</p>
+<section id="tools"><h2>Free tools</h2><ul class="rows"><li><a href="/en/tools/modbus-address/"><i style="--c:#b07a00"></i><span class="rt">Modbus address converter</span><span class="rs">Enter an address like 40001 or 30010 and get the register type, function code and zero-based protocol address.</span><span class="rd">2026-12-07</span></a></li><li><a href="/en/tools/modbus-float/"><i style="--c:#b07a00"></i><span class="rt">32-bit and float converter (word swap)</span><span class="rs">Enter two register values and see them decoded in all four byte orders — ABCD, CDAB, BADC, DCBA — as integers and floats, so you can spot the right one.</span><span class="rd">2026-12-07</span></a></li></ul></section>
 
- 
-(()=&gt;{
-const T={&#x27;0&#x27;:[&#x27;Coil&#x27;,&#x27;1 read · 5/15 write&#x27;],&#x27;1&#x27;:[&#x27;Discrete input&#x27;,&#x27;2 read-only&#x27;],&#x27;3&#x27;:[&#x27;Input register&#x27;,&#x27;4 read-only&#x27;],&#x27;4&#x27;:[&#x27;Holding register&#x27;,&#x27;3 read · 6/16 write&#x27;]};
-const $=id=&gt;document.getElementById(id);
-function run(){
-  const v=$(&#x27;a-in&#x27;).value.trim(); $(&#x27;a-err&#x27;).textContent=&#x27;&#x27;;
-  const set=(t,f,a,h,hint)=&gt;{$(&#x27;a-type&#x27;).textContent=t;$(&#x27;a-fc&#x27;).textContent=f;$(&#x27;a-addr&#x27;).textContent=a;$(&#x27;a-hex&#x27;).textContent=h;$(&#x27;a-hint&#x27;).textContent=hint||&#x27;&#x27;;};
-  if(!/^\d{5,6}$/.test(v)){ if(v) $(&#x27;a-err&#x27;).textContent=&#x27;Enter a 5-digit (40001) or 6-digit (400001) address.&#x27;; set(&#x27;—&#x27;,&#x27;—&#x27;,&#x27;—&#x27;,&#x27;—&#x27;); return; }
-  const k=v[0], n=parseInt(v.slice(1),10);
-  if(!T[k]){ $(&#x27;a-err&#x27;).textContent=&#x27;The first digit must be 0, 1, 3 or 4 (&#x27;+k+&#x27; is not a standard Modbus type).&#x27;; set(&#x27;—&#x27;,&#x27;—&#x27;,&#x27;—&#x27;,&#x27;—&#x27;); return; }
-  if(n 65535){ $(&#x27;a-err&#x27;).textContent=&#x27;The address is above 65535.&#x27;; set(&#x27;—&#x27;,&#x27;—&#x27;,&#x27;—&#x27;,&#x27;—&#x27;); return; }
-  set(T[k][0],&#x27;FC &#x27;+T[k][1],a.toLocaleString(),&#x27;0x&#x27;+a.toString(16).toUpperCase().padStart(4,&#x27;0&#x27;),
-   &#x27;If the value looks wrong, also try &#x27;+(a&gt;0?(a-1)+&#x27; or &#x27;:&#x27;&#x27;)+(a+1)+&#x27;. Some devices count from 1.&#x27;);
-}
-$(&#x27;a-in&#x27;).addEventListener(&#x27;input&#x27;,run);
-document.querySelectorAll(&#x27;#addr [data-ex]&#x27;).forEach(b=&gt;b.onclick=()=&gt;{$(&#x27;a-in&#x27;).value=b.dataset.ex;run();});
-run();
-})();
- 
+<section id="notes"><h2>Field notes</h2><ul class="rows"><li><a href="/en/notes/pcb-boot-cap/"><i style="--c:#9b2318"></i><span class="rt">One missing 100nF cap, one dead PCB — the bootstrap capacitor</span><span class='ep'>#16</span><span class="rs">Without the BOOT capacitor, a buck converter can&#x27;t turn on its high-side switch and the output stays at 0V. It&#x27;s the part most often missing from power circuits copied off the internet.</span><span class="rd">2026-12-06</span></a></li><li><a href="/en/notes/word-swap/"><i style="--c:#1f47b8"></i><span class="rt">The flow totalizer should read 100,000 — it shows 2.26 billion</span><span class='ep'>#14</span><span class="rs">One Modbus register holds up to 65,535. Bigger numbers span two registers, and reading them in the wrong order turns 100,000 into 2,258,632,705.</span><span class="rd">2026-12-04</span></a></li><li><a href="/en/notes/modbus-40001/"><i style="--c:#1f47b8"></i><span class="rt">The manual says 40001, but the PLC wants 0?</span><span class='ep'>#13</span><span class="rs">In Modbus, the leading 4 or 3 is a register type, not part of the address. Subtract one and count from zero. If a value looks wrong, suspect an off-by-one first.</span><span class="rd">2026-12-03</span></a></li></ul></section>
+<section class="band"><div><h2>Stuck on site?</h2><p>RS-485/Modbus communication, sensor wiring, STM32 boards and firmware, monitoring with InfluxDB and Grafana — solved hands-on.</p></div>
+<div class="bandbtn"><a class="btn" href="/en/contact/">Contact</a><a class="btn line" href="#">About the book</a></div></section></main>
+<aside class="right"><section class="panel yt"><h3>Watch the Shorts</h3><ul><li><a href="https://www.youtube.com/@"><b>#16</b>Bootstrap cap</a></li><li><a href="https://www.youtube.com/@"><b>#14</b>Word swap</a></li><li><a href="https://www.youtube.com/@"><b>#13</b>Address 40001</a></li></ul><a class="more" href="https://www.youtube.com/@">See the channel →</a></section>
 
- How to use it 
- 
- Enter the 5-digit (4"><span class='dot' style='background:#b07a00'></span><span class='ct'>Modbus address converter</span><span class='cs'>Enter an address like 40001 or 30010 and get the register type, function code and zero-based protocol address.</span></a><a class="card" href="/en/tools/modbus-float/" data-q="32-bit and float converter (word swap) Enter two register values and see them decoded in all four byte orders — ABCD, CDAB, BADC, DCBA — as integers and floats, so you can spot the right one.  
-   
-      First register   
-      Second register   
-   
-   
-     Examples 
-     Totalizer 100,000 (reversed) 
-     Float 12.5 
-     Float 10.0 (hex) 
-   
-   Decimal (34464) or hex (0x86A0) both work. 
-    
-    
-       Order  Unsigned int  Signed int  Float   
-      
-    
-   The row that matches the real value on site (flow, temperature, pH) is the right order. Set that order in your device (word swap / byte swap). 
- 
-
- 
-(()=&gt;{
-const $=id=&gt;document.getElementById(id);
-const P=s=&gt;{s=String(s).trim().toLowerCase(); if(/^0x[0-9a-f]{1,4}$/.test(s))return parseInt(s,16); if(/^\d{1,5}$/.test(s)){const n=+s;return n {if(!isFinite(f))return String(f);const a=Math.abs(f);if(a!==0&amp;&amp;(a =1e9))return f.toExponential(4);return (+f.toFixed(4)).toLocaleString(&#x27;en-US&#x27;,{maximumFractionDigits:4});};
-function run(){
-  const a=P($(&#x27;f-r1&#x27;).value), b=P($(&#x27;f-r2&#x27;).value); $(&#x27;f-err&#x27;).textContent=&#x27;&#x27;; const tb=$(&#x27;f-out&#x27;); tb.textContent=&#x27;&#x27;;
-  if(isNaN(a)||isNaN(b)){ $(&#x27;f-err&#x27;).textContent=&#x27;Enter 0–65535 or 0x0000–0xFFFF in each box.&#x27;; return; }
-  const A=a&gt;&gt;8,B=a&amp;255,C=b&gt;&gt;8,D=b&amp;255;
-  const orders=[[&#x27;ABCD&#x27;,&#x27;As sent (big-endian)&#x27;,[A,B,C,D]],[&#x27;CDAB&#x27;,&#x27;Word swap&#x27;,[C,D,A,B]],[&#x27;BADC&#x27;,&#x27;Byte swap&#x27;,[B,A,D,C]],[&#x27;DCBA&#x27;,&#x27;Both swapped&#x27;,[D,C,B,A]]];
-  orders.forEach(([k,n,by])=&gt;{
-    const dv=new DataView(new ArrayBuffer(4)); by.forEach((x,i)=&gt;dv.setUint8(i,x));
-    const tr=document.createElement(&#x27;tr&#x27;);
-    const td=t=&gt;{const e=document.createElement(&#x27;td&#x27;);e.textContent=t;tr.appendChild(e);};
-    const th=document"><span class='dot' style='background:#b07a00'></span><span class='ct'>32-bit and float converter (word swap)</span><span class='cs'>Enter two register values and see them decoded in all four byte orders — ABCD, CDAB, BADC, DCBA — as integers and floats, so you can spot the right one.</span></a></div></section>
-
-<section id="notes"><h2>Field notes</h2><div class="grid"><a class="card" href="/en/notes/pcb-boot-cap/" data-q="One missing 100nF cap, one dead PCB — the bootstrap capacitor Without the BOOT capacitor, a buck converter can&#x27;t turn on its high-side switch and the output stays at 0V. It&#x27;s the part most often missing from power circuits copied off the internet.  Background 
- While designing an industrial carrier board for an STM32H743, I laid out the power stage first: 24V in, down to 5V, then 3.3V. 
- I started from power circuits I found online.  Not all of them were right.  I had AI review the design several times, and one of the things it caught was a  missing bootstrap (BOOT) capacitor . 
-   
- Power-stage order 
- Input terminal →  fuse  →  reverse-polarity diode  →  TVS  →  buck converter  → catch diode → 5V → 3.3V 
- Keep the protection parts at the  board edge , so surges are stopped before they reach anything else. 
- What the BOOT pin does 
-   
- On the TPS54360B, a  100nF capacitor (C6)  sits between  pin 1 (BOOT)  and  pin 8 (SW) . 
- The high-side switch inside the buck converter needs a gate voltage above the input voltage. Each switching cycle, this capacitor  pumps  the BOOT pin up to that higher voltage. 
-   
- 
- Capacitor present → high-side switch turns on →  5V output  
- Capacitor missing → switch never turns on →  0V output , and the board you paid for does nothing 
- 
- Checklist 
- 
- Compare your circuit part by part against the datasheet&#x27;s  typical application  circuit. Use circuits from the internet as a reference only. 
- Check the BOOT capacitor&#x27;s value (0.1µF for this chip) and its  placement  — shortest possible path between BOOT and SW. 
- Review the power stage twice before ordering boards:  once with AI, once with your own eyes . 
- 
- The full power-stage design — component calculations, protection and polarity ch"><span class='dot' style='background:#9b2318'></span><span class='ct'>One missing 100nF cap, one dead PCB — the bootstrap capacitor</span><span class='ep'>#16</span><span class='cs'>Without the BOOT capacitor, a buck converter can&#x27;t turn on its high-side switch and the output stays at 0V. It&#x27;s the part most often missing from power circuits copied off the internet.</span></a><a class="card" href="/en/notes/word-swap/" data-q="The flow totalizer should read 100,000 — it shows 2.26 billion One Modbus register holds up to 65,535. Bigger numbers span two registers, and reading them in the wrong order turns 100,000 into 2,258,632,705.  Symptom 
- A flow meter&#x27;s totalizer should be  100,000 , but the HMI shows  2,258,632,705 . The value isn&#x27;t slightly off — it&#x27;s absurdly large. 
- Cause — the order of the two registers 
- A Modbus register is 16 bits wide: 0 to 65,535. Anything bigger is split across  two registers (32 bits) . 
- 100,000 in hex is  0x0001 86A0 . 
- 
- 
- 
-  
- First register 
- Second register 
- Value read 
- 
- 
- 
- 
- Order the device sends 
-  0x0001  (1) 
-  0x86A0  (34,464) 
- 100,000 ✓ 
- 
- 
- Read in reverse 
-  0x86A0  
-  0x0001  
- 2,258,632,705 ✗ 
- 
- 
- 
- The formal name for this is  endianness , but on site all you need to know is which register holds the high half. 
- Fix 
- Tell the PLC, HMI or gateway to  swap the two words . Every vendor names the setting differently: 
- 
- Word swap / Swap words 
- Byte order: ABCD, CDAB, BADC, DCBA 
- Big-endian / Little-endian 
- 
- Field checks 
- 
- A value that&#x27;s wildly large, or suddenly negative → check the  word order  first. 
- Floats behave the same way. Wrong order gives 0.0000… or an enormous number. 
- The same device model can change order between firmware versions. One unit working doesn&#x27;t prove they all will. 
- 
- Work it out instantly 
- Put both register values into the  32-bit and float converter  — it decodes all four orders side by side so you can spot the right one. "><span class='dot' style='background:#1f47b8'></span><span class='ct'>The flow totalizer should read 100,000 — it shows 2.26 billion</span><span class='ep'>#14</span><span class='cs'>One Modbus register holds up to 65,535. Bigger numbers span two registers, and reading them in the wrong order turns 100,000 into 2,258,632,705.</span></a><a class="card" href="/en/notes/modbus-40001/" data-q="The manual says 40001, but the PLC wants 0? In Modbus, the leading 4 or 3 is a register type, not part of the address. Subtract one and count from zero. If a value looks wrong, suspect an off-by-one first.  Symptom 
- The sensor manual lists the value at  register 40001 , yet the PLC or software only returns it when you enter  0 . Type 40001 as-is and you get garbage or an exception response. 
- Cause — the first digit is a type, and addresses start at zero 
- In the classic 5-digit notation, the leading digit tells you the  data type , not the location. 
- 
- 
- 
- Notation 
- Type 
- Read function code 
- Protocol address 
- 
- 
- 
- 
- 0xxxx 
- Coil 
- 1 
- subtract one, start at 0 
- 
- 
- 1xxxx 
- Discrete input 
- 2 
- subtract one, start at 0 
- 
- 
- 3xxxx 
- Input register 
-  4  
- subtract one, start at 0 
- 
- 
- 4xxxx 
- Holding register 
-  3  
- subtract one, start at 0 
- 
- 
- 
- 
-  40001 → holding register, function code 3, address 0  
- 40010 → address 9 
- 30001 → input register, function code 4, address 0 
- 
- Field checks 
- 
- pH should read 7 but shows something odd → check for an  off-by-one  first. Try the address one higher and one lower. 
- Some devices and drivers are already 1-based. Look for &quot;0-based / 1-based&quot; or &quot;PLC address vs. protocol address&quot; in the manual. 
- Reading a 4xxxx register with function code 4 is a classic mistake.  4xxxx uses function code 3.  
- 
- Work it out instantly 
- The  Modbus address converter  takes the number from the manual and gives you the type, function code and zero-based address. "><span class='dot' style='background:#1f47b8'></span><span class='ct'>The manual says 40001, but the PLC wants 0?</span><span class='ep'>#13</span><span class='cs'>In Modbus, the leading 4 or 3 is a register type, not part of the address. Subtract one and count from zero. If a value looks wrong, suspect an off-by-one first.</span></a></div></section>
-<section class="band">
-<div><h2>Stuck on site?</h2><p>RS-485/Modbus communication, sensor wiring, STM32 boards and firmware, monitoring with InfluxDB and Grafana — solved hands-on.</p></div>
-<div class="bandbtn"><a class="btn" href="/en/contact/">Contact</a><a class="btn ghost" href="#">About the book</a></div></section>
+<section class="panel book"><h3>Book</h3><p class="bt">Building an Industrial Board Solo, with AI</p><p class="sm">The full STM32H743 board design process (Korean edition)</p><a class="btn" href="#">About the book</a></section>
+<section class="panel"><h3>Need help on site?</h3><p class="sm">RS-485, Modbus, sensors and STM32 — hands-on troubleshooting.</p><a class="btn line" href="/en/contact/">Contact</a></section></aside>
+</div>
+<footer class="foot"><span>Field Fix Notes · Naturewide</span><span><a href="mailto:enjoychul@naver.com">enjoychul@naver.com</a></span></footer>
 <script src="https://cdn.jsdelivr.net/npm/d3@7.8.5/dist/d3.min.js"></script>
-<script src="/assets/graph.js"></script></main><aside class="side">
-<section class="sbox yt"><h2>Watch the Shorts</h2><ul><li><a href="https://www.youtube.com/@"><b>#16</b> Bootstrap cap</a></li><li><a href="https://www.youtube.com/@"><b>#14</b> Word swap</a></li><li><a href="https://www.youtube.com/@"><b>#13</b> Address 40001</a></li></ul><a class="sall" href="https://www.youtube.com/@">See the channel</a></section>
-
-<section class="sbox book"><h2>Book</h2><p>Building an Industrial Board Solo, with AI</p><p class="sm">The full STM32H743 board design process (Korean edition)</p><a class="btn" href="#">About the book</a></section>
-<section class="sbox"><h2>Need help on site?</h2><p class="sm">RS-485, Modbus, sensors and STM32 — hands-on troubleshooting.</p><a class="btn ghost2" href="/en/contact/">Contact</a></section>
-</aside></div>
-<footer class="foot"><div>Field Fix Notes · Naturewide</div>
-<div><a href="mailto:enjoychul@naver.com">enjoychul@naver.com</a> · <a href="https://www.youtube.com/@">YouTube</a></div></footer>
-<script src="/assets/search.js" defer></script>
+<script src="/assets/graph.js"></script>
+<script src="/assets/search.js"></script>
 </body></html>

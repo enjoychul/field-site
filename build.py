@@ -88,25 +88,56 @@ def with_ad(lang, h):
 # ---------- 공통 조각 ----------
 def cat_name(lang, c): return CFG["categories"][c]["name_" + lang]
 def color(c): return CFG["categories"][c]["color"]
+CAT_ORDER = list(CFG["categories"])
 
-def sidebar(lang):
-    eps = sorted([p for p in PAGES[lang] if p.get("episode")], key=lambda p: -p["episode"])[:8]
-    ep = L(lang, "ep")
-    vids = "".join(f'<li><a href="{E(p.get("video") or CFG["youtube"])}"><b>{ep.format(n=p["episode"])}</b> {E(p.get("short", p["title"]))}</a></li>' for p in eps)
-    return f"""<aside class="side">
-<section class="sbox yt"><h2>{L(lang,'yt_h')}</h2><ul>{vids}</ul><a class="sall" href="{E(CFG['youtube'])}">{L(lang,'yt_all')}</a></section>
-{ad(lang, "ad_slot_side", "300 × 600")}
-<section class="sbox book"><h2>{L(lang,'book_h')}</h2><p>{E(L(lang,'book_title'))}</p><p class="sm">{E(L(lang,'book_sub'))}</p><a class="btn" href="{E(L(lang,'book_url'))}">{L(lang,'book_btn')}</a></section>
-<section class="sbox"><h2>{L(lang,'contact_h')}</h2><p class="sm">{E(L(lang,'contact_sub'))}</p><a class="btn ghost2" href="{pre(lang)}/contact/">{L(lang,'contact_btn')}</a></section>
+def explorer(lang, cur=None):
+    out = []
+    for c in CAT_ORDER:
+        if c == "b":
+            lis = (f'<li><a href="{E(L(lang,"book_url"))}">{E(L(lang,"book_h"))}</a></li>'
+                   f'<li><a href="{pre(lang)}/contact/"{" class=cur" if cur=="contact" else ""}>{E(L(lang,"contact_btn"))}</a></li>')
+            n = 2
+        else:
+            items = [p for p in PAGES[lang] if p["cat"] == c]
+            ghosts = [q for q in CFG.get("planned", []) if q["cat"] == c and q["slug"] not in BY[lang]]
+            lis = "".join(f'<li><a href="{p["url"]}"{" class=cur" if p["slug"]==cur else ""}>{E(p.get("short", p["title"]))}</a></li>' for p in items)
+            lis += "".join(f'<li class="gh">{E(q["title_"+lang])}</li>' for q in ghosts)
+            n = len(items)
+        out.append(f'<details open><summary><i style="--c:{color(c)}"></i>{E(cat_name(lang,c))}<span class="n">{n}</span></summary><ul>{lis}</ul></details>')
+    return "".join(out)
+
+def left(lang, path, cur=None):
+    other = "en" if lang == "ko" else "ko"
+    _, pair = alternates(path)
+    sw = pair.get(other) or pre(other) + "/"
+    return f"""<aside class="left">
+<div class="ts"><label for="ts" class="sr">{L(lang,'search')}</label><input id="ts" type="search" placeholder="{E(L(lang,'search_ph'))}" autocomplete="off"><div id="tsr" class="tsr" hidden></div></div>
+<nav class="exp">{explorer(lang, cur)}
+</nav>
 </aside>"""
 
+def topbar(lang, path):
+    other = "en" if lang == "ko" else "ko"
+    _, pair = alternates(path)
+    sw = pair.get(other) or pre(other) + "/"
+    return f"""<header class="top"><div class="topin">
+<a class="brand" href="{pre(lang)}/"><span class="led"></span>{E(L(lang,'title'))}</a>
+<nav class="tabs"><a href="{pre(lang)}/#notes">{L(lang,'nav_notes')}</a><a href="{pre(lang)}/#tools">{L(lang,'nav_tools')}</a><a href="{E(CFG['youtube'])}">YouTube</a><a href="{E(L(lang,'book_url'))}">{L(lang,'book_h')}</a><a class="lang" href="{sw}" hreflang="{other}">{L(other,'lang_name')}</a><a class="cta" href="{pre(lang)}/contact/">{L(lang,'contact_btn')}</a></nav>
+<button class="menu" type="button" aria-label="menu" aria-expanded="false">☰</button></div></header>"""
+
+def promo(lang):
+    eps = sorted([p for p in PAGES[lang] if p.get("episode")], key=lambda p: -p["episode"])[:6]
+    vids = "".join(f'<li><a href="{E(p.get("video") or CFG["youtube"])}"><b>{L(lang,"ep").format(n=p["episode"])}</b>{E(p.get("short", p["title"]))}</a></li>' for p in eps)
+    return f"""<section class="panel yt"><h3>{L(lang,'yt_h')}</h3><ul>{vids}</ul><a class="more" href="{E(CFG['youtube'])}">{L(lang,'yt_all')} →</a></section>
+{ad(lang, "ad_slot_side", "300 × 600")}
+<section class="panel book"><h3>{L(lang,'book_h')}</h3><p class="bt">{E(L(lang,'book_title'))}</p><p class="sm">{E(L(lang,'book_sub'))}</p><a class="btn" href="{E(L(lang,'book_url'))}">{L(lang,'book_btn')}</a></section>
+<section class="panel"><h3>{L(lang,'contact_h')}</h3><p class="sm">{E(L(lang,'contact_sub'))}</p><a class="btn line" href="{pre(lang)}/contact/">{L(lang,'contact_btn')}</a></section>"""
+
 def cta(lang):
-    return f"""<section class="band">
-<div><h2>{L(lang,'band_h')}</h2><p>{E(L(lang,'band_p'))}</p></div>
-<div class="bandbtn"><a class="btn" href="{pre(lang)}/contact/">{L(lang,'contact_btn')}</a><a class="btn ghost" href="{E(L(lang,'book_url'))}">{L(lang,'book_btn')}</a></div></section>"""
+    return f"""<section class="band"><div><h2>{L(lang,'band_h')}</h2><p>{E(L(lang,'band_p'))}</p></div>
+<div class="bandbtn"><a class="btn" href="{pre(lang)}/contact/">{L(lang,'contact_btn')}</a><a class="btn line" href="{E(L(lang,'book_url'))}">{L(lang,'book_btn')}</a></div></section>"""
 
 def alternates(path):
-    """같은 path가 ko/en 모두 있으면 hreflang 링크"""
     have = {lg: any(p["path"] == path for p in PAGES[lg]) or path in ("/", "/contact/") for lg in LANGS}
     if not all(have.values()): return "", {}
     tags = "".join(f'<link rel="alternate" hreflang="{lg}" href="{BASE}{pre(lg)}{path}">' for lg in LANGS)
@@ -115,46 +146,55 @@ def alternates(path):
 
 ORG = {"@type": "Organization", "name": "Naturewide", "url": "https://naturewide.co.kr"}
 
-def shell(lang, path, title, body, desc="", hero="", ld=None, image=None, ogtype="website"):
+def shell(lang, path, title, body, desc="", ld=None, image=None, ogtype="website", right="", cur=None, wide=False):
     site = L(lang, "title")
     full = f"{title} · {site}" if title != site else f"{site} — {L(lang,'tagline')}"
     desc = desc or L(lang, "tagline")
     canon = BASE + pre(lang) + path
-    alt, pair = alternates(path)
-    other = "en" if lang == "ko" else "ko"
-    sw = f'<a class="lang" href="{pair[other]}" hreflang="{other}">{L(other,"lang_name")}</a>' if pair else \
-         f'<a class="lang" href="{pre(other)}/" hreflang="{other}">{L(other,"lang_name")}</a>'
+    alt, _ = alternates(path)
     img = f'<meta property="og:image" content="{BASE}{image}">' if image else ""
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
     adsrc = f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADS}" crossorigin="anonymous"></script>' if ADS else ""
     return f"""<!doctype html>
-<html lang="{lang}"><head><meta charset="utf-8">
+<html lang="{lang}"{' data-local="1"' if LOCAL else ''}><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(full)}</title>
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{canon}">{alt}
 <meta property="og:type" content="{ogtype}"><meta property="og:site_name" content="{E(site)}"><meta property="og:locale" content="{'ko_KR' if lang=='ko' else 'en_US'}">
 <meta property="og:title" content="{E(full)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}">{img}
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0a111d">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.20/400.css">
 <link rel="stylesheet" href="/assets/site.css">{lds}{adsrc}
 </head><body>
-<header class="top"><a class="brand" href="{pre(lang)}/">{E(site)}</a>
-<div class="ts"><label for="ts" class="sr">{L(lang,'search')}</label><input id="ts" type="search" placeholder="{E(L(lang,'search_ph'))}" autocomplete="off"><div id="tsr" class="tsr" hidden></div></div>
-<nav><a href="{pre(lang)}/#notes">{L(lang,'nav_notes')}</a><a href="{pre(lang)}/#tools">{L(lang,'nav_tools')}</a><a href="{E(CFG['youtube'])}">YouTube</a>{sw}<a class="cta" href="{pre(lang)}/contact/">{L(lang,'contact_btn')}</a></nav></header>
-{hero}
-<div class="wrap"><main>{body}</main>{sidebar(lang)}</div>
-<footer class="foot"><div>{E(site)} · Naturewide</div>
-<div><a href="mailto:{CFG['email']}">{CFG['email']}</a> · <a href="{E(CFG['youtube'])}">YouTube</a></div></footer>
-<script src="/assets/search.js" defer></script>
+{topbar(lang, path)}
+<div class="page{' wide' if wide else ''}">
+{left(lang, path, cur)}
+<main class="center">{body}</main>
+<aside class="right">{right}{promo(lang)}</aside>
+</div>
+<footer class="foot"><span>{E(site)} · Naturewide</span><span><a href="mailto:{CFG['email']}">{CFG['email']}</a></span></footer>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.8.5/dist/d3.min.js"></script>
+<script src="/assets/graph.js"></script>
+<script src="/assets/search.js"></script>
 </body></html>"""
 
-def card(lang, p):
+def row(lang, p):
     ep = f"<span class='ep'>{L(lang,'ep').format(n=p['episode'])}</span>" if p.get("episode") else ""
-    q = E(p['title'] + ' ' + p.get('summary', '') + ' ' + re.sub(r'<[^>]+>', ' ', p['html'])[:1500])
-    return ('<a class="card" href="' + p['url'] + '" data-q="' + q + '">'
-            f"<span class='dot' style='background:{color(p['cat'])}'></span>"
-            f"<span class='ct'>{E(p['title'])}</span>{ep}<span class='cs'>{E(p.get('summary',''))}</span></a>")
+    return (f'<li><a href="{p["url"]}"><i style="--c:{color(p["cat"])}"></i><span class="rt">{E(p["title"])}</span>{ep}'
+            f'<span class="rs">{E(p.get("summary",""))}</span><span class="rd">{p["date"]}</span></a></li>')
+
+def add_ids(h):
+    toc, n = [], [0]
+    def f(m):
+        n[0] += 1; toc.append((f"s{n[0]}", re.sub(r"<[^>]+>", "", m.group(1))))
+        return f'<h2 id="s{n[0]}">{m.group(1)}</h2>'
+    return re.sub(r"<h2>(.*?)</h2>", f, h), toc
+
+def gurl(u):
+    """그래프·검색용: 사이트 루트 기준 상대경로 (외부 링크는 그대로)"""
+    return u if (not u or u.startswith("http") or u == "#") else u.lstrip("/")
 
 def planned_title(lang, slug):
     q = next((x for x in CFG.get("planned", []) if x["slug"] == slug), None)
@@ -191,8 +231,7 @@ def ld_for(lang, p):
 
 # ---------- 그래프 ----------
 def nurl(lang, path):
-    """그래프는 각 언어 첫 화면에서 열리므로, 로컬에선 그 위치 기준 상대경로"""
-    return localurl(path) if LOCAL else PREFIX + pre(lang) + path
+    return gurl(pre(lang) + path)
 def graph(lang):
     pages = PAGES[lang]
     nodes, links, seen = [], set(), set()
@@ -201,7 +240,7 @@ def graph(lang):
     for q in CFG.get("planned", []):
         if q["slug"] not in seen:
             nodes.append({"id": q["slug"], "t": q["title_" + lang], "c": q["cat"], "u": None, "g": 1}); seen.add(q["slug"])
-    nodes += [{"id": "book", "t": L(lang, "book_h"), "c": "b", "u": L(lang, "book_url"), "g": 0},
+    nodes += [{"id": "book", "t": L(lang, "book_h"), "c": "b", "u": gurl(L(lang, "book_url")), "g": 0},
               {"id": "contact", "t": L(lang, "contact_btn"), "c": "b", "u": nurl(lang, "/contact/"), "g": 0}]
     seen |= {"book", "contact"}
     def add(a, b):
@@ -235,53 +274,56 @@ for lang in LANGS:
     g = graph(lang)
     (adir / "graph.json").write_text(json.dumps(g, ensure_ascii=False), encoding="utf-8")
     (adir / "search.json").write_text(json.dumps([{"t": p["title"], "s": p.get("summary", ""), "c": cat_name(lang, p["cat"]),
-        "u": localurl(p["url"]), "x": re.sub(r"<[^>]+>", " ", p["html"])[:2000]} for p in pages], ensure_ascii=False), encoding="utf-8")
+        "u": gurl(p["url"]), "x": re.sub(r"<[^>]+>", " ", p["html"])[:2000]} for p in pages], ensure_ascii=False), encoding="utf-8")
 
     notes = sorted([p for p in pages if p["kind"] == "notes"], key=lambda p: p["date"], reverse=True)
     tools = [p for p in pages if p["kind"] == "tools"]
-    legend = "".join(f"<span><i style='background:{color(k)}'></i>{E(cat_name(lang,k))}</span>" for k in CFG["categories"])
-    hero = f"""<section class="hero">
-  <p class="kicker">{E(L(lang,'tagline'))}</p>
-  <div class="sheet">
-    <div id="graph" aria-label="{E(L(lang,'graph_label'))}"></div>
-    <div class="legend">{legend}<span><i class="g"></i>{L(lang,'soon')}</span></div>
-    <table class="titleblock" aria-hidden="true">
-      <tr><td>Sheet</td><td>{E(L(lang,'sheet'))}</td></tr><tr><td>Items</td><td>{len(pages)} / {len(g['nodes'])}</td></tr><tr><td>Update</td><td>{TODAY}</td></tr>
-    </table>
-  </div>
-  <p class="gh">{E(L(lang,'graph_hint'))}</p>
-</section>"""
-    index = f"""<section id="tools"><h2>{L(lang,'nav_tools')}</h2><div class="grid">{''.join(card(lang,p) for p in tools)}</div></section>
+    legend = "".join(f"<span><i style='--c:{color(k)}'></i>{E(cat_name(lang,k))}</span>" for k in CFG["categories"])
+    home = f"""<header class="phead"><p class="crumbs mono">~/{'ko' if lang=='ko' else 'en'}/index</p>
+<h1 class="kicker">{E(L(lang,'tagline'))}</h1>
+<p class="meta mono"><span class="ok">●</span> {len(pages)} pages · {len(g['nodes'])} nodes · {len(g['links'])} links · {TODAY}</p></header>
+<section class="gpanel hud"><div id="graph" data-mode="global" aria-label="{E(L(lang,'graph_label'))}"></div>
+<div class="legend">{legend}<span><i class="gh"></i>{L(lang,'soon')}</span></div></section>
+<p class="hint">{E(L(lang,'graph_hint'))}</p>
+<section id="tools"><h2>{L(lang,'nav_tools')}</h2><ul class="rows">{''.join(row(lang,p) for p in tools)}</ul></section>
 {ad(lang, "ad_slot_infeed", "in-feed")}
-<section id="notes"><h2>{L(lang,'nav_notes')}</h2><div class="grid">{''.join(card(lang,p) for p in notes)}</div></section>
-{cta(lang)}
-<script src="https://cdn.jsdelivr.net/npm/d3@7.8.5/dist/d3.min.js"></script>
-<script src="/assets/graph.js"></script>"""
+<section id="notes"><h2>{L(lang,'nav_notes')}</h2><ul class="rows">{''.join(row(lang,p) for p in notes)}</ul></section>
+{cta(lang)}"""
     site_ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": L(lang, "title"), "url": BASE + pre(lang) + "/",
                 "inLanguage": lang, "description": L(lang, "tagline"), "publisher": ORG}]
-    write(lang, "/", shell(lang, "/", L(lang, "title"), index, hero=hero, ld=site_ld))
+    write(lang, "/", shell(lang, "/", L(lang, "title"), home, ld=site_ld, wide=True))
     sitemap.append((pre(lang) + "/", TODAY))
 
     for p in pages:
+        html_, toc = add_ids(p["html"])
+        mins = max(1, round(len(re.sub(r"<[^>]+>", "", re.sub(r"<script.*?</script>", "", html_, flags=re.S))) / (500 if lang == "ko" else 1000)))
         ep = (" · " + L(lang, "ep_long").format(n=p["episode"])) if p.get("episode") else ""
+        back = [q for q in pages if p["slug"] in q.get("links", [])]
         body = f"""<article class="doc">
-<p class="crumb"><span class="dot" style="background:{color(p['cat'])}"></span>{E(cat_name(lang,p['cat']))}{ep}</p>
+<p class="crumbs"><a href="{pre(lang)}/">{E(L(lang,'title'))}</a> › <span>{E(cat_name(lang,p['cat']))}</span></p>
 <h1>{E(p['title'])}</h1>
+<p class="meta mono">{p['date']} · {mins} min{ep}</p>
 <p class="lede">{E(p.get('summary',''))}</p>
-{with_ad(lang, p['html'])}
+{with_ad(lang, html_)}
 <aside class="rel"><h2>{L(lang,'related')}</h2><div>{related(lang,p)}</div></aside>
 </article>{cta(lang)}"""
+        tocs = "".join(f'<li><a href="#{i}">{E(t)}</a></li>' for i, t in toc)
+        backs = "".join(f'<li><a href="{q["url"]}">{E(q["title"])}</a></li>' for q in back) or f'<li class="gh">—</li>'
+        right = f"""<section class="panel hud lg"><h3>{L(lang,'graph_h')}</h3><div class="lgraph" data-focus="{p['slug']}"></div></section>
+<section class="panel"><h3>{L(lang,'toc_h')}</h3><ol class="toc">{tocs}</ol></section>
+<section class="panel"><h3>{L(lang,'back_h')}</h3><ul class="back">{backs}</ul></section>"""
         im = re.search(r'src="(/assets/img/[^"]+)"', p["html"])
         write(lang, p["path"], shell(lang, p["path"], p["title"], body, p.get("summary", ""), ld=ld_for(lang, p),
-              image=im.group(1) if im else None, ogtype="article" if p["kind"] == "notes" else "website"))
+              image=im.group(1) if im else None, ogtype="article" if p["kind"] == "notes" else "website", right=right, cur=p["slug"]))
         sitemap.append((p["url"], str(p.get("updated", p["date"]))))
 
     svc = "".join(f"<li>{E(x)}</li>" for x in L(lang, "services"))
-    contact = f"""<article class="doc"><h1>{L(lang,'contact_btn')}</h1>
+    contact = f"""<article class="doc"><p class="crumbs"><a href="{pre(lang)}/">{E(L(lang,'title'))}</a> › <span>{L(lang,'contact_btn')}</span></p>
+<h1>{L(lang,'contact_btn')}</h1>
 <p class="lede">{E(L(lang,'contact_lede'))}</p><h2>{L(lang,'contact_what')}</h2><ul>{svc}</ul>
 <h2>{L(lang,'contact_how')}</h2><p>Email <a href="mailto:{CFG['email']}">{CFG['email']}</a></p>
 <p class="hint">{E(L(lang,'contact_hint'))}</p></article>"""
-    write(lang, "/contact/", shell(lang, "/contact/", L(lang, "contact_btn"), contact, L(lang, "contact_sub")))
+    write(lang, "/contact/", shell(lang, "/contact/", L(lang, "contact_btn"), contact, L(lang, "contact_sub"), cur="contact"))
     sitemap.append((pre(lang) + "/contact/", TODAY))
 
 if not LOCAL:

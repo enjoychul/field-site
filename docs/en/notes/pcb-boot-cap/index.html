@@ -6,26 +6,34 @@
 <link rel="canonical" href="https://field.naturewide.co.kr/en/notes/pcb-boot-cap/"><link rel="alternate" hreflang="ko" href="https://field.naturewide.co.kr/notes/pcb-boot-cap/"><link rel="alternate" hreflang="en" href="https://field.naturewide.co.kr/en/notes/pcb-boot-cap/"><link rel="alternate" hreflang="x-default" href="https://field.naturewide.co.kr/en/notes/pcb-boot-cap/">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Field Fix Notes"><meta property="og:locale" content="en_US">
 <meta property="og:title" content="One missing 100nF cap, one dead PCB — the bootstrap capacitor · Field Fix Notes"><meta property="og:description" content="Without the BOOT capacitor, a buck converter can&#x27;t turn on its high-side switch and the output stays at 0V. It&#x27;s the part most often missing from power circuits copied off the internet."><meta property="og:url" content="https://field.naturewide.co.kr/en/notes/pcb-boot-cap/"><meta property="og:image" content="https://field.naturewide.co.kr/assets/img/pcb-power-sch.jpg">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0a111d">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.20/400.css">
 <link rel="stylesheet" href="/assets/site.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "One missing 100nF cap, one dead PCB — the bootstrap capacitor", "description": "Without the BOOT capacitor, a buck converter can't turn on its high-side switch and the output stays at 0V. It's the part most often missing from power circuits copied off the internet.", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "inLanguage": "en", "author": {"@type": "Person", "name": "Field Fix Notes"}, "publisher": {"@type": "Organization", "name": "Naturewide", "url": "https://naturewide.co.kr"}, "mainEntityOfPage": "https://field.naturewide.co.kr/en/notes/pcb-boot-cap/", "image": "https://field.naturewide.co.kr/assets/img/pcb-power-sch.jpg"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Field Fix Notes", "item": "https://field.naturewide.co.kr/en/"}, {"@type": "ListItem", "position": 2, "name": "Power & PCB", "item": "https://field.naturewide.co.kr/en/#notes"}, {"@type": "ListItem", "position": 3, "name": "One missing 100nF cap, one dead PCB — the bootstrap capacitor", "item": "https://field.naturewide.co.kr/en/notes/pcb-boot-cap/"}]}</script>
 </head><body>
-<header class="top"><a class="brand" href="/en/">Field Fix Notes</a>
-<div class="ts"><label for="ts" class="sr">Search</label><input id="ts" type="search" placeholder="Search by symptom — e.g. 40001, huge value, 0V output" autocomplete="off"><div id="tsr" class="tsr" hidden></div></div>
-<nav><a href="/en/#notes">Field notes</a><a href="/en/#tools">Free tools</a><a href="https://www.youtube.com/@">YouTube</a><a class="lang" href="/notes/pcb-boot-cap/" hreflang="ko">한국어</a><a class="cta" href="/en/contact/">Contact</a></nav></header>
-
-<div class="wrap"><main><article class="doc">
-<p class="crumb"><span class="dot" style="background:#9b2318"></span>Power &amp; PCB · YouTube Shorts #16</p>
+<header class="top"><div class="topin">
+<a class="brand" href="/en/"><span class="led"></span>Field Fix Notes</a>
+<nav class="tabs"><a href="/en/#notes">Field notes</a><a href="/en/#tools">Free tools</a><a href="https://www.youtube.com/@">YouTube</a><a href="#">Book</a><a class="lang" href="/notes/pcb-boot-cap/" hreflang="ko">한국어</a><a class="cta" href="/en/contact/">Contact</a></nav>
+<button class="menu" type="button" aria-label="menu" aria-expanded="false">☰</button></div></header>
+<div class="page">
+<aside class="left">
+<div class="ts"><label for="ts" class="sr">Search</label><input id="ts" type="search" placeholder="Search (e.g. 40001)" autocomplete="off"><div id="tsr" class="tsr" hidden></div></div>
+<nav class="exp"><details open><summary><i style="--c:#1f47b8"></i>RS-485 &amp; Modbus<span class="n">2</span></summary><ul><li><a href="/en/notes/modbus-40001/">Address 40001</a></li><li><a href="/en/notes/word-swap/">Word swap</a></li><li class="gh">RS-485 basics</li><li class="gh">Baud rate &amp; 8N1</li><li class="gh">Daisy chain wiring</li><li class="gh">Termination resistor</li><li class="gh">A/B swapped</li></ul></details><details open><summary><i style="--c:#17805a"></i>Sensors &amp; Field<span class="n">0</span></summary><ul><li class="gh">Noisy readings &amp; shield ground</li><li class="gh">Sensor output types</li><li class="gh">DO sensor in aeration tank</li></ul></details><details open><summary><i style="--c:#9b2318"></i>Power &amp; PCB<span class="n">1</span></summary><ul><li><a href="/en/notes/pcb-boot-cap/" class=cur>Bootstrap cap</a></li><li class="gh">Cheaper diode</li><li class="gh">22µF becomes 12µF</li><li class="gh">TVS clamp vs cap rating</li></ul></details><details open><summary><i style="--c:#b07a00"></i>Free tools<span class="n">2</span></summary><ul><li><a href="/en/tools/modbus-address/">Address converter</a></li><li><a href="/en/tools/modbus-float/">Float converter</a></li><li class="gh">4-20mA scaler</li><li class="gh">RS-485 checklist</li></ul></details><details open><summary><i style="--c:#5b4fc4"></i>Book &amp; contact<span class="n">2</span></summary><ul><li><a href="#">Book</a></li><li><a href="/en/contact/">Contact</a></li></ul></details>
+</nav>
+</aside>
+<main class="center"><article class="doc">
+<p class="crumbs"><a href="/en/">Field Fix Notes</a> › <span>Power &amp; PCB</span></p>
 <h1>One missing 100nF cap, one dead PCB — the bootstrap capacitor</h1>
+<p class="meta mono">2026-12-06 · 1 min · YouTube Shorts #16</p>
 <p class="lede">Without the BOOT capacitor, a buck converter can&#x27;t turn on its high-side switch and the output stays at 0V. It&#x27;s the part most often missing from power circuits copied off the internet.</p>
-<h2>Background</h2>
+<h2 id="s1">Background</h2>
 <p>While designing an industrial carrier board for an STM32H743, I laid out the power stage first: 24V in, down to 5V, then 3.3V.</p>
 <p>I started from power circuits I found online. <strong>Not all of them were right.</strong> I had AI review the design several times, and one of the things it caught was a <strong>missing bootstrap (BOOT) capacitor</strong>.</p>
 <p><img alt="The actual power-stage schematic" src="/assets/img/pcb-power-sch.jpg" /></p>
-<h2>Power-stage order</h2>
+<h2 id="s2">Power-stage order</h2>
 <p>Input terminal → <strong>fuse</strong> → <strong>reverse-polarity diode</strong> → <strong>TVS</strong> → <strong>buck converter</strong> → catch diode → 5V → 3.3V</p>
 <p>Keep the protection parts at the <strong>board edge</strong>, so surges are stopped before they reach anything else.</p>
-<h2>What the BOOT pin does</h2>
+<h2 id="s3">What the BOOT pin does</h2>
 <p><img alt="U1 BOOT pin and C6" src="/assets/img/pcb-boot-sch.jpg" /></p>
 <p>On the TPS54360B, a <strong>100nF capacitor (C6)</strong> sits between <strong>pin 1 (BOOT)</strong> and <strong>pin 8 (SW)</strong>.</p>
 <p>The high-side switch inside the buck converter needs a gate voltage above the input voltage. Each switching cycle, this capacitor <strong>pumps</strong> the BOOT pin up to that higher voltage.</p>
@@ -34,7 +42,7 @@
 <li>Capacitor present → high-side switch turns on → <strong>5V output</strong></li>
 <li>Capacitor missing → switch never turns on → <strong>0V output</strong>, and the board you paid for does nothing</li>
 </ul>
-<h2>Checklist</h2>
+<h2 id="s4">Checklist</h2>
 <ul>
 <li>Compare your circuit part by part against the datasheet's <strong>typical application</strong> circuit. Use circuits from the internet as a reference only.</li>
 <li>Check the BOOT capacitor's value (0.1µF for this chip) and its <strong>placement</strong> — shortest possible path between BOOT and SW.</li>
@@ -42,15 +50,17 @@
 </ul>
 <p>The full power-stage design — component calculations, protection and polarity checks — is in chapter 4 of my book (Korean edition).</p>
 <aside class="rel"><h2>Related</h2><div><span class='chip ghost'>Cheaper diode · coming soon</span><span class='chip ghost'>22µF becomes 12µF · coming soon</span><span class='chip ghost'>TVS clamp vs cap rating · coming soon</span></div></aside>
-</article><section class="band">
-<div><h2>Stuck on site?</h2><p>RS-485/Modbus communication, sensor wiring, STM32 boards and firmware, monitoring with InfluxDB and Grafana — solved hands-on.</p></div>
-<div class="bandbtn"><a class="btn" href="/en/contact/">Contact</a><a class="btn ghost" href="#">About the book</a></div></section></main><aside class="side">
-<section class="sbox yt"><h2>Watch the Shorts</h2><ul><li><a href="https://www.youtube.com/@"><b>#16</b> Bootstrap cap</a></li><li><a href="https://www.youtube.com/@"><b>#14</b> Word swap</a></li><li><a href="https://www.youtube.com/@"><b>#13</b> Address 40001</a></li></ul><a class="sall" href="https://www.youtube.com/@">See the channel</a></section>
+</article><section class="band"><div><h2>Stuck on site?</h2><p>RS-485/Modbus communication, sensor wiring, STM32 boards and firmware, monitoring with InfluxDB and Grafana — solved hands-on.</p></div>
+<div class="bandbtn"><a class="btn" href="/en/contact/">Contact</a><a class="btn line" href="#">About the book</a></div></section></main>
+<aside class="right"><section class="panel hud lg"><h3>Graph view</h3><div class="lgraph" data-focus="pcb-boot-cap"></div></section>
+<section class="panel"><h3>Contents</h3><ol class="toc"><li><a href="#s1">Background</a></li><li><a href="#s2">Power-stage order</a></li><li><a href="#s3">What the BOOT pin does</a></li><li><a href="#s4">Checklist</a></li></ol></section>
+<section class="panel"><h3>Backlinks</h3><ul class="back"><li class="gh">—</li></ul></section><section class="panel yt"><h3>Watch the Shorts</h3><ul><li><a href="https://www.youtube.com/@"><b>#16</b>Bootstrap cap</a></li><li><a href="https://www.youtube.com/@"><b>#14</b>Word swap</a></li><li><a href="https://www.youtube.com/@"><b>#13</b>Address 40001</a></li></ul><a class="more" href="https://www.youtube.com/@">See the channel →</a></section>
 
-<section class="sbox book"><h2>Book</h2><p>Building an Industrial Board Solo, with AI</p><p class="sm">The full STM32H743 board design process (Korean edition)</p><a class="btn" href="#">About the book</a></section>
-<section class="sbox"><h2>Need help on site?</h2><p class="sm">RS-485, Modbus, sensors and STM32 — hands-on troubleshooting.</p><a class="btn ghost2" href="/en/contact/">Contact</a></section>
-</aside></div>
-<footer class="foot"><div>Field Fix Notes · Naturewide</div>
-<div><a href="mailto:enjoychul@naver.com">enjoychul@naver.com</a> · <a href="https://www.youtube.com/@">YouTube</a></div></footer>
-<script src="/assets/search.js" defer></script>
+<section class="panel book"><h3>Book</h3><p class="bt">Building an Industrial Board Solo, with AI</p><p class="sm">The full STM32H743 board design process (Korean edition)</p><a class="btn" href="#">About the book</a></section>
+<section class="panel"><h3>Need help on site?</h3><p class="sm">RS-485, Modbus, sensors and STM32 — hands-on troubleshooting.</p><a class="btn line" href="/en/contact/">Contact</a></section></aside>
+</div>
+<footer class="foot"><span>Field Fix Notes · Naturewide</span><span><a href="mailto:enjoychul@naver.com">enjoychul@naver.com</a></span></footer>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.8.5/dist/d3.min.js"></script>
+<script src="/assets/graph.js"></script>
+<script src="/assets/search.js"></script>
 </body></html>
