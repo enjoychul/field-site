@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The flow totalizer should read 100,000 — it shows 2.26 billion · Field Fix Notes</title>
+<meta name="description" content="One Modbus register holds up to 65,535. Bigger numbers span two registers, and reading them in the wrong order turns 100,000 into 2,258,632,705.">
+<link rel="canonical" href="https://field.naturewide.co.kr/en/notes/word-swap/"><link rel="alternate" hreflang="ko" href="https://field.naturewide.co.kr/notes/word-swap/"><link rel="alternate" hreflang="en" href="https://field.naturewide.co.kr/en/notes/word-swap/"><link rel="alternate" hreflang="x-default" href="https://field.naturewide.co.kr/en/notes/word-swap/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Field Fix Notes"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="The flow totalizer should read 100,000 — it shows 2.26 billion · Field Fix Notes"><meta property="og:description" content="One Modbus register holds up to 65,535. Bigger numbers span two registers, and reading them in the wrong order turns 100,000 into 2,258,632,705."><meta property="og:url" content="https://field.naturewide.co.kr/en/notes/word-swap/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/field-site/assets/site.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "The flow totalizer should read 100,000 — it shows 2.26 billion", "description": "One Modbus register holds up to 65,535. Bigger numbers span two registers, and reading them in the wrong order turns 100,000 into 2,258,632,705.", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "inLanguage": "en", "author": {"@type": "Person", "name": "Field Fix Notes"}, "publisher": {"@type": "Organization", "name": "Naturewide", "url": "https://naturewide.co.kr"}, "mainEntityOfPage": "https://field.naturewide.co.kr/en/notes/word-swap/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Field Fix Notes", "item": "https://field.naturewide.co.kr/en/"}, {"@type": "ListItem", "position": 2, "name": "RS-485 & Modbus", "item": "https://field.naturewide.co.kr/en/#notes"}, {"@type": "ListItem", "position": 3, "name": "The flow totalizer should read 100,000 — it shows 2.26 billion", "item": "https://field.naturewide.co.kr/en/notes/word-swap/"}]}</script>
+</head><body>
+<header class="top"><a class="brand" href="/field-site/en/">Field Fix Notes</a>
+<div class="ts"><label for="ts" class="sr">Search</label><input id="ts" type="search" placeholder="Search by symptom — e.g. 40001, huge value, 0V output" autocomplete="off"><div id="tsr" class="tsr" hidden></div></div>
+<nav><a href="/field-site/en/#notes">Field notes</a><a href="/field-site/en/#tools">Free tools</a><a href="https://www.youtube.com/@">YouTube</a><a class="lang" href="/field-site/notes/word-swap/" hreflang="ko">한국어</a><a class="cta" href="/field-site/en/contact/">Contact</a></nav></header>
+
+<div class="wrap"><main><article class="doc">
+<p class="crumb"><span class="dot" style="background:#1f47b8"></span>RS-485 &amp; Modbus · YouTube Shorts #14</p>
+<h1>The flow totalizer should read 100,000 — it shows 2.26 billion</h1>
+<p class="lede">One Modbus register holds up to 65,535. Bigger numbers span two registers, and reading them in the wrong order turns 100,000 into 2,258,632,705.</p>
+<h2>Symptom</h2>
+<p>A flow meter's totalizer should be <strong>100,000</strong>, but the HMI shows <strong>2,258,632,705</strong>. The value isn't slightly off — it's absurdly large.</p>
+<h2>Cause — the order of the two registers</h2>
+<p>A Modbus register is 16 bits wide: 0 to 65,535. Anything bigger is split across <strong>two registers (32 bits)</strong>.</p>
+<p>100,000 in hex is <code>0x0001 86A0</code>.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>First register</th>
+<th>Second register</th>
+<th>Value read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Order the device sends</td>
+<td><code>0x0001</code> (1)</td>
+<td><code>0x86A0</code> (34,464)</td>
+<td>100,000 ✓</td>
+</tr>
+<tr>
+<td>Read in reverse</td>
+<td><code>0x86A0</code></td>
+<td><code>0x0001</code></td>
+<td>2,258,632,705 ✗</td>
+</tr>
+</tbody>
+</table>
+<p>The formal name for this is <strong>endianness</strong>, but on site all you need to know is which register holds the high half.</p>
+<h2>Fix</h2>
+<p>Tell the PLC, HMI or gateway to <strong>swap the two words</strong>. Every vendor names the setting differently:</p>
+<ul>
+<li>Word swap / Swap words</li>
+<li>Byte order: ABCD, CDAB, BADC, DCBA</li>
+<li>Big-endian / Little-endian</li>
+</ul>
+<h2>Field checks</h2>
+<ul>
+<li>A value that's wildly large, or suddenly negative → check the <strong>word order</strong> first.</li>
+<li>Floats behave the same way. Wrong order gives 0.0000… or an enormous number.</li>
+<li>The same device model can change order between firmware versions. One unit working doesn't prove they all will.</li>
+</ul>
+<h2>Work it out instantly</h2>
+<p>Put both register values into the <a href="/field-site/en/tools/modbus-float/">32-bit and float converter</a> — it decodes all four orders side by side so you can spot the right one.</p>
+<aside class="rel"><h2>Related</h2><div><a class="chip" href="/field-site/en/notes/modbus-40001/"><span class='dot' style='background:#1f47b8'></span>The manual says 40001, but the PLC wants 0?</a><a class="chip" href="/field-site/en/tools/modbus-float/"><span class='dot' style='background:#b07a00'></span>32-bit and float converter (word swap)</a></div></aside>
+</article><section class="band">
+<div><h2>Stuck on site?</h2><p>RS-485/Modbus communication, sensor wiring, STM32 boards and firmware, monitoring with InfluxDB and Grafana — solved hands-on.</p></div>
+<div class="bandbtn"><a class="btn" href="/field-site/en/contact/">Contact</a><a class="btn ghost" href="#">About the book</a></div></section></main><aside class="side">
+<section class="sbox yt"><h2>Watch the Shorts</h2><ul><li><a href="https://www.youtube.com/@"><b>#16</b> Bootstrap cap</a></li><li><a href="https://www.youtube.com/@"><b>#14</b> Word swap</a></li><li><a href="https://www.youtube.com/@"><b>#13</b> Address 40001</a></li></ul><a class="sall" href="https://www.youtube.com/@">See the channel</a></section>
+
+<section class="sbox book"><h2>Book</h2><p>Building an Industrial Board Solo, with AI</p><p class="sm">The full STM32H743 board design process (Korean edition)</p><a class="btn" href="#">About the book</a></section>
+<section class="sbox"><h2>Need help on site?</h2><p class="sm">RS-485, Modbus, sensors and STM32 — hands-on troubleshooting.</p><a class="btn ghost2" href="/field-site/en/contact/">Contact</a></section>
+</aside></div>
+<footer class="foot"><div>Field Fix Notes · Naturewide</div>
+<div><a href="mailto:enjoychul@naver.com">enjoychul@naver.com</a> · <a href="https://www.youtube.com/@">YouTube</a></div></footer>
+<script src="/field-site/assets/search.js" defer></script>
+</body></html>

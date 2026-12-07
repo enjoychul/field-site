@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>현장맨 김폭기 — 현장에서 실제로 터진 고장과, 고친 방법</title>
+<meta name="description" content="현장에서 실제로 터진 고장과, 고친 방법">
+<link rel="canonical" href="https://field.naturewide.co.kr/"><link rel="alternate" hreflang="ko" href="https://field.naturewide.co.kr/"><link rel="alternate" hreflang="en" href="https://field.naturewide.co.kr/en/"><link rel="alternate" hreflang="x-default" href="https://field.naturewide.co.kr/en/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="현장맨 김폭기"><meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="현장맨 김폭기 — 현장에서 실제로 터진 고장과, 고친 방법"><meta property="og:description" content="현장에서 실제로 터진 고장과, 고친 방법"><meta property="og:url" content="https://field.naturewide.co.kr/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/field-site/assets/site.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "현장맨 김폭기", "url": "https://field.naturewide.co.kr/", "inLanguage": "ko", "description": "현장에서 실제로 터진 고장과, 고친 방법", "publisher": {"@type": "Organization", "name": "Naturewide", "url": "https://naturewide.co.kr"}}</script>
+</head><body>
+<header class="top"><a class="brand" href="/field-site/">현장맨 김폭기</a>
+<div class="ts"><label for="ts" class="sr">사이트 검색</label><input id="ts" type="search" placeholder="증상으로 검색 — 예: 22억, 40001, 출력 0V" autocomplete="off"><div id="tsr" class="tsr" hidden></div></div>
+<nav><a href="/field-site/#notes">고장 노트</a><a href="/field-site/#tools">무료 도구</a><a href="https://www.youtube.com/@">YouTube</a><a class="lang" href="/field-site/en/" hreflang="en">English</a><a class="cta" href="/field-site/contact/">현장 문의</a></nav></header>
+<section class="hero">
+  <p class="kicker">현장에서 실제로 터진 고장과, 고친 방법</p>
+  <div class="sheet">
+    <div id="graph" aria-label="항목 연결 지도"></div>
+    <div class="legend"><span><i style='background:#1f47b8'></i>485·Modbus</span><span><i style='background:#17805a'></i>센서·현장</span><span><i style='background:#9b2318'></i>전원부·PCB</span><span><i style='background:#b07a00'></i>무료 도구</span><span><i style='background:#5b4fc4'></i>전자책·문의</span><span><i class="g"></i>준비 중</span></div>
+    <table class="titleblock" aria-hidden="true">
+      <tr><td>Sheet</td><td>현장 노트 지도</td></tr><tr><td>Items</td><td>5 / 20</td></tr><tr><td>Update</td><td>2026-12-07</td></tr>
+    </table>
+  </div>
+  <p class="gh">점을 누르면 연결된 항목이 보이고, 한 번 더 누르면 그 페이지로 갑니다.</p>
+</section>
+<div class="wrap"><main><section id="tools"><h2>무료 도구</h2><div class="grid"><a class="card" href="/field-site/tools/modbus-address/" data-q="Modbus 번지 변환기 40001·30010 같은 번지를 넣으면 종류, 펑션코드, 실제 주소(0부터)를 바로 알려줍니다.  
+   매뉴얼에 적힌 번지 
+   
+     
+     40001 
+     30010 
+     400123 
+   
+    
+   
+      종류  —  
+      읽기 펑션코드  —  
+      실제 주소 (0부터)  —  
+      16진수  —  
+   
+    
+ 
+
+ 
+(()=&gt;{
+const T={&#x27;0&#x27;:[&#x27;코일 (Coil)&#x27;,&#x27;1 읽기 · 5/15 쓰기&#x27;],&#x27;1&#x27;:[&#x27;입력 상태 (Discrete Input)&#x27;,&#x27;2 읽기 전용&#x27;],&#x27;3&#x27;:[&#x27;입력 레지스터 (Input Register)&#x27;,&#x27;4 읽기 전용&#x27;],&#x27;4&#x27;:[&#x27;홀딩 레지스터 (Holding Register)&#x27;,&#x27;3 읽기 · 6/16 쓰기&#x27;]};
+const $=id=&gt;document.getElementById(id);
+function run(){
+  const v=$(&#x27;a-in&#x27;).value.trim(); $(&#x27;a-err&#x27;).textContent=&#x27;&#x27;;
+  const set=(t,f,a,h,hint)=&gt;{$(&#x27;a-type&#x27;).textContent=t;$(&#x27;a-fc&#x27;).textContent=f;$(&#x27;a-addr&#x27;).textContent=a;$(&#x27;a-hex&#x27;).textContent=h;$(&#x27;a-hint&#x27;).textContent=hint||&#x27;&#x27;;};
+  if(!/^\d{5,6}$/.test(v)){ if(v) $(&#x27;a-err&#x27;).textContent=&#x27;5자리(40001) 또는 6자리(400001) 번지를 숫자로 넣어 주세요.&#x27;; set(&#x27;—&#x27;,&#x27;—&#x27;,&#x27;—&#x27;,&#x27;—&#x27;); return; }
+  const k=v[0], n=parseInt(v.slice(1),10);
+  if(!T[k]){ $(&#x27;a-err&#x27;).textContent=&#x27;앞자리는 0, 1, 3, 4 중 하나여야 합니다. (&#x27;+k+&#x27;은 Modbus 표준 종류가 아님)&#x27;; set(&#x27;—&#x27;,&#x27;—&#x27;,&#x27;—&#x27;,&#x27;—&#x27;); return; }
+  if(n 65535){ $(&#x27;a-err&#x27;).textContent=&#x27;주소가 65535를 넘습니다.&#x27;; set(&#x27;—&#x27;,&#x27;—&#x27;,&#x27;—&#x27;,&#x27;—&#x27;); return; }
+  set(T[k][0],&#x27;FC &#x27;+T[k][1],a.toLocaleString(),&#x27;0x&#x27;+a.toString(16).toUpperCase().padStart(4,&#x27;0&#x27;),
+   &#x27;값이 엉뚱하면 &#x27;+(a&gt;0?(a-1)+&#x27; 또는 &#x27;:&#x27;&#x27;)+(a+1)+&#x27; 번으로도 읽어 보세요. 장비에 따라 1부터 세는 경우가 있습니다.&#x27;);
+}
+$(&#x27;a-in&#x27;).addEventListener(&#x27;input&#x27;,run);
+document.querySelectorAll(&#x27;#addr [data-ex]&#x27;).forEach(b=&gt;b.onclick=()=&gt;{$(&#x27;a-in&#x27;).value=b.dataset.ex;run();});
+run();
+})();
+ 
+
+ 사용법 
+ 
+ 매뉴얼에 적힌 5자리(40001) 또는 6자리(400001) 번지를 그대로 넣습니다. 
+  실제 주소 를 PLC·HMI·게이트웨이 설정에 넣고,  펑션코드 를 맞춥니다. 
+ 계산은 이 페이지 안에서만 "><span class='dot' style='background:#b07a00'></span><span class='ct'>Modbus 번지 변환기</span><span class='cs'>40001·30010 같은 번지를 넣으면 종류, 펑션코드, 실제 주소(0부터)를 바로 알려줍니다.</span></a><a class="card" href="/field-site/tools/modbus-float/" data-q="32비트·Float 변환기 (워드 스왑) 레지스터 두 칸 값을 넣으면 순서 4가지(ABCD·CDAB·BADC·DCBA)로 정수·실수를 전부 풀어서 맞는 순서를 찾아 줍니다.  
+   
+      첫 번째 레지스터   
+      두 번째 레지스터   
+   
+   
+     예시 
+     적산 10만 (거꾸로) 
+     Float 12.5 
+     Float 10.0 (16진) 
+   
+   10진수(34464) 또는 16진수(0x86A0) 모두 됩니다. 
+    
+    
+       순서  부호 없는 정수  부호 있는 정수  실수 (Float)   
+      
+    
+   현장 값(유량·온도·pH)과 비슷한 줄이 정답 순서입니다. 그 순서를 장비 설정(Word swap / Byte swap)에 넣으세요. 
+ 
+
+ 
+(()=&gt;{
+const $=id=&gt;document.getElementById(id);
+const P=s=&gt;{s=String(s).trim().toLowerCase(); if(/^0x[0-9a-f]{1,4}$/.test(s))return parseInt(s,16); if(/^\d{1,5}$/.test(s)){const n=+s;return n {if(!isFinite(f))return String(f);const a=Math.abs(f);if(a!==0&amp;&amp;(a =1e9))return f.toExponential(4);return (+f.toFixed(4)).toLocaleString(undefined,{maximumFractionDigits:4});};
+function run(){
+  const a=P($(&#x27;f-r1&#x27;).value), b=P($(&#x27;f-r2&#x27;).value); $(&#x27;f-err&#x27;).textContent=&#x27;&#x27;; const tb=$(&#x27;f-out&#x27;); tb.textContent=&#x27;&#x27;;
+  if(isNaN(a)||isNaN(b)){ $(&#x27;f-err&#x27;).textContent=&#x27;각 칸에 0~65535 사이 숫자 또는 0x0000~0xFFFF 16진수를 넣어 주세요.&#x27;; return; }
+  const A=a&gt;&gt;8,B=a&amp;255,C=b&gt;&gt;8,D=b&amp;255;
+  const orders=[[&#x27;ABCD&#x27;,&#x27;그대로 (Big-endian)&#x27;,[A,B,C,D]],[&#x27;CDAB&#x27;,&#x27;워드 스왑&#x27;,[C,D,A,B]],[&#x27;BADC&#x27;,&#x27;바이트 스왑&#x27;,[B,A,D,C]],[&#x27;DCBA&#x27;,&#x27;둘 다 스왑&#x27;,[D,C,B,A]]];
+  orders.forEach(([k,n,by])=&gt;{
+    const dv=new DataView(new ArrayBuffer(4)); by.forEach((x,i)=&gt;dv.setUint8(i,x));
+    const tr=document.createElement(&#x27;tr&#x27;);
+    const td=t=&gt;{const e=document.createElement(&#x27;td&#x27;);e.textContent=t;tr.appendChild(e);};
+    const th=document.createElement(&#x27;th&#x27;); th.textContent=k; const sm=document.createElement(&#x27;small&#x27;); sm.textContent=n; th.appendChild(sm); t"><span class='dot' style='background:#b07a00'></span><span class='ct'>32비트·Float 변환기 (워드 스왑)</span><span class='cs'>레지스터 두 칸 값을 넣으면 순서 4가지(ABCD·CDAB·BADC·DCBA)로 정수·실수를 전부 풀어서 맞는 순서를 찾아 줍니다.</span></a></div></section>
+
+<section id="notes"><h2>고장 노트</h2><div class="grid"><a class="card" href="/field-site/notes/pcb-boot-cap/" data-q="100nF 하나 빠지면 PCB가 꽝 — BOOT 커패시터 벅 컨버터의 BOOT 커패시터가 없으면 위쪽 스위치를 못 켜서 출력이 0V. 인터넷 회로를 가져다 쓸 때 가장 흔히 빠지는 부품.  상황 
+ 산업용 보드(STM32H743 캐리어)를 직접 설계하면서 전원부를 먼저 잡았다. 24V를 받아 5V, 다시 3.3V로 내리는 구조다. 
+ 처음에는 인터넷에 있는 전원 회로를 가져다 썼다. 그런데 그 회로들이  다 맞는 게 아니었다.  AI에게 여러 번 검토를 시켰고, 그중 하나가  BOOT 커패시터 누락 이었다. 
+   
+ 전원부 순서 
+ 입력 단자 →  퓨즈  →  역전압 다이오드  →  TVS  →  벅 컨버터  → 캐치 다이오드 → 5V → 3.3V 
+ 보호 소자는 서지가 보드 안쪽으로 들어오기 전에 잡도록  보드 가장자리 에 둔다. 
+ BOOT 핀이 하는 일 
+   
+ TPS54360B의  1번 BOOT 핀 과  8번 SW 핀  사이에  100nF(C6)  가 들어간다. 
+ 벅 컨버터 안의 위쪽 스위치를 켜려면 입력 전압보다 더 높은 전압이 필요하다. 이 커패시터가 스위칭할 때마다 전압을  펌프질 해서 그 높은 전압을 만들어 준다. 
+   
+ 
+ 있으면 → 위쪽 스위치 ON →  5V 출력  
+ 없으면 → 위쪽 스위치를 못 켬 →  출력 0V , 돈 들여 만든 PCB가 안 돈다 
+ 
+ 체크 포인트 
+ 
+ 데이터시트의  응용 회로(Typical Application)  와 내 회로를 부품 하나하나 대조한다. 인터넷 회로는 참고만. 
+ BOOT 커패시터는 데이터시트 권장값(이 칩은 0.1µF)과  위치 (BOOT↔SW 최단거리)까지 확인한다. 
+ 전원부는 PCB 주문 전에  AI 검토 + 내 눈 검토  두 번 거친다. 
+ 
+ 이 보드의 전원부 설계 전 과정(부품 선정 계산, 보호 회로, 극성 확인)은 전자책 4장에 정리했다. "><span class='dot' style='background:#9b2318'></span><span class='ct'>100nF 하나 빠지면 PCB가 꽝 — BOOT 커패시터</span><span class='ep'>16편</span><span class='cs'>벅 컨버터의 BOOT 커패시터가 없으면 위쪽 스위치를 못 켜서 출력이 0V. 인터넷 회로를 가져다 쓸 때 가장 흔히 빠지는 부품.</span></a><a class="card" href="/field-site/notes/word-swap/" data-q="적산 유량 10만인데 22억이 찍힌다 레지스터 한 칸은 65,535까지. 큰 숫자는 두 칸에 나눠 담는데, 앞뒤 순서를 거꾸로 읽으면 10만이 22억이 된다.  증상 
+ 유량계 적산값이  100,000 이어야 하는데 화면에는  2,258,632,705 (약 22억)가 찍힌다. 값이 조금씩 틀린 게 아니라 말도 안 되게 크다. 
+ 원인 — 두 칸의 앞뒤 순서 
+ Modbus 레지스터 한 칸은 16비트, 0~65,535까지만 담는다. 그보다 큰 숫자는  두 칸(32비트)  에 나눠 담는다. 
+ 100,000을 16진수로 쓰면  0x0001 86A0 이다. 
+ 
+ 
+ 
+  
+ 첫 칸 
+ 둘째 칸 
+ 읽은 값 
+ 
+ 
+ 
+ 
+ 장비가 보낸 순서 
+  0x0001  (1) 
+  0x86A0  (34,464) 
+ 100,000 ✓ 
+ 
+ 
+ 순서를 거꾸로 읽으면 
+  0x86A0  
+  0x0001  
+ 2,258,632,705 ✗ 
+ 
+ 
+ 
+ 이 앞뒤 순서를 어렵게는  엔디언 이라고 부르지만, 현장에서는 그냥 &quot;어느 칸이 윗자리냐&quot;만 알면 된다. 
+ 해결 
+ 프로그램(PLC·HMI·게이트웨이)에서  두 칸의 상하위를 바꿔서(스왑)  읽는다. 설정 이름은 장비마다 다르다. 
+ 
+ Word swap / Swap words 
+ CDAB / BADC / DCBA 같은 순서 선택 
+ Big-endian / Little-endian 
+ 
+ 현장 체크 포인트 
+ 
+ 값이 말도 안 되게 크거나, 음수가 튀어나오면 →  순서부터  의심한다. 
+ 실수(float)값도 똑같다. 순서가 틀리면 0.000… 이나 엄청 큰 수가 나온다. 
+ 같은 장비라도 펌웨어 버전마다 순서가 다른 경우가 있다. 한 대 맞췄다고 전부 맞다고 보지 않는다. 
+ 
+ 바로 계산해 보기 
+ 레지스터 두 칸 값을 넣으면 순서 4가지로 전부 풀어 주는  32비트·Float 변환기 에서 어느 순서가 맞는지 바로 찾을 수 있다. "><span class='dot' style='background:#1f47b8'></span><span class='ct'>적산 유량 10만인데 22억이 찍힌다</span><span class='ep'>14편</span><span class='cs'>레지스터 한 칸은 65,535까지. 큰 숫자는 두 칸에 나눠 담는데, 앞뒤 순서를 거꾸로 읽으면 10만이 22억이 된다.</span></a><a class="card" href="/field-site/notes/modbus-40001/" data-q="매뉴얼엔 40001인데 프로그램엔 0번? Modbus 번지 앞자리 4·3은 종류 표시, 실제 주소는 하나 빼서 0부터. 값이 엉뚱하면 한 칸 밀림부터 의심.  증상 
+ 센서 매뉴얼에는  40001번지 라고 적혀 있는데, PLC나 프로그램에서는  0번 을 넣어야 값이 나온다. 반대로 40001을 그대로 넣으면 엉뚱한 값이 나오거나 통신 오류가 난다. 
+ 원인 — 앞자리는 &quot;종류&quot;, 주소는 0부터 
+ 5자리 번지의 맨 앞 숫자는 주소가 아니라  데이터 종류 표시 다. 
+ 
+ 
+ 
+ 표기 
+ 종류 
+ 읽는 펑션코드 
+ 실제 주소 
+ 
+ 
+ 
+ 
+ 0xxxx 
+ 코일 
+ 1 
+ 하나 빼서 0부터 
+ 
+ 
+ 1xxxx 
+ 입력 상태 
+ 2 
+ 하나 빼서 0부터 
+ 
+ 
+ 3xxxx 
+ 입력 레지스터 
+  4  
+ 하나 빼서 0부터 
+ 
+ 
+ 4xxxx 
+ 홀딩 레지스터 
+  3  
+ 하나 빼서 0부터 
+ 
+ 
+ 
+ 
+  40001 → 홀딩 레지스터, 펑션코드 3, 주소 0  
+ 40010 → 주소 9 
+ 30001 → 입력 레지스터, 펑션코드 4, 주소 0 
+ 
+ 홀딩(holding)은 말 그대로 값을  잡아 두는  칸이다. 
+ 현장 체크 포인트 
+ 
+ pH가 7이어야 하는데 엉뚱한 값이 나온다 →  한 칸 밀렸는지 부터 의심한다. 주소를 ±1 해서 다시 읽어 본다. 
+ 어떤 장비·프로그램은 처음부터 1부터 세는 경우도 있다. 매뉴얼에 &quot;0-based / 1-based&quot; 표기가 있는지 본다. 
+ 4로 시작하는데 펑션코드 4로 읽고 있지 않은지 확인한다.  4xxxx는 펑션코드 3 이다. 
+ 
+ 바로 계산해 보기 
+ 번지를 넣으면 종류·펑션코드·실제 주소가 나오는  Modbus 번지 변환기 를 만들어 두었다. "><span class='dot' style='background:#1f47b8'></span><span class='ct'>매뉴얼엔 40001인데 프로그램엔 0번?</span><span class='ep'>13편</span><span class='cs'>Modbus 번지 앞자리 4·3은 종류 표시, 실제 주소는 하나 빼서 0부터. 값이 엉뚱하면 한 칸 밀림부터 의심.</span></a></div></section>
+<section class="band">
+<div><h2>현장에서 막혔나요?</h2><p>485·Modbus 통신, 센서 연결, STM32 보드·펌웨어, 모니터링(InfluxDB·Grafana) 구축까지 직접 해결합니다.</p></div>
+<div class="bandbtn"><a class="btn" href="/field-site/contact/">현장 문의</a><a class="btn ghost" href="#">전자책 보기</a></div></section>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.8.5/dist/d3.min.js"></script>
+<script src="/field-site/assets/graph.js"></script></main><aside class="side">
+<section class="sbox yt"><h2>쇼츠 바로가기</h2><ul><li><a href="https://www.youtube.com/@"><b>16편</b> BOOT 커패시터</a></li><li><a href="https://www.youtube.com/@"><b>14편</b> 워드 스왑</a></li><li><a href="https://www.youtube.com/@"><b>13편</b> 40001 번지</a></li></ul><a class="sall" href="https://www.youtube.com/@">채널 전체 보기</a></section>
+
+<section class="sbox book"><h2>전자책</h2><p>「AI와 함께, 산업용 보드를 혼자 만들다」</p><p class="sm">STM32H743 산업용 보드를 AI와 함께 설계한 전 과정</p><a class="btn" href="#">전자책 보기</a></section>
+<section class="sbox"><h2>현장 문의</h2><p class="sm">485·Modbus·센서·STM32 현장 문제를 직접 해결합니다.</p><a class="btn ghost2" href="/field-site/contact/">현장 문의</a></section>
+</aside></div>
+<footer class="foot"><div>현장맨 김폭기 · Naturewide</div>
+<div><a href="mailto:enjoychul@naver.com">enjoychul@naver.com</a> · <a href="https://www.youtube.com/@">YouTube</a></div></footer>
+<script src="/field-site/assets/search.js" defer></script>
+</body></html>

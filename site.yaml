@@ -1,0 +1,113 @@
+# 사이트 설정 — 여기만 고치면 전체 반영
+base_url: https://field.naturewide.co.kr
+email: enjoychul@naver.com
+youtube: https://www.youtube.com/@   # TODO: 채널 주소
+
+# 애드센스 승인 후 입력 (비워 두면 광고 안 나옴)
+adsense_client: ""        # 예: ca-pub-1234567890123456
+ad_slot_side: ""          # 사이드바 세로 광고
+ad_slot_article: ""       # 본문 중간 광고
+ad_slot_infeed: ""        # 첫 화면 목록 사이 광고
+
+categories:
+  m: {name_ko: 485·Modbus, name_en: RS-485 & Modbus, color: "#1f47b8"}
+  s: {name_ko: 센서·현장, name_en: Sensors & Field, color: "#17805a"}
+  p: {name_ko: 전원부·PCB, name_en: Power & PCB, color: "#9b2318"}
+  t: {name_ko: 무료 도구, name_en: Free tools, color: "#b07a00"}
+  b: {name_ko: 전자책·문의, name_en: Book & contact, color: "#5b4fc4"}
+
+lang:
+  ko:
+    lang_name: 한국어
+    title: 현장맨 김폭기
+    tagline: 현장에서 실제로 터진 고장과, 고친 방법
+    author: 현장맨 김폭기
+    search: 사이트 검색
+    search_ph: "증상으로 검색 — 예: 22억, 40001, 출력 0V"
+    nav_notes: 고장 노트
+    nav_tools: 무료 도구
+    soon: 준비 중
+    related: 연결된 항목
+    ep: "{n}편"
+    ep_long: "유튜브 쇼츠 {n}편"
+    yt_h: 쇼츠 바로가기
+    yt_all: 채널 전체 보기
+    book_h: 전자책
+    book_title: 「AI와 함께, 산업용 보드를 혼자 만들다」
+    book_sub: STM32H743 산업용 보드를 AI와 함께 설계한 전 과정
+    book_url: "#"            # TODO: 크몽 전자책 주소
+    book_btn: 전자책 보기
+    contact_h: 현장 문의
+    contact_sub: 485·Modbus·센서·STM32 현장 문제를 직접 해결합니다.
+    contact_btn: 현장 문의
+    band_h: 현장에서 막혔나요?
+    band_p: 485·Modbus 통신, 센서 연결, STM32 보드·펌웨어, 모니터링(InfluxDB·Grafana) 구축까지 직접 해결합니다.
+    contact_lede: 통신이 안 되거나, 값이 이상하거나, 보드를 새로 만들어야 할 때 연락 주세요.
+    contact_what: 이런 일을 합니다
+    contact_how: 연락 방법
+    contact_hint: 장비 모델명, 증상, 현장 사진 한두 장을 같이 보내 주시면 빨리 답할 수 있습니다.
+    services:
+      - RS-485·Modbus 통신 문제 진단과 연결 (PLC·센서·인버터·유량계)
+      - 센서 값 수집과 모니터링 구축 (게이트웨이, InfluxDB, Grafana)
+      - STM32 보드 설계·펌웨어 수정
+      - 설비 가동률·현장 데이터 원격 감시
+    graph_label: 항목 연결 지도
+    graph_hint: 점을 누르면 연결된 항목이 보이고, 한 번 더 누르면 그 페이지로 갑니다.
+    sheet: 현장 노트 지도
+    ad: 광고
+    ad_ph: 광고 자리
+  en:
+    lang_name: English
+    title: Field Fix Notes
+    tagline: Real failures from industrial sites — and how they were fixed
+    author: Field Fix Notes
+    search: Search
+    search_ph: "Search by symptom — e.g. 40001, huge value, 0V output"
+    nav_notes: Field notes
+    nav_tools: Free tools
+    soon: coming soon
+    related: Related
+    ep: "#{n}"
+    ep_long: "YouTube Shorts #{n}"
+    yt_h: Watch the Shorts
+    yt_all: See the channel
+    book_h: Book
+    book_title: Building an Industrial Board Solo, with AI
+    book_sub: The full STM32H743 board design process (Korean edition)
+    book_url: "#"
+    book_btn: About the book
+    contact_h: Need help on site?
+    contact_sub: RS-485, Modbus, sensors and STM32 — hands-on troubleshooting.
+    contact_btn: Contact
+    band_h: Stuck on site?
+    band_p: RS-485/Modbus communication, sensor wiring, STM32 boards and firmware, monitoring with InfluxDB and Grafana — solved hands-on.
+    contact_lede: When communication drops, values look wrong, or you need a new board — get in touch.
+    contact_what: What I do
+    contact_how: How to reach me
+    contact_hint: Include the device model, the symptom and a photo or two of the site. Remote help in English; on-site work in Korea.
+    services:
+      - RS-485 and Modbus troubleshooting (PLCs, sensors, drives, flow meters)
+      - Sensor data collection and monitoring (gateways, InfluxDB, Grafana)
+      - STM32 board design and firmware fixes
+      - Remote monitoring of equipment uptime and field data
+    graph_label: Map of linked topics
+    graph_hint: Tap a dot to see what it connects to; tap it again to open the page.
+    sheet: Field note map
+    ad: Advertisement
+    ad_ph: Ad slot
+
+# 아직 페이지가 없는 주제 (그래프에 흐리게 표시, 클릭 안 됨)
+planned:
+  - {slug: rs485-basics, title_ko: 485 기초, title_en: RS-485 basics, cat: m, links: [modbus-40001]}
+  - {slug: baud-8n1, title_ko: 통신 속도 8N1, title_en: Baud rate & 8N1, cat: m, links: [rs485-basics]}
+  - {slug: daisy-chain, title_ko: 데이지체인, title_en: Daisy chain wiring, cat: m, links: [rs485-basics, termination]}
+  - {slug: termination, title_ko: 종단저항, title_en: Termination resistor, cat: m, links: [rs485-basics]}
+  - {slug: ab-swap, title_ko: "A/B 반대로 꽂기", title_en: "A/B swapped", cat: m, links: [rs485-basics]}
+  - {slug: shield-ground, title_ko: 센서값 튐·실드 접지, title_en: Noisy readings & shield ground, cat: s, links: [rs485-basics]}
+  - {slug: sensor-output, title_ko: 센서 출력 타입, title_en: Sensor output types, cat: s, links: [rs485-basics, do-sensor]}
+  - {slug: do-sensor, title_ko: 폭기조 DO 센서, title_en: DO sensor in aeration tank, cat: s, links: []}
+  - {slug: pcb-cheap-diode, title_ko: 싼 다이오드 핀 반대, title_en: Cheaper diode, reversed pins, cat: p, links: [pcb-boot-cap]}
+  - {slug: pcb-dc-bias, title_ko: "22µF가 12µF?", title_en: "22µF becomes 12µF", cat: p, links: [pcb-boot-cap]}
+  - {slug: pcb-tvs-rating, title_ko: TVS와 커패시터 정격, title_en: TVS clamp vs cap rating, cat: p, links: [pcb-boot-cap]}
+  - {slug: tool-4-20ma, title_ko: 4-20mA 환산기, title_en: 4-20mA scaler, cat: t, links: [sensor-output]}
+  - {slug: tool-485-check, title_ko: 485 점검표, title_en: RS-485 checklist, cat: t, links: [baud-8n1, termination]}

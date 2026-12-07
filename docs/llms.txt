@@ -1,0 +1,21 @@
+# Field Fix Notes / 현장맨 김폭기
+
+## 현장맨 김폭기 (ko)
+> 현장에서 실제로 터진 고장과, 고친 방법
+
+- [매뉴얼엔 40001인데 프로그램엔 0번?](https://field.naturewide.co.kr/notes/modbus-40001/): Modbus 번지 앞자리 4·3은 종류 표시, 실제 주소는 하나 빼서 0부터. 값이 엉뚱하면 한 칸 밀림부터 의심.
+- [100nF 하나 빠지면 PCB가 꽝 — BOOT 커패시터](https://field.naturewide.co.kr/notes/pcb-boot-cap/): 벅 컨버터의 BOOT 커패시터가 없으면 위쪽 스위치를 못 켜서 출력이 0V. 인터넷 회로를 가져다 쓸 때 가장 흔히 빠지는 부품.
+- [적산 유량 10만인데 22억이 찍힌다](https://field.naturewide.co.kr/notes/word-swap/): 레지스터 한 칸은 65,535까지. 큰 숫자는 두 칸에 나눠 담는데, 앞뒤 순서를 거꾸로 읽으면 10만이 22억이 된다.
+- [Modbus 번지 변환기](https://field.naturewide.co.kr/tools/modbus-address/): 40001·30010 같은 번지를 넣으면 종류, 펑션코드, 실제 주소(0부터)를 바로 알려줍니다.
+- [32비트·Float 변환기 (워드 스왑)](https://field.naturewide.co.kr/tools/modbus-float/): 레지스터 두 칸 값을 넣으면 순서 4가지(ABCD·CDAB·BADC·DCBA)로 정수·실수를 전부 풀어서 맞는 순서를 찾아 줍니다.
+
+## Field Fix Notes (en)
+> Real failures from industrial sites — and how they were fixed
+
+- [The manual says 40001, but the PLC wants 0?](https://field.naturewide.co.kr/en/notes/modbus-40001/): In Modbus, the leading 4 or 3 is a register type, not part of the address. Subtract one and count from zero. If a value looks wrong, suspect an off-by-one first.
+- [One missing 100nF cap, one dead PCB — the bootstrap capacitor](https://field.naturewide.co.kr/en/notes/pcb-boot-cap/): Without the BOOT capacitor, a buck converter can't turn on its high-side switch and the output stays at 0V. It's the part most often missing from power circuits copied off the internet.
+- [The flow totalizer should read 100,000 — it shows 2.26 billion](https://field.naturewide.co.kr/en/notes/word-swap/): One Modbus register holds up to 65,535. Bigger numbers span two registers, and reading them in the wrong order turns 100,000 into 2,258,632,705.
+- [Modbus address converter](https://field.naturewide.co.kr/en/tools/modbus-address/): Enter an address like 40001 or 30010 and get the register type, function code and zero-based protocol address.
+- [32-bit and float converter (word swap)](https://field.naturewide.co.kr/en/tools/modbus-float/): Enter two register values and see them decoded in all four byte orders — ABCD, CDAB, BADC, DCBA — as integers and floats, so you can spot the right one.
+
+Contact: enjoychul@naver.com
