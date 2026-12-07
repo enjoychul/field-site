@@ -25,7 +25,7 @@
 <main class="center"><article class="doc">
 <p class="crumbs"><a href="/en/">Field Fix Notes</a> › <span>Power &amp; PCB</span></p>
 <h1>A cheaper diode almost shorted 5 V — recheck polarity</h1>
-<a class="shorts" href="https://www.youtube.com/@hyunjangman"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="#ff0033"/><path d="M10 8.5v7l6-3.5z" fill="#fff"/></svg><span class="sl">Watch on YouTube Shorts</span><span class="se">#16</span><span class="st">One missing 100nF cap, one dead PCB — the bootstrap capacitor</span></a>
+<a class="shorts" href="https://www.youtube.com/@hyunjangman"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="#ff0033"/><path d="M10 8.5v7l6-3.5z" fill="#fff"/></svg><span class="sl">Watch on YouTube Shorts</span><span class="se">#17</span><span class="st">A cheaper diode almost shorted 5 V — recheck polarity</span></a>
 <p class="lede">To cut cost, the buck converter&#x27;s catch diode was changed from SS36 to SS210 — and the two parts&#x27; symbol pins ran in opposite directions. Built as drawn, it would have shorted. Recheck polarity every time a part changes.</p>
 <h2 id="s1">What happened</h2>
 <p>On v1.1 of an industrial board (an STM32H743 carrier), the 5 V buck converter's catch diode (D3) was changed from SS36 to <strong>SS210</strong> to <strong>cut cost</strong>. On paper it looked at least as good, so the part was simply swapped in the schematic.</p>
@@ -143,7 +143,7 @@
 </tr>
 <tr>
 <td>Why</td>
-<td>Cost (fewer part types that add assembly fees)</td>
+<td>Cost (fewer part types that add assembly fees) — and the part was out of stock</td>
 </tr>
 <tr>
 <td>Found</td>

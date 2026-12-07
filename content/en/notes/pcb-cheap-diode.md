@@ -3,6 +3,7 @@ title: A cheaper diode almost shorted 5 V — recheck polarity
 short: Cheap diode, reversed pins
 slug: pcb-cheap-diode
 cat: p
+episode: 17
 date: 2026-12-07
 summary: To cut cost, the buck converter's catch diode was changed from SS36 to SS210 — and the two parts' symbol pins ran in opposite directions. Built as drawn, it would have shorted. Recheck polarity every time a part changes.
 links: [pcb-boot-cap, pcb-dc-bias, pcb-tvs-rating]
@@ -74,7 +75,7 @@ All three (symbol bar → footprint band → part band) must line up. Skip check
 |---|---|
 | Board | STM32H743 industrial carrier v1.1, 24 V → 5 V buck (TPS54360) |
 | Part changed | Catch diode D3: SS36 → SS210 |
-| Why | Cost (fewer part types that add assembly fees) |
+| Why | Cost (fewer part types that add assembly fees) — and the part was out of stock |
 | Found | Polarity re-check after the schematic, before ordering |
 | Fix | Rotate D3 180° |
 | If missed | Switch node shorted to GND through the diode → no 5 V, dead board |
