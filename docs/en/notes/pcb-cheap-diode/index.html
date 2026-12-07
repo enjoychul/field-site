@@ -28,28 +28,151 @@
 <a class="shorts" href="https://www.youtube.com/@hyunjangman"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="#ff0033"/><path d="M10 8.5v7l6-3.5z" fill="#fff"/></svg><span class="sl">Watch on YouTube Shorts</span><span class="se">#16</span><span class="st">One missing 100nF cap, one dead PCB — the bootstrap capacitor</span></a>
 <p class="lede">To cut cost, the buck converter&#x27;s catch diode was changed from SS36 to SS210 — and the two parts&#x27; symbol pins ran in opposite directions. Built as drawn, it would have shorted. Recheck polarity every time a part changes.</p>
 <h2 id="s1">What happened</h2>
-<p>On v1.1 of an industrial board (an STM32H743 carrier), the buck converter's catch diode was changed from SS36 to <strong>SS210</strong> to <strong>cut cost</strong>. On paper it looked at least as good, so the part was simply swapped in the schematic.</p>
+<p>On v1.1 of an industrial board (an STM32H743 carrier), the 5 V buck converter's catch diode (D3) was changed from SS36 to <strong>SS210</strong> to <strong>cut cost</strong>. On paper it looked at least as good, so the part was simply swapped in the schematic.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>SS36 (original)</th>
+<th>SS210 (replacement)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reverse voltage</td>
+<td>60 V</td>
+<td><strong>100 V</strong></td>
+</tr>
+<tr>
+<td>Forward current</td>
+<td>3 A</td>
+<td>2 A</td>
+</tr>
+<tr>
+<td>Current this circuit needs</td>
+<td>inductor peak ≈ 1.7 A</td>
+<td>same</td>
+</tr>
+<tr>
+<td>Reason for change</td>
+<td>—</td>
+<td>cost</td>
+</tr>
+</tbody>
+</table>
+<p>Higher voltage, enough current. So far the call was right. The problem was somewhere <strong>the spec table doesn't show</strong>.</p>
 <p><img alt="Libraries number diode pins differently (example)" src="/assets/img/fig/pcb-cheap-diode-en.svg" /></p>
-<h2 id="s2">Caught at the final polarity check</h2>
+<h2 id="s2">What a catch diode does</h2>
+<p>When the buck converter's high-side switch turns off, the inductor wants to keep its current flowing. The catch diode is the path for that current: from GND, through the diode, back to SW (the switch node).</p>
+<ul>
+<li><strong>Anode = GND, cathode = SW</strong> is the correct direction.</li>
+<li>Normally, when SW rises to 24 V, the diode is reverse-biased and blocks.</li>
+</ul>
+<h2 id="s3">Caught at the final polarity check</h2>
 <p>After the schematic was done, every polarised part was checked one by one.</p>
 <ul>
 <li>Input electrolytic pin 1 (+) = +24 V</li>
 <li>3.3 V tantalum pin 1 (+) = 3.3 V</li>
 <li>Catch diode pin 1 (cathode) = switch node</li>
 </ul>
-<p>That's where it showed: <strong>the two parts' symbols had their pins in opposite directions</strong>. Built as drawn, the supply would have <strong>shorted</strong>.</p>
-<h2 id="s3">Why this happens</h2>
+<p>That's where it showed: <strong>the two parts' symbols had their pins in opposite directions</strong>. Dropping the SS210 into the SS36's place put the anode where the cathode should be, on SW.</p>
+<h2 id="s4">If it had been built</h2>
+<p>With the diode reversed, every time the high-side switch turns on, the 24 V on SW passes <strong>forward</strong> through the diode straight to GND.</p>
 <ul>
-<li>Some libraries make pin 1 the anode, others the cathode.</li>
-<li>Sometimes the symbol is right but the <strong>footprint's pin 1 is reversed</strong>.</li>
+<li>The input supply is <strong>shorted</strong> through the switch and the diode</li>
+<li>No 5 V, so the MCU, comms and sensors all stop</li>
+<li>The diode or the buck IC can be damaged</li>
 </ul>
-<h2 id="s4">Checklist</h2>
+<p>It was caught before the PCB was ordered and fixed by <strong>rotating D3 180°</strong>.</p>
+<h2 id="s5">How to read diode direction</h2>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Cathode mark</th>
+<th>How to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Schematic symbol</td>
+<td>The <strong>bar</strong> at the triangle's tip</td>
+<td>Check whether the bar-side pin is number 1 or 2</td>
+</tr>
+<tr>
+<td>PCB footprint</td>
+<td>The pad on the <strong>band/line</strong> side of the silkscreen</td>
+<td>The band-side pad number must match the symbol's cathode number</td>
+</tr>
+<tr>
+<td>Real part</td>
+<td>The <strong>white/grey band</strong> on the body</td>
+<td>Confirm band = cathode in the datasheet outline</td>
+</tr>
+<tr>
+<td>Multimeter</td>
+<td><strong>Black lead</strong> side in diode mode</td>
+<td>Shows roughly 0.2–0.5 V (Schottky) only with red = anode, black = cathode; reversed reads OL</td>
+</tr>
+</tbody>
+</table>
+<p>All three (symbol bar → footprint band → part band) must line up. Skip checking the numbers just because "the shape looks the same" and this is exactly what happens.</p>
+<h2 id="s6">Why this happens</h2>
+<ul>
+<li>Some libraries make pin 1 the anode, others the cathode. The symbols look identical, so you can't see the difference.</li>
+<li>Sometimes the symbol is right but the <strong>footprint's pin 1 is reversed</strong>.</li>
+<li>On the same board, the 12 LED footprints were a mix of pin 1 = anode and pin 1 = cathode.</li>
+<li>A cost-down swap looks like "just changing a part", but it is a <strong>design change</strong>. The swap was done together with AI; it did the swap it was asked to do but missed what the swap did to pin direction. What caught it was a rule: re-check polarity after applying changes.</li>
+</ul>
+<h2 id="s7">Field case</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Board</td>
+<td>STM32H743 industrial carrier v1.1, 24 V → 5 V buck (TPS54360)</td>
+</tr>
+<tr>
+<td>Part changed</td>
+<td>Catch diode D3: SS36 → SS210</td>
+</tr>
+<tr>
+<td>Why</td>
+<td>Cost (fewer part types that add assembly fees)</td>
+</tr>
+<tr>
+<td>Found</td>
+<td>Polarity re-check after the schematic, before ordering</td>
+</tr>
+<tr>
+<td>Fix</td>
+<td>Rotate D3 180°</td>
+</tr>
+<tr>
+<td>If missed</td>
+<td>Switch node shorted to GND through the diode → no 5 V, dead board</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Watch out</strong></p>
+<ul>
+<li>Better specs (voltage, current) say nothing about pin direction. Re-check after every swap.</li>
+<li>Match the datasheet's <strong>cathode band</strong> to the footprint's silkscreen mark.</li>
+<li>Power up the first time from a current-limited supply. A short shows up at once as current pinned at the limit.</li>
+</ul>
+<h2 id="s8">Checklist</h2>
 <ul>
 <li>[ ] Recheck polarised parts (diodes, electrolytic/tantalum caps, LEDs) <strong>every time a part changes</strong></li>
 <li>[ ] Check <strong>both symbol and footprint</strong></li>
 <li>[ ] Match the datasheet's <strong>cathode band</strong> to the footprint marking</li>
+<li>[ ] Do one more polarity pass after any cost-down or substitute-part work</li>
 </ul>
-<p>The full polarity check for this board is in chapter 4 of the <a href="https://kmong.com/gig/872054">ebook</a> (Korean).</p>
+<p>The full polarity check for this board is in chapters 4 and 7 of the <a href="https://kmong.com/gig/872054">ebook</a> (Korean).</p>
 <aside class="rel"><h2>Related</h2><div><a class="chip" href="/en/notes/pcb-boot-cap/"><span class='dot' style='background:#9b2318'></span>One missing 100nF cap, one dead PCB — the bootstrap capacitor</a><a class="chip" href="/en/notes/pcb-dc-bias/"><span class='dot' style='background:#9b2318'></span>A 22 µF capacitor is only 12 µF at 5 V? — ceramic DC bias</a><a class="chip" href="/en/notes/pcb-tvs-rating/"><span class='dot' style='background:#9b2318'></span>The TVS clamped the surge, so why did the capacitor fail? — clamp voltage vs ratings</a></div></aside>
 </article><section class="band"><div><h2>Stuck on site?</h2><p>RS-485/Modbus communication, sensor wiring, STM32 boards and firmware, monitoring with InfluxDB and Grafana — solved hands-on.</p></div>
 <div class="bandbtn"><a class="btn" href="/en/contact/">Contact</a><a class="btn line" href="https://kmong.com/gig/872054">About the book</a></div></section></main>
