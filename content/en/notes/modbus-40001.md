@@ -6,6 +6,7 @@ cat: m
 episode: 13
 date: 2026-12-03
 summary: In Modbus, the leading 4 or 3 is a register type, not part of the address. Subtract one and count from zero. If a value looks wrong, suspect an off-by-one first.
+video: https://www.youtube.com/shorts/iRK2R1ipSss
 links: [word-swap, tool-modbus-address, rs485-basics]
 ---
 

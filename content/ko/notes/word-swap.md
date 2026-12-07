@@ -6,6 +6,7 @@ cat: m
 episode: 14
 date: 2026-12-04
 summary: 레지스터 한 칸은 65,535까지. 큰 숫자는 두 칸에 나눠 담는데, 앞뒤 순서를 거꾸로 읽으면 10만이 22억이 된다.
+video: https://www.youtube.com/shorts/UcUF4FNVF_0
 links: [modbus-40001, tool-modbus-float]
 ---
 

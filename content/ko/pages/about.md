@@ -35,3 +35,4 @@ summary: 정보통신 분야 30년, 지금은 현장에서 485·센서·보드 �
 
 - 전자책 「AI와 함께 STM32 산업용 보드 혼자 만들기」 → [크몽](https://kmong.com/gig/872054)
 - 현장 문제 상담 → [현장 문의](/contact/)
+- 채널 소개 영상 (2분) → [유튜브에서 보기](https://www.youtube.com/watch?v=GejaK_Dsz7I)

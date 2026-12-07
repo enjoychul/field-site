@@ -35,3 +35,4 @@ Real **field failures**, written up as symptom → cause → fix. The YouTube Sh
 
 - Book (Korean): *Building an Industrial Board Solo, with AI* → [Kmong](https://kmong.com/gig/872054)
 - Field help → [Contact](/contact/)
+- Channel intro video (2 min, Korean) → [Watch on YouTube](https://www.youtube.com/watch?v=GejaK_Dsz7I)

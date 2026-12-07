@@ -7,6 +7,7 @@ cat: m
 episode: 14
 date: 2026-12-04
 summary: One Modbus register holds up to 65,535. Bigger numbers span two registers, and reading them in the wrong order turns 100,000 into 2,258,632,705.
+video: https://www.youtube.com/shorts/UcUF4FNVF_0
 links: [modbus-40001, tool-modbus-float]
 ---
 

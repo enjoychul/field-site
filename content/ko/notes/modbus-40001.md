@@ -6,6 +6,7 @@ cat: m
 episode: 13
 date: 2026-12-03
 summary: Modbus 번지 앞자리 4·3은 종류 표시, 실제 주소는 하나 빼서 0부터. 값이 엉뚱하면 한 칸 밀림부터 의심.
+video: https://www.youtube.com/shorts/iRK2R1ipSss
 links: [word-swap, tool-modbus-address, rs485-basics]
 ---
 
