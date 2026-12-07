@@ -42,4 +42,4 @@ The high-side switch inside the buck converter needs a gate voltage above the in
 - Check the BOOT capacitor's value (0.1µF for this chip) and its **placement** — shortest possible path between BOOT and SW.
 - Review the power stage twice before ordering boards: **once with AI, once with your own eyes**.
 
-The full power-stage design — component calculations, protection and polarity checks — is in chapter 4 of my book (Korean edition).
+The full power-stage design — component calculations, protection and polarity checks — is in chapter 4 of my [book](https://kmong.com/gig/872054) (Korean edition).

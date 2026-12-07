@@ -33,4 +33,4 @@ That's where it showed: **the two parts' symbols had their pins in opposite dire
 - [ ] Check **both symbol and footprint**
 - [ ] Match the datasheet's **cathode band** to the footprint marking
 
-The full polarity check for this board is in chapter 4 of the ebook.
+The full polarity check for this board is in chapter 4 of the [ebook](https://kmong.com/gig/872054) (Korean).

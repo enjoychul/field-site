@@ -34,9 +34,9 @@ lang:
     shorts_watch: "쇼츠 보기 · YouTube"
     yt_all: 채널 전체 보기
     book_h: 전자책
-    book_title: 「AI와 함께, 산업용 보드를 혼자 만들다」
-    book_sub: STM32H743 산업용 보드를 AI와 함께 설계한 전 과정
-    book_url: "#"            # TODO: 크몽 전자책 주소
+    book_title: 「AI와 함께 STM32 산업용 보드 혼자 만들기」
+    book_sub: STM32H743 산업용 보드를 AI와 함께 설계한 전 과정 · 크몽에서 판매 중
+    book_url: "https://kmong.com/gig/872054"
     book_btn: 전자책 보기
     contact_h: 현장 문의
     contact_sub: 485·Modbus·센서·STM32 현장 문제를 직접 해결합니다.
@@ -78,8 +78,8 @@ lang:
     yt_all: See the channel
     book_h: Book
     book_title: Building an Industrial Board Solo, with AI
-    book_sub: The full STM32H743 board design process (Korean edition)
-    book_url: "#"
+    book_sub: The full STM32H743 board design process (Korean edition, on Kmong)
+    book_url: "https://kmong.com/gig/872054"
     book_btn: About the book
     contact_h: Need help on site?
     contact_sub: RS-485, Modbus, sensors and STM32 — hands-on troubleshooting.
