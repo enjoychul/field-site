@@ -216,3 +216,9 @@ svg text.nl.gh{fill:#5f6f86}
 .shorts .sl{font-weight:700}
 .shorts .se{font-family:var(--mono);font-size:12px;color:var(--warn);border:1px solid rgba(201,138,16,.45);border-radius:4px;padding:0 6px}
 .shorts .st{color:var(--sub);min-width:0}
+/* 쇼츠 버튼: 항상 점등 + 천천히 숨쉬는 빛 */
+.shorts{border-color:#ff4d6a;animation:yt-pulse 2.4s ease-in-out infinite}
+.shorts svg{animation:yt-icon 2.4s ease-in-out infinite}
+.shorts:hover{animation-play-state:paused;box-shadow:0 0 0 4px rgba(255,0,51,.18),0 0 18px rgba(255,0,51,.35)}
+@keyframes yt-pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,0,51,.0),0 0 0 rgba(255,0,51,0)}50%{box-shadow:0 0 0 4px rgba(255,0,51,.14),0 0 16px rgba(255,0,51,.30)}}
+@keyframes yt-icon{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
