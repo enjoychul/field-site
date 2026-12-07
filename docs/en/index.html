@@ -8,11 +8,11 @@
 <meta property="og:title" content="Field Fix Notes — Real failures from industrial sites — and how they were fixed"><meta property="og:description" content="Real failures from industrial sites — and how they were fixed"><meta property="og:url" content="https://field.naturewide.co.kr/en/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/field-site/assets/site.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Field Fix Notes", "url": "https://field.naturewide.co.kr/en/", "inLanguage": "en", "description": "Real failures from industrial sites — and how they were fixed", "publisher": {"@type": "Organization", "name": "Naturewide", "url": "https://naturewide.co.kr"}}</script>
+<link rel="stylesheet" href="/assets/site.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Field Fix Notes", "url": "https://field.naturewide.co.kr/en/", "inLanguage": "en", "description": "Real failures from industrial sites — and how they were fixed", "publisher": {"@type": "Organization", "name": "Naturewide", "url": "https://naturewide.co.kr"}}</script>
 </head><body>
-<header class="top"><a class="brand" href="/field-site/en/">Field Fix Notes</a>
+<header class="top"><a class="brand" href="/en/">Field Fix Notes</a>
 <div class="ts"><label for="ts" class="sr">Search</label><input id="ts" type="search" placeholder="Search by symptom — e.g. 40001, huge value, 0V output" autocomplete="off"><div id="tsr" class="tsr" hidden></div></div>
-<nav><a href="/field-site/en/#notes">Field notes</a><a href="/field-site/en/#tools">Free tools</a><a href="https://www.youtube.com/@">YouTube</a><a class="lang" href="/field-site/" hreflang="ko">한국어</a><a class="cta" href="/field-site/en/contact/">Contact</a></nav></header>
+<nav><a href="/en/#notes">Field notes</a><a href="/en/#tools">Free tools</a><a href="https://www.youtube.com/@">YouTube</a><a class="lang" href="/" hreflang="ko">한국어</a><a class="cta" href="/en/contact/">Contact</a></nav></header>
 <section class="hero">
   <p class="kicker">Real failures from industrial sites — and how they were fixed</p>
   <div class="sheet">
@@ -24,7 +24,7 @@
   </div>
   <p class="gh">Tap a dot to see what it connects to; tap it again to open the page.</p>
 </section>
-<div class="wrap"><main><section id="tools"><h2>Free tools</h2><div class="grid"><a class="card" href="/field-site/en/tools/modbus-address/" data-q="Modbus address converter Enter an address like 40001 or 30010 and get the register type, function code and zero-based protocol address.  
+<div class="wrap"><main><section id="tools"><h2>Free tools</h2><div class="grid"><a class="card" href="/en/tools/modbus-address/" data-q="Modbus address converter Enter an address like 40001 or 30010 and get the register type, function code and zero-based protocol address.  
    Address from the manual 
    
      
@@ -64,7 +64,7 @@ run();
 
  How to use it 
  
- Enter the 5-digit (4"><span class='dot' style='background:#b07a00'></span><span class='ct'>Modbus address converter</span><span class='cs'>Enter an address like 40001 or 30010 and get the register type, function code and zero-based protocol address.</span></a><a class="card" href="/field-site/en/tools/modbus-float/" data-q="32-bit and float converter (word swap) Enter two register values and see them decoded in all four byte orders — ABCD, CDAB, BADC, DCBA — as integers and floats, so you can spot the right one.  
+ Enter the 5-digit (4"><span class='dot' style='background:#b07a00'></span><span class='ct'>Modbus address converter</span><span class='cs'>Enter an address like 40001 or 30010 and get the register type, function code and zero-based protocol address.</span></a><a class="card" href="/en/tools/modbus-float/" data-q="32-bit and float converter (word swap) Enter two register values and see them decoded in all four byte orders — ABCD, CDAB, BADC, DCBA — as integers and floats, so you can spot the right one.  
    
       First register   
       Second register   
@@ -99,7 +99,7 @@ function run(){
     const td=t=&gt;{const e=document.createElement(&#x27;td&#x27;);e.textContent=t;tr.appendChild(e);};
     const th=document"><span class='dot' style='background:#b07a00'></span><span class='ct'>32-bit and float converter (word swap)</span><span class='cs'>Enter two register values and see them decoded in all four byte orders — ABCD, CDAB, BADC, DCBA — as integers and floats, so you can spot the right one.</span></a></div></section>
 
-<section id="notes"><h2>Field notes</h2><div class="grid"><a class="card" href="/field-site/en/notes/pcb-boot-cap/" data-q="One missing 100nF cap, one dead PCB — the bootstrap capacitor Without the BOOT capacitor, a buck converter can&#x27;t turn on its high-side switch and the output stays at 0V. It&#x27;s the part most often missing from power circuits copied off the internet.  Background 
+<section id="notes"><h2>Field notes</h2><div class="grid"><a class="card" href="/en/notes/pcb-boot-cap/" data-q="One missing 100nF cap, one dead PCB — the bootstrap capacitor Without the BOOT capacitor, a buck converter can&#x27;t turn on its high-side switch and the output stays at 0V. It&#x27;s the part most often missing from power circuits copied off the internet.  Background 
  While designing an industrial carrier board for an STM32H743, I laid out the power stage first: 24V in, down to 5V, then 3.3V. 
  I started from power circuits I found online.  Not all of them were right.  I had AI review the design several times, and one of the things it caught was a  missing bootstrap (BOOT) capacitor . 
    
@@ -121,7 +121,7 @@ function run(){
  Check the BOOT capacitor&#x27;s value (0.1µF for this chip) and its  placement  — shortest possible path between BOOT and SW. 
  Review the power stage twice before ordering boards:  once with AI, once with your own eyes . 
  
- The full power-stage design — component calculations, protection and polarity ch"><span class='dot' style='background:#9b2318'></span><span class='ct'>One missing 100nF cap, one dead PCB — the bootstrap capacitor</span><span class='ep'>#16</span><span class='cs'>Without the BOOT capacitor, a buck converter can&#x27;t turn on its high-side switch and the output stays at 0V. It&#x27;s the part most often missing from power circuits copied off the internet.</span></a><a class="card" href="/field-site/en/notes/word-swap/" data-q="The flow totalizer should read 100,000 — it shows 2.26 billion One Modbus register holds up to 65,535. Bigger numbers span two registers, and reading them in the wrong order turns 100,000 into 2,258,632,705.  Symptom 
+ The full power-stage design — component calculations, protection and polarity ch"><span class='dot' style='background:#9b2318'></span><span class='ct'>One missing 100nF cap, one dead PCB — the bootstrap capacitor</span><span class='ep'>#16</span><span class='cs'>Without the BOOT capacitor, a buck converter can&#x27;t turn on its high-side switch and the output stays at 0V. It&#x27;s the part most often missing from power circuits copied off the internet.</span></a><a class="card" href="/en/notes/word-swap/" data-q="The flow totalizer should read 100,000 — it shows 2.26 billion One Modbus register holds up to 65,535. Bigger numbers span two registers, and reading them in the wrong order turns 100,000 into 2,258,632,705.  Symptom 
  A flow meter&#x27;s totalizer should be  100,000 , but the HMI shows  2,258,632,705 . The value isn&#x27;t slightly off — it&#x27;s absurdly large. 
  Cause — the order of the two registers 
  A Modbus register is 16 bits wide: 0 to 65,535. Anything bigger is split across  two registers (32 bits) . 
@@ -165,7 +165,7 @@ function run(){
  The same device model can change order between firmware versions. One unit working doesn&#x27;t prove they all will. 
  
  Work it out instantly 
- Put both register values into the  32-bit and float converter  — it decodes all four orders side by side so you can spot the right one. "><span class='dot' style='background:#1f47b8'></span><span class='ct'>The flow totalizer should read 100,000 — it shows 2.26 billion</span><span class='ep'>#14</span><span class='cs'>One Modbus register holds up to 65,535. Bigger numbers span two registers, and reading them in the wrong order turns 100,000 into 2,258,632,705.</span></a><a class="card" href="/field-site/en/notes/modbus-40001/" data-q="The manual says 40001, but the PLC wants 0? In Modbus, the leading 4 or 3 is a register type, not part of the address. Subtract one and count from zero. If a value looks wrong, suspect an off-by-one first.  Symptom 
+ Put both register values into the  32-bit and float converter  — it decodes all four orders side by side so you can spot the right one. "><span class='dot' style='background:#1f47b8'></span><span class='ct'>The flow totalizer should read 100,000 — it shows 2.26 billion</span><span class='ep'>#14</span><span class='cs'>One Modbus register holds up to 65,535. Bigger numbers span two registers, and reading them in the wrong order turns 100,000 into 2,258,632,705.</span></a><a class="card" href="/en/notes/modbus-40001/" data-q="The manual says 40001, but the PLC wants 0? In Modbus, the leading 4 or 3 is a register type, not part of the address. Subtract one and count from zero. If a value looks wrong, suspect an off-by-one first.  Symptom 
  The sensor manual lists the value at  register 40001 , yet the PLC or software only returns it when you enter  0 . Type 40001 as-is and you get garbage or an exception response. 
  Cause — the first digit is a type, and addresses start at zero 
  In the classic 5-digit notation, the leading digit tells you the  data type , not the location. 
@@ -220,15 +220,15 @@ function run(){
  The  Modbus address converter  takes the number from the manual and gives you the type, function code and zero-based address. "><span class='dot' style='background:#1f47b8'></span><span class='ct'>The manual says 40001, but the PLC wants 0?</span><span class='ep'>#13</span><span class='cs'>In Modbus, the leading 4 or 3 is a register type, not part of the address. Subtract one and count from zero. If a value looks wrong, suspect an off-by-one first.</span></a></div></section>
 <section class="band">
 <div><h2>Stuck on site?</h2><p>RS-485/Modbus communication, sensor wiring, STM32 boards and firmware, monitoring with InfluxDB and Grafana — solved hands-on.</p></div>
-<div class="bandbtn"><a class="btn" href="/field-site/en/contact/">Contact</a><a class="btn ghost" href="#">About the book</a></div></section>
+<div class="bandbtn"><a class="btn" href="/en/contact/">Contact</a><a class="btn ghost" href="#">About the book</a></div></section>
 <script src="https://cdn.jsdelivr.net/npm/d3@7.8.5/dist/d3.min.js"></script>
-<script src="/field-site/assets/graph.js"></script></main><aside class="side">
+<script src="/assets/graph.js"></script></main><aside class="side">
 <section class="sbox yt"><h2>Watch the Shorts</h2><ul><li><a href="https://www.youtube.com/@"><b>#16</b> Bootstrap cap</a></li><li><a href="https://www.youtube.com/@"><b>#14</b> Word swap</a></li><li><a href="https://www.youtube.com/@"><b>#13</b> Address 40001</a></li></ul><a class="sall" href="https://www.youtube.com/@">See the channel</a></section>
 
 <section class="sbox book"><h2>Book</h2><p>Building an Industrial Board Solo, with AI</p><p class="sm">The full STM32H743 board design process (Korean edition)</p><a class="btn" href="#">About the book</a></section>
-<section class="sbox"><h2>Need help on site?</h2><p class="sm">RS-485, Modbus, sensors and STM32 — hands-on troubleshooting.</p><a class="btn ghost2" href="/field-site/en/contact/">Contact</a></section>
+<section class="sbox"><h2>Need help on site?</h2><p class="sm">RS-485, Modbus, sensors and STM32 — hands-on troubleshooting.</p><a class="btn ghost2" href="/en/contact/">Contact</a></section>
 </aside></div>
 <footer class="foot"><div>Field Fix Notes · Naturewide</div>
 <div><a href="mailto:enjoychul@naver.com">enjoychul@naver.com</a> · <a href="https://www.youtube.com/@">YouTube</a></div></footer>
-<script src="/field-site/assets/search.js" defer></script>
+<script src="/assets/search.js" defer></script>
 </body></html>

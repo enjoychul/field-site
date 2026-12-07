@@ -8,11 +8,11 @@
 <meta property="og:title" content="100nF 하나 빠지면 PCB가 꽝 — BOOT 커패시터 · 현장맨 김폭기"><meta property="og:description" content="벅 컨버터의 BOOT 커패시터가 없으면 위쪽 스위치를 못 켜서 출력이 0V. 인터넷 회로를 가져다 쓸 때 가장 흔히 빠지는 부품."><meta property="og:url" content="https://field.naturewide.co.kr/notes/pcb-boot-cap/"><meta property="og:image" content="https://field.naturewide.co.kr/assets/img/pcb-power-sch.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/field-site/assets/site.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "100nF 하나 빠지면 PCB가 꽝 — BOOT 커패시터", "description": "벅 컨버터의 BOOT 커패시터가 없으면 위쪽 스위치를 못 켜서 출력이 0V. 인터넷 회로를 가져다 쓸 때 가장 흔히 빠지는 부품.", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "inLanguage": "ko", "author": {"@type": "Person", "name": "현장맨 김폭기"}, "publisher": {"@type": "Organization", "name": "Naturewide", "url": "https://naturewide.co.kr"}, "mainEntityOfPage": "https://field.naturewide.co.kr/notes/pcb-boot-cap/", "image": "https://field.naturewide.co.kr/assets/img/pcb-power-sch.jpg"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "현장맨 김폭기", "item": "https://field.naturewide.co.kr/"}, {"@type": "ListItem", "position": 2, "name": "전원부·PCB", "item": "https://field.naturewide.co.kr/#notes"}, {"@type": "ListItem", "position": 3, "name": "100nF 하나 빠지면 PCB가 꽝 — BOOT 커패시터", "item": "https://field.naturewide.co.kr/notes/pcb-boot-cap/"}]}</script>
+<link rel="stylesheet" href="/assets/site.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "100nF 하나 빠지면 PCB가 꽝 — BOOT 커패시터", "description": "벅 컨버터의 BOOT 커패시터가 없으면 위쪽 스위치를 못 켜서 출력이 0V. 인터넷 회로를 가져다 쓸 때 가장 흔히 빠지는 부품.", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "inLanguage": "ko", "author": {"@type": "Person", "name": "현장맨 김폭기"}, "publisher": {"@type": "Organization", "name": "Naturewide", "url": "https://naturewide.co.kr"}, "mainEntityOfPage": "https://field.naturewide.co.kr/notes/pcb-boot-cap/", "image": "https://field.naturewide.co.kr/assets/img/pcb-power-sch.jpg"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "현장맨 김폭기", "item": "https://field.naturewide.co.kr/"}, {"@type": "ListItem", "position": 2, "name": "전원부·PCB", "item": "https://field.naturewide.co.kr/#notes"}, {"@type": "ListItem", "position": 3, "name": "100nF 하나 빠지면 PCB가 꽝 — BOOT 커패시터", "item": "https://field.naturewide.co.kr/notes/pcb-boot-cap/"}]}</script>
 </head><body>
-<header class="top"><a class="brand" href="/field-site/">현장맨 김폭기</a>
+<header class="top"><a class="brand" href="/">현장맨 김폭기</a>
 <div class="ts"><label for="ts" class="sr">사이트 검색</label><input id="ts" type="search" placeholder="증상으로 검색 — 예: 22억, 40001, 출력 0V" autocomplete="off"><div id="tsr" class="tsr" hidden></div></div>
-<nav><a href="/field-site/#notes">고장 노트</a><a href="/field-site/#tools">무료 도구</a><a href="https://www.youtube.com/@">YouTube</a><a class="lang" href="/field-site/en/notes/pcb-boot-cap/" hreflang="en">English</a><a class="cta" href="/field-site/contact/">현장 문의</a></nav></header>
+<nav><a href="/#notes">고장 노트</a><a href="/#tools">무료 도구</a><a href="https://www.youtube.com/@">YouTube</a><a class="lang" href="/en/notes/pcb-boot-cap/" hreflang="en">English</a><a class="cta" href="/contact/">현장 문의</a></nav></header>
 
 <div class="wrap"><main><article class="doc">
 <p class="crumb"><span class="dot" style="background:#9b2318"></span>전원부·PCB · 유튜브 쇼츠 16편</p>
@@ -21,15 +21,15 @@
 <h2>상황</h2>
 <p>산업용 보드(STM32H743 캐리어)를 직접 설계하면서 전원부를 먼저 잡았다. 24V를 받아 5V, 다시 3.3V로 내리는 구조다.</p>
 <p>처음에는 인터넷에 있는 전원 회로를 가져다 썼다. 그런데 그 회로들이 <strong>다 맞는 게 아니었다.</strong> AI에게 여러 번 검토를 시켰고, 그중 하나가 <strong>BOOT 커패시터 누락</strong>이었다.</p>
-<p><img alt="실제 전원부 회로도" src="/field-site/assets/img/pcb-power-sch.jpg" /></p>
+<p><img alt="실제 전원부 회로도" src="/assets/img/pcb-power-sch.jpg" /></p>
 <h2>전원부 순서</h2>
 <p>입력 단자 → <strong>퓨즈</strong> → <strong>역전압 다이오드</strong> → <strong>TVS</strong> → <strong>벅 컨버터</strong> → 캐치 다이오드 → 5V → 3.3V</p>
 <p>보호 소자는 서지가 보드 안쪽으로 들어오기 전에 잡도록 <strong>보드 가장자리</strong>에 둔다.</p>
 <h2>BOOT 핀이 하는 일</h2>
-<p><img alt="U1 BOOT 핀과 C6" src="/field-site/assets/img/pcb-boot-sch.jpg" /></p>
+<p><img alt="U1 BOOT 핀과 C6" src="/assets/img/pcb-boot-sch.jpg" /></p>
 <p>TPS54360B의 <strong>1번 BOOT 핀</strong>과 <strong>8번 SW 핀</strong> 사이에 <strong>100nF(C6)</strong> 가 들어간다.</p>
 <p>벅 컨버터 안의 위쪽 스위치를 켜려면 입력 전압보다 더 높은 전압이 필요하다. 이 커패시터가 스위칭할 때마다 전압을 <strong>펌프질</strong>해서 그 높은 전압을 만들어 준다.</p>
-<p><img alt="칩 내부 — 커패시터가 있을 때 위쪽 스위치 ON" src="/field-site/assets/img/pcb-boot-chip.jpg" /></p>
+<p><img alt="칩 내부 — 커패시터가 있을 때 위쪽 스위치 ON" src="/assets/img/pcb-boot-chip.jpg" /></p>
 <ul>
 <li>있으면 → 위쪽 스위치 ON → <strong>5V 출력</strong></li>
 <li>없으면 → 위쪽 스위치를 못 켬 → <strong>출력 0V</strong>, 돈 들여 만든 PCB가 안 돈다</li>
@@ -44,13 +44,13 @@
 <aside class="rel"><h2>연결된 항목</h2><div><span class='chip ghost'>싼 다이오드 핀 반대 · 준비 중</span><span class='chip ghost'>22µF가 12µF? · 준비 중</span><span class='chip ghost'>TVS와 커패시터 정격 · 준비 중</span></div></aside>
 </article><section class="band">
 <div><h2>현장에서 막혔나요?</h2><p>485·Modbus 통신, 센서 연결, STM32 보드·펌웨어, 모니터링(InfluxDB·Grafana) 구축까지 직접 해결합니다.</p></div>
-<div class="bandbtn"><a class="btn" href="/field-site/contact/">현장 문의</a><a class="btn ghost" href="#">전자책 보기</a></div></section></main><aside class="side">
+<div class="bandbtn"><a class="btn" href="/contact/">현장 문의</a><a class="btn ghost" href="#">전자책 보기</a></div></section></main><aside class="side">
 <section class="sbox yt"><h2>쇼츠 바로가기</h2><ul><li><a href="https://www.youtube.com/@"><b>16편</b> BOOT 커패시터</a></li><li><a href="https://www.youtube.com/@"><b>14편</b> 워드 스왑</a></li><li><a href="https://www.youtube.com/@"><b>13편</b> 40001 번지</a></li></ul><a class="sall" href="https://www.youtube.com/@">채널 전체 보기</a></section>
 
 <section class="sbox book"><h2>전자책</h2><p>「AI와 함께, 산업용 보드를 혼자 만들다」</p><p class="sm">STM32H743 산업용 보드를 AI와 함께 설계한 전 과정</p><a class="btn" href="#">전자책 보기</a></section>
-<section class="sbox"><h2>현장 문의</h2><p class="sm">485·Modbus·센서·STM32 현장 문제를 직접 해결합니다.</p><a class="btn ghost2" href="/field-site/contact/">현장 문의</a></section>
+<section class="sbox"><h2>현장 문의</h2><p class="sm">485·Modbus·센서·STM32 현장 문제를 직접 해결합니다.</p><a class="btn ghost2" href="/contact/">현장 문의</a></section>
 </aside></div>
 <footer class="foot"><div>현장맨 김폭기 · Naturewide</div>
 <div><a href="mailto:enjoychul@naver.com">enjoychul@naver.com</a> · <a href="https://www.youtube.com/@">YouTube</a></div></footer>
-<script src="/field-site/assets/search.js" defer></script>
+<script src="/assets/search.js" defer></script>
 </body></html>
