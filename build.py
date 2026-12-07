@@ -141,8 +141,14 @@ def topbar(lang, path):
 
 def promo(lang):
     eps = sorted([p for p in PAGES[lang] if p.get("episode")], key=lambda p: -p["episode"])[:6]
-    vids = "".join(f'<li><a href="{E(p.get("video") or CFG["youtube"])}"><b>{L(lang,"ep").format(n=p["episode"])}</b>{E(p.get("short", p["title"]))}</a></li>' for p in eps)
-    return f"""<section class="panel yt"><h3>{L(lang,'yt_h')}</h3><ul>{vids}</ul><a class="more" href="{E(CFG['youtube'])}">{L(lang,'yt_all')} →</a></section>
+    def card(p):
+        th = ROOT / "assets" / "img" / "shorts" / f"ep{p['episode']}.jpg"
+        img = f'<span class="th"><img src="/assets/img/shorts/ep{p["episode"]}.jpg" alt="" loading="lazy" width="72" height="128"><i class="pl"></i></span>' if th.exists() else '<span class="th none"><i class="pl"></i></span>'
+        return (f'<li><a href="{E(p.get("video") or CFG["youtube"])}">{img}<span class="tx">'
+                f'<span class="hd"><b>{L(lang,"ep").format(n=p["episode"])}</b>{E(p.get("short", p["title"]))}</span>'
+                f'<span class="ti">{E(p["title"])}</span></span></a></li>')
+    vids = "".join(card(p) for p in eps)
+    return f"""<section class="panel yt"><h3>{YT_SVG}<span>{L(lang,'yt_h')}</span></h3><ul>{vids}</ul><a class="more" href="{E(CFG['youtube'])}">{L(lang,'yt_all')} →</a></section>
 {ad(lang, "ad_slot_side", "300 × 600")}
 <section class="panel book"><h3>{L(lang,'book_h')}</h3><p class="bt">{E(L(lang,'book_title'))}</p><p class="sm">{E(L(lang,'book_sub'))}</p><a class="btn" href="{E(L(lang,'book_url'))}">{L(lang,'book_btn')}</a></section>
 <section class="panel"><h3>{L(lang,'contact_h')}</h3><p class="sm">{E(L(lang,'contact_sub'))}</p><a class="btn line" href="{pre(lang)}/contact/">{L(lang,'contact_btn')}</a></section>"""
