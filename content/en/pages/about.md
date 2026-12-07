@@ -20,7 +20,6 @@ Real **field failures**, written up as symptom → cause → fix. The YouTube Sh
 | 1996 | LG Information & Communications — telecom design |
 | 2002 | LG Electronics |
 | 2006 | GNTEL |
-| 2012 | B.Eng. Information & Communication Engineering, Hanyang Cyber University |
 | 2014 | Founded Naturewide |
 | Now | Field communication, sensor and monitoring systems; industrial board development |
 
