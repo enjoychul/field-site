@@ -12,7 +12,7 @@ ad_slot_infeed: ""        # 첫 화면 목록 사이 광고
 # 검색 등록·방문 통계 (값을 받으면 여기에 넣고 빌드)
 google_verify: "0jEmgipsirR8B7gmE6WSxu3eVQ7m00kze8tA1I3dRH4"         # 구글 서치콘솔 HTML 태그의 content 값
 naver_verify: "7bed696542a0028e33497b32ce124d578d298189"          # 네이버 서치어드바이저 HTML 태그의 content 값
-cf_beacon: ""             # Cloudflare Web Analytics 토큰
+cf_beacon: "dab2484cdd004817b9ce510db1831dc3"             # Cloudflare Web Analytics 토큰
 
 categories:
   m: {name_ko: 485·Modbus, name_en: RS-485 & Modbus, color: "#1f47b8"}
