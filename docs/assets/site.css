@@ -210,3 +210,9 @@ svg text.nl.gh{fill:#5f6f86}
  .gpanel{height:420px}
 }
 .panel.hud{background:var(--scr);border-color:#1f2d45}
+
+.shorts{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 20px;padding:8px 14px 8px 10px;border:1px solid var(--line2);border-radius:999px;background:var(--panel);color:var(--ink);font-size:14px;max-width:100%;transition:border-color .15s,box-shadow .15s}
+.shorts:hover{text-decoration:none;border-color:#ff0033;box-shadow:0 0 0 3px rgba(255,0,51,.10)}
+.shorts .sl{font-weight:700}
+.shorts .se{font-family:var(--mono);font-size:12px;color:var(--warn);border:1px solid rgba(201,138,16,.45);border-radius:4px;padding:0 6px}
+.shorts .st{color:var(--sub);min-width:0}

@@ -31,6 +31,7 @@ lang:
     ep: "{n}편"
     ep_long: "유튜브 쇼츠 {n}편"
     yt_h: 쇼츠 바로가기
+    shorts_watch: "쇼츠 보기 · YouTube"
     yt_all: 채널 전체 보기
     book_h: 전자책
     book_title: 「AI와 함께, 산업용 보드를 혼자 만들다」
@@ -73,6 +74,7 @@ lang:
     ep: "#{n}"
     ep_long: "YouTube Shorts #{n}"
     yt_h: Watch the Shorts
+    shorts_watch: "Watch on YouTube Shorts"
     yt_all: See the channel
     book_h: Book
     book_title: Building an Industrial Board Solo, with AI

@@ -160,7 +160,7 @@ def alternates(path):
 
 ORG = {"@type": "Organization", "name": "Naturewide", "url": "https://naturewide.co.kr"}
 
-def shell(lang, path, title, body, desc="", ld=None, image=None, ogtype="website", right="", cur=None, wide=False):
+def shell(lang, path, title, body, desc="", ld=None, image=None, ogtype="website", right="", cur=None, wide=False, right2=""):
     site = L(lang, "title")
     full = f"{title} · {site}" if title != site else f"{site} — {L(lang,'tagline')}"
     desc = desc or L(lang, "tagline")
@@ -186,7 +186,7 @@ def shell(lang, path, title, body, desc="", ld=None, image=None, ogtype="website
 <div class="page{' wide' if wide else ''}">
 {left(lang, path, cur)}
 <main class="center">{body}</main>
-<aside class="right">{right}{promo(lang)}</aside>
+<aside class="right">{right}{promo(lang)}{right2}</aside>
 </div>
 <footer class="foot"><span>{E(site)} · Naturewide</span><span><a href="mailto:{CFG['email']}">{CFG['email']}</a></span></footer>
 <script src="https://cdn.jsdelivr.net/npm/d3@7.8.5/dist/d3.min.js"></script>
@@ -198,6 +198,14 @@ def row(lang, p):
     ep = f"<span class='ep'>{L(lang,'ep').format(n=p['episode'])}</span>" if p.get("episode") else ""
     return (f'<li><a href="{p["url"]}"><i style="--c:{color(p["cat"])}"></i><span class="rt">{E(p["title"])}</span>{ep}'
             f'<span class="rs">{E(p.get("summary",""))}</span><span class="rd">{p["date"]}</span></a></li>')
+
+YT_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="#ff0033"/><path d="M10 8.5v7l6-3.5z" fill="#fff"/></svg>'
+def shorts_link(lang, p):
+    src = p if p.get("episode") else next((BY[lang][l] for l in p.get("links", []) if l in BY[lang] and BY[lang][l].get("episode")), None)
+    if not src: return ""
+    href = src.get("video") or CFG["youtube"]
+    return (f'<a class="shorts" href="{E(href)}">{YT_SVG}<span class="sl">{L(lang,"shorts_watch")}</span>'
+            f'<span class="se">{L(lang,"ep").format(n=src["episode"])}</span><span class="st">{E(src["title"])}</span></a>')
 
 def add_ids(h):
     toc, n = [], [0]
@@ -316,19 +324,18 @@ for lang in LANGS:
         body = f"""<article class="doc">
 <p class="crumbs"><a href="{pre(lang)}/">{E(L(lang,'title'))}</a> › <span>{E(cat_name(lang,p['cat']))}</span></p>
 <h1>{E(p['title'])}</h1>
-<p class="meta mono">{p['date']} · {mins} min{ep}</p>
+{shorts_link(lang, p)}
 <p class="lede">{E(p.get('summary',''))}</p>
 {with_ad(lang, html_)}
 <aside class="rel"><h2>{L(lang,'related')}</h2><div>{related(lang,p)}</div></aside>
 </article>{cta(lang)}"""
         tocs = "".join(f'<li><a href="#{i}">{E(t)}</a></li>' for i, t in toc)
         backs = "".join(f'<li><a href="{q["url"]}">{E(q["title"])}</a></li>' for q in back) or f'<li class="gh">—</li>'
-        right = f"""<section class="panel hud lg"><h3>{L(lang,'graph_h')}</h3><div class="lgraph" data-focus="{p['slug']}"></div></section>
-<section class="panel"><h3>{L(lang,'toc_h')}</h3><ol class="toc">{tocs}</ol></section>
-<section class="panel"><h3>{L(lang,'back_h')}</h3><ul class="back">{backs}</ul></section>"""
+        right = f"""<section class="panel hud lg"><h3>{L(lang,'graph_h')}</h3><div class="lgraph" data-focus="{p['slug']}"></div></section>"""
+        right2 = f"""<section class="panel"><h3>{L(lang,'back_h')}</h3><ul class="back">{backs}</ul></section>"""
         im = re.search(r'src="(/assets/img/[^"]+)"', p["html"])
         write(lang, p["path"], shell(lang, p["path"], p["title"], body, p.get("summary", ""), ld=ld_for(lang, p),
-              image=im.group(1) if im else None, ogtype="article" if p["kind"] == "notes" else "website", right=right, cur=p["slug"]))
+              image=im.group(1) if im else None, ogtype="article" if p["kind"] == "notes" else "website", right=right, right2=right2, cur=p["slug"]))
         sitemap.append((p["url"], str(p.get("updated", p["date"]))))
 
     svc = "".join(f"<li>{E(x)}</li>" for x in L(lang, "services"))
