@@ -1,7 +1,7 @@
 # 사이트 설정 — 여기만 고치면 전체 반영
 base_url: https://field.naturewide.co.kr
 email: enjoychul@naver.com
-youtube: https://www.youtube.com/@   # TODO: 채널 주소
+youtube: https://www.youtube.com/@hyunjangman
 
 # 애드센스 승인 후 입력 (비워 두면 광고 안 나옴)
 adsense_client: ""        # 예: ca-pub-1234567890123456
