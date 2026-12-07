@@ -90,20 +90,34 @@ def cat_name(lang, c): return CFG["categories"][c]["name_" + lang]
 def color(c): return CFG["categories"][c]["color"]
 CAT_ORDER = list(CFG["categories"])
 
+ICONS = {  # 분류 아이콘 (선 아이콘, 16px)
+ "m": '<path d="M2 8h3l2-4 2 8 2-4h3"/>',
+ "s": '<circle cx="8" cy="8" r="2.5"/><path d="M3.5 3.5a6.4 6.4 0 0 0 0 9M12.5 3.5a6.4 6.4 0 0 1 0 9"/>',
+ "p": '<rect x="4" y="4" width="8" height="8" rx="1"/><path d="M6 2v2M10 2v2M6 12v2M10 12v2M2 6h2M2 10h2M12 6h2M12 10h2"/>',
+ "t": '<path d="M10.5 2.5a3 3 0 0 0-3.8 3.8L2.5 10.5l3 3 4.2-4.2a3 3 0 0 0 3.8-3.8l-2 2-1.5-.5-.5-1.5z"/>',
+ "b": '<path d="M3 3h4a2 2 0 0 1 2 2v8a1.5 1.5 0 0 0-1.5-1.5H3zM13 3H9.5"/><path d="M13 3v8.5H9"/>',
+}
+def icon(c):
+    return f'<svg class="ic" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[c]}</svg>'
+
 def explorer(lang, cur=None):
     out = []
+    soon = L(lang, "soon")
     for c in CAT_ORDER:
         if c == "b":
-            lis = (f'<li><a href="{E(L(lang,"book_url"))}">{E(L(lang,"book_h"))}</a></li>'
-                   f'<li><a href="{pre(lang)}/contact/"{" class=cur" if cur=="contact" else ""}>{E(L(lang,"contact_btn"))}</a></li>')
-            n = 2
+            lis = (f'<li><a href="{E(L(lang,"book_url"))}"><span class="nd"></span>{E(L(lang,"book_h"))}</a></li>'
+                   f'<li><a href="{pre(lang)}/contact/"{" class=cur" if cur=="contact" else ""}><span class="nd"></span>{E(L(lang,"contact_btn"))}</a></li>')
+            n, tot = 2, 2
         else:
             items = [p for p in PAGES[lang] if p["cat"] == c]
             ghosts = [q for q in CFG.get("planned", []) if q["cat"] == c and q["slug"] not in BY[lang]]
-            lis = "".join(f'<li><a href="{p["url"]}"{" class=cur" if p["slug"]==cur else ""}>{E(p.get("short", p["title"]))}</a></li>' for p in items)
-            lis += "".join(f'<li class="gh">{E(q["title_"+lang])}</li>' for q in ghosts)
-            n = len(items)
-        out.append(f'<details open><summary><i style="--c:{color(c)}"></i>{E(cat_name(lang,c))}<span class="n">{n}</span></summary><ul>{lis}</ul></details>')
+            lis = "".join(f'<li><a href="{p["url"]}"{" class=cur" if p["slug"]==cur else ""}><span class="nd"></span>{E(p.get("short", p["title"]))}</a></li>' for p in items)
+            lis += "".join(f'<li class="gh"><span class="nd"></span>{E(q["title_"+lang])}<em>{soon}</em></li>' for q in ghosts)
+            n, tot = len(items), len(items) + len(ghosts)
+        pct = int(100 * n / tot) if tot else 0
+        has_cur = cur and (cur == "contact" and c == "b" or any(p["slug"] == cur and p["cat"] == c for p in PAGES[lang]))
+        out.append(f'<details open class="cat{" here" if has_cur else ""}" style="--c:{color(c)}"><summary>{icon(c)}<span class="cn">{E(cat_name(lang,c))}</span>'
+                   f'<span class="n">{n}<small>/{tot}</small></span></summary><div class="bar"><i style="width:{pct}%"></i></div><ul>{lis}</ul></details>')
     return "".join(out)
 
 def left(lang, path, cur=None):
