@@ -5,7 +5,7 @@
 
 - [A, B 바꿔 꽂았는데 고장 난 거예요?](https://field.naturewide.co.kr/notes/ab-swap/): A와 B를 바꿔 꽂아도 보통 장비는 타지 않는다. 0과 1이 뒤집혀 통신만 안 될 뿐. 회사마다 A/B 표시가 반대인 경우도 있어서, 안 되면 일단 바꿔 꽂아 보는 게 현장 국룰.
 - [속도 9600 맞췄는데 왜 안 돼요 — 8N1과 통신 거리](https://field.naturewide.co.kr/notes/baud-8n1/): 속도만 맞추면 안 된다. 데이터 비트, 패리티, 정지 비트(8N1)까지 세트로 맞춰야 한다. 멀리 보낼수록 속도를 낮추고, 그래도 안 되면 리피터.
-- [서랍 속 NodeMCU로 코인 시세판 만들기](https://field.naturewide.co.kr/notes/coin-ticker/): 굴러다니던 NodeMCU(ESP8266)에 2인치 컬러 LCD를 붙여, 와이파이로 시세를 받아 현재가·등락률·5분봉 캔들을 보여 주는 시세판. 알람(부저)은 이번엔 뺐다.
+- [서랍 속 NodeMCU로 코인 시세판 만들기 — 배선표와 전체 코드](https://field.naturewide.co.kr/notes/coin-ticker/): NodeMCU(ESP8266)에 2인치 ST7789 LCD를 붙여 Gate 선물 공개 API로 현재가·24시간 등락률·펀딩비·5분봉 캔들 45개를 띄운다. 배선표, 전체 코드, 실제로 막혔던 오류 6가지를 정리했다.
 - [따로따로 선 뺐는데 안 돼요 — 데이지체인 vs 스타](https://field.naturewide.co.kr/notes/daisy-chain/): 485는 이더넷이 아니다. 판넬에서 장비마다 따로 빼는 별 모양(스타)이 아니라, 한 줄로 쭉 빨랫줄처럼 단자에서 단자로 잇는다. 가지는 짧게, 종단은 양 끝.
 - [폭기조 DO 센서 — 235가 2.35? -150이 65,386?](https://field.naturewide.co.kr/notes/do-sensor/): 485로 DO·ORP를 읽으면 소수점이 빠진 정수(235)나, 음수가 엄청 큰 수(65,386)로 보이는 경우가 많다. 배율(×0.01)과 부호 있는 정수로 읽는 설정의 문제다.
 - [매뉴얼엔 40001인데 프로그램엔 0번?](https://field.naturewide.co.kr/notes/modbus-40001/): Modbus 번지 앞자리 4·3은 종류 표시, 실제 주소는 하나 빼서 0부터. 값이 엉뚱하면 한 칸 밀림부터 의심.
@@ -33,7 +33,7 @@
 
 - [I swapped A and B — did I break it?](https://field.naturewide.co.kr/en/notes/ab-swap/): Swapping A and B normally burns nothing. The bits just invert and communication fails. Vendors even label A/B the opposite way, so the field habit is simple — if it won't talk, swap them and try.
 - [Baud rate matches at 9600, still nothing — 8N1 and distance](https://field.naturewide.co.kr/en/notes/baud-8n1/): Matching the baud rate is not enough. Data bits, parity and stop bits (8N1) must match as a set. The longer the run, the lower the speed; if that still fails, add a repeater.
-- [A crypto price ticker from a NodeMCU found in a drawer](https://field.naturewide.co.kr/en/notes/coin-ticker/): A NodeMCU (ESP8266) that was lying around plus a 2-inch colour LCD, fetching prices over Wi-Fi and showing price, change and 5-minute candles. The buzzer alarm was left out this time.
+- [A crypto price ticker from a drawer NodeMCU — wiring and full code](https://field.naturewide.co.kr/en/notes/coin-ticker/): A NodeMCU (ESP8266) and a 2-inch ST7789 LCD showing price, 24 h change, funding rate and 45 five-minute candles from Gate's public futures API. Wiring table, full code and the six errors that actually blocked the build.
 - [Separate runs to every device don't work — daisy chain vs star](https://field.naturewide.co.kr/en/notes/daisy-chain/): RS-485 is not Ethernet. Don't run a separate cable from the panel to every device (star). Run one line terminal to terminal, like a clothesline. Keep stubs short and terminate both ends.
 - [Aeration tank DO sensor — 235 means 2.35? -150 shows as 65,386?](https://field.naturewide.co.kr/en/notes/do-sensor/): Reading DO or ORP over RS-485, you'll often see an integer with no decimal point (235) or a negative turned into a huge number (65,386). It's a scale factor (×0.01) and signed-integer setting problem.
 - [The manual says 40001, but the PLC wants 0?](https://field.naturewide.co.kr/en/notes/modbus-40001/): In Modbus, the leading 4 or 3 is a register type, not part of the address. Subtract one and count from zero. If a value looks wrong, suspect an off-by-one first.

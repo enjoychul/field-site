@@ -236,3 +236,10 @@ svg text.nl.gh{fill:#5f6f86}
 .chk label{display:inline;font-weight:400;font-size:15px;cursor:pointer}
 .chk input{width:18px;height:18px;vertical-align:-3px;accent-color:var(--cy);max-width:none;padding:0}
 .chk input:checked+b{color:var(--mute);text-decoration:line-through}
+.doc pre{background:var(--scr);border:1px solid #1f2d45;border-radius:var(--r);padding:14px 16px;overflow:auto;max-height:520px;margin:12px 0 18px}
+.doc pre code{background:none;border:0;padding:0;color:#d6e2f0;font-size:13px;line-height:1.55;white-space:pre}
+.doc details.code{margin:12px 0 18px;border:1px solid var(--line2);border-radius:var(--r);background:var(--panel)}
+.doc details.code summary{cursor:pointer;padding:12px 16px;font-weight:700}
+.doc details.code pre{margin:0;border-radius:0 0 var(--r) var(--r);max-height:640px}
+.doc a.dl{display:inline-block;margin:4px 0 8px;padding:8px 14px;border:1px solid var(--cy);border-radius:var(--r);font-weight:700}
+.doc img{max-height:480px;width:auto;max-width:100%}
