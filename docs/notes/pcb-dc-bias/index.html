@@ -1,14 +1,15 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>22µF 커패시터가 5V에선 12µF? — 세라믹 DC 바이어스 · 현장맨 김폭기</title>
+<title>세라믹 DC 바이어스 — 22µF 커패시터가 5V에선 12µF? · 현장맨 김폭기</title>
 <meta name="description" content="세라믹 커패시터는 전압을 걸면 용량이 줄어든다. 22µF가 5V에서 실제로는 12µF 정도. 계산 값만 믿지 말고 실제 부품의 DC 바이어스 곡선을 본다.">
 <link rel="canonical" href="https://field.naturewide.co.kr/notes/pcb-dc-bias/"><link rel="alternate" hreflang="ko" href="https://field.naturewide.co.kr/notes/pcb-dc-bias/"><link rel="alternate" hreflang="en" href="https://field.naturewide.co.kr/en/notes/pcb-dc-bias/"><link rel="alternate" hreflang="x-default" href="https://field.naturewide.co.kr/en/notes/pcb-dc-bias/">
 <meta property="og:type" content="article"><meta property="og:site_name" content="현장맨 김폭기"><meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="22µF 커패시터가 5V에선 12µF? — 세라믹 DC 바이어스 · 현장맨 김폭기"><meta property="og:description" content="세라믹 커패시터는 전압을 걸면 용량이 줄어든다. 22µF가 5V에서 실제로는 12µF 정도. 계산 값만 믿지 말고 실제 부품의 DC 바이어스 곡선을 본다."><meta property="og:url" content="https://field.naturewide.co.kr/notes/pcb-dc-bias/">
+<meta property="og:title" content="세라믹 DC 바이어스 — 22µF 커패시터가 5V에선 12µF? · 현장맨 김폭기"><meta property="og:description" content="세라믹 커패시터는 전압을 걸면 용량이 줄어든다. 22µF가 5V에서 실제로는 12µF 정도. 계산 값만 믿지 말고 실제 부품의 DC 바이어스 곡선을 본다."><meta property="og:url" content="https://field.naturewide.co.kr/notes/pcb-dc-bias/">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0a111d">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.20/400.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "22µF 커패시터가 5V에선 12µF? — 세라믹 DC 바이어스", "description": "세라믹 커패시터는 전압을 걸면 용량이 줄어든다. 22µF가 5V에서 실제로는 12µF 정도. 계산 값만 믿지 말고 실제 부품의 DC 바이어스 곡선을 본다.", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "inLanguage": "ko", "author": {"@type": "Person", "name": "현장맨 김폭기"}, "publisher": {"@type": "Organization", "name": "Naturewide", "url": "https://naturewide.co.kr"}, "mainEntityOfPage": "https://field.naturewide.co.kr/notes/pcb-dc-bias/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "현장맨 김폭기", "item": "https://field.naturewide.co.kr/"}, {"@type": "ListItem", "position": 2, "name": "전원부·PCB", "item": "https://field.naturewide.co.kr/#notes"}, {"@type": "ListItem", "position": 3, "name": "22µF 커패시터가 5V에선 12µF? — 세라믹 DC 바이어스", "item": "https://field.naturewide.co.kr/notes/pcb-dc-bias/"}]}</script>
 </head><body>
 <header class="top"><div class="topin">
@@ -67,7 +68,7 @@
 <section class="panel book"><h3>전자책</h3><p class="bt">「AI와 함께 STM32 산업용 보드 혼자 만들기」</p><p class="sm">STM32H743 산업용 보드를 AI와 함께 설계한 전 과정 · 크몽에서 판매 중</p><a class="btn" href="https://kmong.com/gig/872054">전자책 보기</a></section>
 <section class="panel"><h3>현장 문의</h3><p class="sm">485·Modbus·센서·STM32 현장 문제를 직접 해결합니다.</p><a class="btn line" href="/contact/">현장 문의</a></section><section class="panel"><h3>이 글을 참조하는 노트</h3><ul class="back"><li><a href="/notes/pcb-boot-cap/">100nF 하나 빠지면 PCB가 꽝 — BOOT 커패시터</a></li><li><a href="/notes/pcb-cheap-diode/">싼 다이오드로 바꿨다가 5V 쇼트 날 뻔했다 — 극성 재확인</a></li><li><a href="/notes/pcb-tvs-rating/">TVS가 서지를 잡았는데 커패시터가 터진다? — 클램프 전압과 정격</a></li></ul></section></aside>
 </div>
-<footer class="foot"><span>현장맨 김폭기 · Naturewide</span><span><a href="mailto:enjoychul@naver.com">enjoychul@naver.com</a></span></footer>
+<footer class="foot"><span>현장맨 김폭기 · Naturewide</span><span><a href="/about/">소개</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="mailto:enjoychul@naver.com">enjoychul@naver.com</a></span></footer>
 <script src="https://cdn.jsdelivr.net/npm/d3@7.8.5/dist/d3.min.js"></script>
 <script src="/assets/graph.js"></script>
 <script src="/assets/search.js"></script>

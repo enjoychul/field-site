@@ -1,6 +1,7 @@
 ---
 title: The flow totalizer should read 100,000 — it shows 2.26 billion
 short: Word swap
+tab: "Word swap — The flow totalizer shows 2.26 billion"
 slug: word-swap
 cat: m
 episode: 14

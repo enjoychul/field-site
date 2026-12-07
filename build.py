@@ -22,6 +22,20 @@ LANGS = ["ko", "en"]
 BASE = CFG["base_url"]
 E = html.escape
 TODAY = datetime.date.today().isoformat()
+VERIFY = "".join(f'<meta name="{n}" content="{html.escape(str(CFG[k]))}">' for k, n in
+                 (("google_verify", "google-site-verification"), ("naver_verify", "naver-site-verification")) if CFG.get(k))
+BEACON = (f'<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{{"token": "{CFG["cf_beacon"]}"}}\'></script>'
+          if CFG.get("cf_beacon") and not LOCAL else "")
+
+def tab_title(p):
+    """탭 제목: 핵심어(short)가 앞에 오도록"""
+    if p.get("tab"): return p["tab"]
+    t, sh = p["title"], str(p.get("short", ""))
+    head = t.split(" — ")[0]
+    if not sh or all(w in head for w in re.split(r"[\s·/]+", sh) if w): return t
+    if " — " in t:
+        a, b = t.split(" — ", 1); return f"{b[:1].upper()}{b[1:]} — {a}"
+    return f"{sh} — {t}"
 
 def L(lang, key):
     return CFG["lang"][lang][key]
@@ -158,7 +172,7 @@ def cta(lang):
 <div class="bandbtn"><a class="btn" href="{pre(lang)}/contact/">{L(lang,'contact_btn')}</a><a class="btn line" href="{E(L(lang,'book_url'))}">{L(lang,'book_btn')}</a></div></section>"""
 
 def alternates(path):
-    have = {lg: any(p["path"] == path for p in PAGES[lg]) or path in ("/", "/contact/") for lg in LANGS}
+    have = {lg: any(p["path"] == path for p in PAGES[lg]) or path in ("/", "/contact/", "/about/", "/privacy/") for lg in LANGS}
     if not all(have.values()): return "", {}
     tags = "".join(f'<link rel="alternate" hreflang="{lg}" href="{BASE}{pre(lg)}{path}">' for lg in LANGS)
     tags += f'<link rel="alternate" hreflang="x-default" href="{BASE}/en{path}">'
@@ -166,9 +180,9 @@ def alternates(path):
 
 ORG = {"@type": "Organization", "name": "Naturewide", "url": "https://naturewide.co.kr"}
 
-def shell(lang, path, title, body, desc="", ld=None, image=None, ogtype="website", right="", cur=None, wide=False, right2=""):
+def shell(lang, path, title, body, desc="", ld=None, image=None, ogtype="website", right="", cur=None, wide=False, right2="", tab=None):
     site = L(lang, "title")
-    full = f"{title} · {site}" if title != site else f"{site} — {L(lang,'tagline')}"
+    full = f"{tab or title} · {site}" if title != site else f"{site} · {L(lang,'home_tab')}"
     desc = desc or L(lang, "tagline")
     canon = BASE + pre(lang) + path
     alt, _ = alternates(path)
@@ -186,6 +200,7 @@ def shell(lang, path, title, body, desc="", ld=None, image=None, ogtype="website
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0a111d">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.20/400.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">{VERIFY}
 <link rel="stylesheet" href="/assets/site.css">{lds}{adsrc}
 </head><body>
 {topbar(lang, path)}
@@ -194,10 +209,10 @@ def shell(lang, path, title, body, desc="", ld=None, image=None, ogtype="website
 <main class="center">{body}</main>
 <aside class="right">{right}{promo(lang)}{right2}</aside>
 </div>
-<footer class="foot"><span>{E(site)} · Naturewide</span><span><a href="mailto:{CFG['email']}">{CFG['email']}</a></span></footer>
+<footer class="foot"><span>{E(site)} · Naturewide</span><span><a href="{pre(lang)}/about/">{L(lang,'about_h')}</a> · <a href="{pre(lang)}/privacy/">{L(lang,'privacy_h')}</a> · <a href="mailto:{CFG['email']}">{CFG['email']}</a></span></footer>
 <script src="https://cdn.jsdelivr.net/npm/d3@7.8.5/dist/d3.min.js"></script>
 <script src="/assets/graph.js"></script>
-<script src="/assets/search.js"></script>
+<script src="/assets/search.js"></script>{BEACON}
 </body></html>"""
 
 def row(lang, p):
@@ -340,7 +355,7 @@ for lang in LANGS:
         right = f"""<section class="panel hud lg"><h3>{L(lang,'graph_h')}</h3><div class="lgraph" data-focus="{p['slug']}"></div></section>"""
         right2 = f"""<section class="panel"><h3>{L(lang,'back_h')}</h3><ul class="back">{backs}</ul></section>"""
         im = re.search(r'src="(/assets/img/[^"]+)"', p["html"])
-        write(lang, p["path"], shell(lang, p["path"], p["title"], body, p.get("summary", ""), ld=ld_for(lang, p),
+        write(lang, p["path"], shell(lang, p["path"], p["title"], body, tab=tab_title(p), desc=p.get("summary", ""), ld=ld_for(lang, p),
               image=im.group(1) if im else None, ogtype="article" if p["kind"] == "notes" else "website", right=right, right2=right2, cur=p["slug"]))
         sitemap.append((p["url"], str(p.get("updated", p["date"]))))
 
@@ -353,12 +368,24 @@ for lang in LANGS:
     write(lang, "/contact/", shell(lang, "/contact/", L(lang, "contact_btn"), contact, L(lang, "contact_sub"), cur="contact"))
     sitemap.append((pre(lang) + "/contact/", TODAY))
 
+    for slug in ("about", "privacy"):
+        f = ROOT / "content" / lang / "pages" / f"{slug}.md"
+        m = re.match(r"^---\n(.*?)\n---\n(.*)$", f.read_text(encoding="utf-8"), re.S)
+        meta, md = yaml.safe_load(m.group(1)), m.group(2)
+        if lang != "ko": md = re.sub(r'\]\(/(?!/)', "](/en/", md)
+        doc = (f'<article class="doc"><p class="crumbs"><a href="{pre(lang)}/">{E(L(lang,"title"))}</a> › <span>{E(meta["title"])}</span></p>'
+               f'<h1>{E(meta["title"])}</h1><p class="lede">{E(meta["summary"])}</p>'
+               + markdown.markdown(md, extensions=["tables"]) + "</article>")
+        write(lang, f"/{slug}/", shell(lang, f"/{slug}/", meta["title"], doc, meta["summary"], cur=slug))
+        sitemap.append((pre(lang) + f"/{slug}/", TODAY))
+
 if not LOCAL:
     (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         + "".join(f"<url><loc>{BASE}{u}</loc><lastmod>{d}</lastmod></url>" for u, d in sitemap) + "</urlset>", encoding="utf-8")
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
     if not PREFIX: (DIST / "CNAME").write_text(BASE.split("//")[1] + "\n")
     (DIST / ".nojekyll").write_text("")
+    shutil.copy(ROOT / "assets" / "favicon.ico", DIST / "favicon.ico")
     llm = []
     for lang in LANGS:
         llm.append(f"## {L(lang,'title')} ({lang})\n> {L(lang,'tagline')}\n")
