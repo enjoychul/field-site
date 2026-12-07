@@ -140,7 +140,7 @@ def topbar(lang, path):
 <button class="menu" type="button" aria-label="menu" aria-expanded="false">☰</button></div></header>"""
 
 def promo(lang):
-    eps = sorted([p for p in PAGES[lang] if p.get("episode")], key=lambda p: -p["episode"])[:6]
+    eps = sorted([p for p in PAGES[lang] if p.get("episode")], key=lambda p: -p["episode"])[:3]
     def card(p):
         th = ROOT / "assets" / "img" / "shorts" / f"ep{p['episode']}.jpg"
         img = f'<span class="th"><img src="/assets/img/shorts/ep{p["episode"]}.jpg" alt="" loading="lazy" width="72" height="128"><i class="pl"></i></span>' if th.exists() else '<span class="th none"><i class="pl"></i></span>'
