@@ -27,10 +27,10 @@ const L=[
  ['Speed + 8N1','Speed, data bits, parity and stop bits all match on both sides','en/notes/baud-8n1/'],
  ['A/B polarity','Tried swapping A and B (nothing burns)','en/notes/ab-swap/'],
  ['GND','Signal ground wired, not just A and B','en/notes/rs485-basics/'],
- ['Termination','Only the two ends terminated; power off, A–B ≈ 60 Ω','en/notes/termination/'],
+ ['Termination','Only the two ends terminated; power off, A–B ≈ 60 Ω','en/notes/termination-120/'],
  ['Topology','One line (daisy chain), not a star; short stubs','en/notes/daisy-chain/'],
  ['Off by one','40001 read as address 0; tried one up and one down','en/notes/modbus-40001/'],
- ['Distance and noise','Long run → drop to 9600; away from power cables','en/notes/baud-8n1/']
+ ['Distance and noise','Long run → drop to 9600; away from power cables','en/notes/rs485-distance/']
 ];
 const R=(document.querySelector('link[href*="site.css"]').getAttribute('href')||'/assets/site.css').replace(/assets\/site\.css.*$/,''), LC=document.documentElement.dataset.local==='1';
 const ol=document.querySelector('#chk ol'), $=id=>document.getElementById(id);

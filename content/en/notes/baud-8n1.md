@@ -7,7 +7,7 @@ episode: 10
 date: 2026-12-03
 summary: Matching the baud rate is not enough. Data bits, parity and stop bits (8N1) must match as a set. The longer the run, the lower the speed; if that still fails, add a repeater.
 video: https://www.youtube.com/shorts/9AUIzQznBzY
-links: [rs485-basics, tool-485-check, modbus-40001]
+links: [rs485-basics, tool-485-check, modbus-40001, rs485-distance]
 ---
 
 ## Symptom
@@ -24,13 +24,6 @@ Both sides are set to **9600** and there's still no reply.
 
 If one side is 8N1 and the other 8E1, they can't understand each other. Find **speed, parity and stop bits** in the manual and match them as a set.
 
-## How far does it go?
+## Long runs
 
-- "1.2 km" assumes **low speed**.
-- Slower goes farther, faster goes shorter. A rough rule: **bps × metres ≤ 10⁸**. At 115200 bps that's a few hundred metres.
-- Cable quality (twisted pair), termination, grounding and device count can shorten it further.
-
-## Field fix for long runs
-
-1. Drop to about **9600**. It's the safest choice.
-2. Still failing? Split the run with a **repeater**.
+The longer the run, the lower the speed. 1.2 km assumes low speed. Details → [RS-485 distance](/notes/rs485-distance/)

@@ -27,10 +27,10 @@ const L=[
  ['속도 + 8N1','속도·데이터 비트·패리티·정지 비트 네 개가 양쪽 모두 같은지','notes/baud-8n1/'],
  ['A/B 극성','A·B를 바꿔 꽂아 봤는지 (안 탄다)','notes/ab-swap/'],
  ['GND 연결','A·B만이 아니라 GND(신호 공통)까지 이어져 있는지','notes/rs485-basics/'],
- ['종단저항','맨 끝 두 곳만 켜져 있는지 · 전원 끄고 A–B 약 60Ω','notes/termination/'],
+ ['종단저항','맨 끝 두 곳만 켜져 있는지 · 전원 끄고 A–B 약 60Ω','notes/termination-120/'],
  ['배선 모양','별 모양이 아니라 한 줄(데이지체인)인지 · 가지는 짧게','notes/daisy-chain/'],
  ['번지 한 칸','40001을 0번으로 읽는지 · 한 칸 앞뒤로 읽어 봤는지','notes/modbus-40001/'],
- ['거리와 노이즈','길면 속도를 9600으로 · 동력선과 떨어져 있는지','notes/baud-8n1/']
+ ['거리와 노이즈','길면 속도를 9600으로 · 동력선과 떨어져 있는지','notes/rs485-distance/']
 ];
 const R=(document.querySelector('link[href*="site.css"]').getAttribute('href')||'/assets/site.css').replace(/assets\/site\.css.*$/,''), LC=document.documentElement.dataset.local==='1';
 const ol=document.querySelector('#chk ol'), $=id=>document.getElementById(id);

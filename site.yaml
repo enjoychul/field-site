@@ -18,6 +18,7 @@ categories:
   m: {name_ko: 485·Modbus, name_en: RS-485 & Modbus, color: "#1f47b8"}
   s: {name_ko: 센서·현장, name_en: Sensors & Field, color: "#17805a"}
   p: {name_ko: 전원부·PCB, name_en: Power & PCB, color: "#9b2318"}
+  w: {name_ko: 현장맨 공작소, name_en: Maker bench, color: "#0e7c7b"}
   t: {name_ko: 무료 도구, name_en: Free tools, color: "#b07a00"}
   b: {name_ko: 전자책·문의, name_en: Book & contact, color: "#5b4fc4"}
 

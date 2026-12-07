@@ -7,7 +7,7 @@ episode: 5
 date: 2026-12-01
 summary: If only some devices fail, suspect a duplicate address. If the whole bus gets flaky, suspect a termination switch left on mid-bus. Terminate only the two ends. Check the resistor first, the address second.
 video: https://www.youtube.com/shorts/osqp5Ib6WZU
-links: [rs485-basics, daisy-chain, tool-485-check]
+links: [rs485-basics, daisy-chain, tool-485-check, termination-120]
 ---
 
 ## Symptom

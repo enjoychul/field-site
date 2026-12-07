@@ -7,7 +7,7 @@ episode: 7
 date: 2026-12-01
 summary: 센서 전원 접지와 PLC 접지가 다른 곳에 물려 있으면, 땅마다 다른 전압 차이가 값으로 튀어 나온다. 접지는 한 군데로 모으고, 실드는 보통 판넬 쪽 한쪽만.
 video: https://www.youtube.com/shorts/S2Hw-A2q9lk
-links: [sensor-output, rs485-basics, do-sensor]
+links: [sensor-output, rs485-basics, do-sensor, night-noise]
 ---
 
 ## 증상

@@ -105,6 +105,7 @@ def color(c): return CFG["categories"][c]["color"]
 CAT_ORDER = list(CFG["categories"])
 
 ICONS = {  # 분류 아이콘 (선 아이콘, 16px)
+ "w": '<rect x="2.5" y="3" width="11" height="7.5" rx="1"/><path d="M5 13.5h6M8 10.5v3M4.5 8l2-2 1.5 1.5 3-3"/>',
  "m": '<path d="M2 8h3l2-4 2 8 2-4h3"/>',
  "s": '<circle cx="8" cy="8" r="2.5"/><path d="M3.5 3.5a6.4 6.4 0 0 0 0 9M12.5 3.5a6.4 6.4 0 0 1 0 9"/>',
  "p": '<rect x="4" y="4" width="8" height="8" rx="1"/><path d="M6 2v2M10 2v2M6 12v2M10 12v2M2 6h2M2 10h2M12 6h2M12 10h2"/>',

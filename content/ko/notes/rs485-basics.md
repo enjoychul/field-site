@@ -7,20 +7,12 @@ episode: 1
 date: 2026-11-30
 summary: 485는 두 선의 차이로 신호를 보내 노이즈에 강하다. 그래도 장비마다 바닥 전압(GND)이 달라 칩 허용 범위를 넘으면 끊긴다. 현장에선 GND까지 같이 잇는다.
 video: https://www.youtube.com/shorts/K4SypeHQ3M8
-links: [ab-swap, termination, daisy-chain, baud-8n1, modbus-40001]
+links: [ab-swap, termination, daisy-chain, baud-8n1, modbus-40001, rs232-422-485, night-noise]
 ---
 
 ## RS는 무슨 뜻?
 
-RS는 Recommended Standard, **권장 규격**이라는 뜻이고 뒤의 숫자는 버전이 아니라 **규격 번호**다.
-
-| | RS-232 | RS-422 | RS-485 |
-|---|---|---|---|
-| 보내는 방식 | 선 하나 + GND 기준 | 두 선의 차이 | 두 선의 차이 |
-| 연결 | 1:1 | 송신 1 : 수신 여러 대 | 여러 대가 돌아가며 |
-| 선 수 | 송·수신 + GND | 4선 | 보통 2선 (+GND) |
-| 거리 | 약 15m | 약 1.2km | 약 1.2km (저속 기준) |
-| 주 용도 | 노트북 ↔ 장비 | 한 방향 방송 | 현장 Modbus 대부분 |
+RS는 Recommended Standard, **권장 규격**이라는 뜻이다. 232·422·485의 차이는 → [232·422·485 차이](/notes/rs232-422-485/)
 
 ## 왜 노이즈에 강한가
 
@@ -36,5 +28,6 @@ RS는 Recommended Standard, **권장 규격**이라는 뜻이고 뒤의 숫자�
 ## 현장 원칙
 
 - A, B **그리고 GND**까지 같이 잇는다. 두 선만 잇고 끝내지 않는다.
+- 동력선과 같은 트레이에 깔면 노이즈를 탄다. → [밤에만 끊김](/notes/night-noise/)
 - 실드는 보통 **판넬 쪽 한쪽만** 접지한다. → [센서값 튐·실드 접지](/notes/shield-ground/)
 - 배선은 한 줄로 줄줄이 → [데이지체인](/notes/daisy-chain/), 양 끝엔 → [종단저항](/notes/termination/)
