@@ -19,6 +19,8 @@ video: https://www.youtube.com/shorts/nLYPNfKLDJ4
 
 E는 Enable(허가)이다. DE는 "보내기 허가", RE는 "받기 허가".
 
+![DE·RE 모듈: 보낼 때만 High, 마지막 바이트가 다 나간 뒤 Low](/assets/img/fig/rs485-module.svg)
+
 ## DE·RE 모듈 쓰는 법
 
 1. **DE와 RE를 쇼트시켜** MCU 핀 하나에 연결한다.

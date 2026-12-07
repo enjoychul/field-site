@@ -14,6 +14,8 @@ links: [sensor-output, rs485-basics, do-sensor, night-noise]
 
 4-20mA 센서 값이 평소엔 멀쩡하다가 **가끔 확 튄다.**
 
+![접지가 두 곳이면 땅 사이 전압 차이가 값으로 튄다](/assets/img/fig/shield-ground.svg)
+
 ## 원인 — 땅마다 전압이 다르다
 
 - 센서 전원의 접지는 **A 접지봉**, PLC 접지는 **B 접지봉**에 물려 있다.

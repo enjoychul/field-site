@@ -14,6 +14,8 @@ links: [ab-swap, termination, daisy-chain, baud-8n1, modbus-40001, rs232-422-485
 
 RS는 Recommended Standard, **권장 규격**이라는 뜻이다. 232·422·485의 차이는 → [232·422·485 차이](/notes/rs232-422-485/)
 
+![두 선이 반대로 움직이고, 받는 쪽은 차이만 본다](/assets/img/fig/rs485-basics.svg)
+
 ## 왜 노이즈에 강한가
 
 485는 A와 B 두 선이 **항상 반대로** 움직인다. 받는 쪽은 둘의 **차이만** 본다. 잡음이 두 선에 똑같이 들어와도 빼 버리면 없어진다.

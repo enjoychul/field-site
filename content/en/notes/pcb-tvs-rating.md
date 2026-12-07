@@ -19,6 +19,8 @@ An industrial 24 V supply can briefly go above 30 V, and a surge goes much highe
 | TVS | absorbs surges | SMBJ33A |
 | Input electrolytic | supply stability | **47 µF 63 V** (changed from 50 V) |
 
+![Even while clamping, the TVS lets the rail reach ~53 V](/assets/img/fig/pcb-tvs-rating-en.svg)
+
 ## The trap — clamping still means a high voltage
 
 The SMBJ33A rises to **around 53 V** while clamping. The first input capacitor choice was 50 V — it would not survive that moment.

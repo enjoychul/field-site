@@ -14,6 +14,8 @@ video: https://www.youtube.com/shorts/lATzPbh_AAM
 
 RS-485 works all day and drops **only at night**.
 
+![Night-shift VFD noise rides into the comm cable](/assets/img/fig/night-noise-en.svg)
+
 ## The culprit — motors and VFDs that run at night
 
 - Many plants run motors and VFDs **overnight** because night-rate power is cheaper.

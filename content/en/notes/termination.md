@@ -14,6 +14,8 @@ links: [rs485-basics, daisy-chain, tool-485-check, termination-120]
 
 You add one more device to the RS-485 bus and **everything** goes dead or flaky.
 
+![Terminate only the two ends — measure A–B with power off](/assets/img/fig/termination-en.svg)
+
 ## Split the cause by symptom
 
 | Symptom | Suspect | Why |

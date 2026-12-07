@@ -187,7 +187,11 @@ def shell(lang, path, title, body, desc="", ld=None, image=None, ogtype="website
     desc = desc or L(lang, "tagline")
     canon = BASE + pre(lang) + path
     alt, _ = alternates(path)
-    img = f'<meta property="og:image" content="{BASE}{image}">' if image else ""
+    if not image:
+        slug = (cur if cur and (ROOT / "assets" / "og" / f"{lang}-{cur}.jpg").exists() else "home")
+        image = f"/assets/og/{lang}-{slug}.jpg" if (ROOT / "assets" / "og" / f"{lang}-{slug}.jpg").exists() else None
+    img = (f'<meta property="og:image" content="{BASE}{image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+           f'<meta name="twitter:image" content="{BASE}{image}">') if image else ""
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
     adsrc = f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADS}" crossorigin="anonymous"></script>' if ADS else ""
     return f"""<!doctype html>
@@ -322,12 +326,13 @@ for lang in LANGS:
 
     notes = sorted([p for p in pages if p["kind"] == "notes"], key=lambda p: p["date"], reverse=True)
     tools = [p for p in pages if p["kind"] == "tools"]
+    ghost_leg = f"<span><i class='gh'></i>{L(lang,'soon')}</span>" if any(q["slug"] not in BY[lang] for q in CFG.get("planned", [])) else ""
     legend = "".join(f"<span><i style='--c:{color(k)}'></i>{E(cat_name(lang,k))}</span>" for k in CFG["categories"])
     home = f"""<header class="phead"><p class="crumbs mono">~/{'ko' if lang=='ko' else 'en'}/index</p>
 <h1 class="kicker">{E(L(lang,'tagline'))}</h1>
 <p class="meta mono"><span class="ok">●</span> {len(pages)} pages · {len(g['nodes'])} nodes · {len(g['links'])} links · {TODAY}</p></header>
 <section class="gpanel hud"><div id="graph" data-mode="global" aria-label="{E(L(lang,'graph_label'))}"></div>
-<div class="legend">{legend}<span><i class="gh"></i>{L(lang,'soon')}</span></div></section>
+<div class="legend">{legend}{ghost_leg}</div></section>
 <p class="hint">{E(L(lang,'graph_hint'))}</p>
 <section id="tools"><h2>{L(lang,'nav_tools')}</h2><ul class="rows">{''.join(row(lang,p) for p in tools)}</ul></section>
 {ad(lang, "ad_slot_infeed", "in-feed")}
@@ -357,7 +362,7 @@ for lang in LANGS:
         right2 = f"""<section class="panel"><h3>{L(lang,'back_h')}</h3><ul class="back">{backs}</ul></section>"""
         im = re.search(r'src="(/assets/img/[^"]+)"', p["html"])
         write(lang, p["path"], shell(lang, p["path"], p["title"], body, tab=tab_title(p), desc=p.get("summary", ""), ld=ld_for(lang, p),
-              image=im.group(1) if im else None, ogtype="article" if p["kind"] == "notes" else "website", right=right, right2=right2, cur=p["slug"]))
+              ogtype="article" if p["kind"] == "notes" else "website", right=right, right2=right2, cur=p["slug"]))
         sitemap.append((p["url"], str(p.get("updated", p["date"]))))
 
     svc = "".join(f"<li>{E(x)}</li>" for x in L(lang, "services"))

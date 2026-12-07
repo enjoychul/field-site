@@ -14,6 +14,8 @@ links: [rs485-basics, daisy-chain, tool-485-check, termination-120]
 
 485 버스에 장비를 하나 더 달았더니 **전체가** 먹통이 됐다.
 
+![종단저항은 맨 끝 두 개만 — 전원 끄고 A–B 사이를 재 본다](/assets/img/fig/termination.svg)
+
 ## 증상으로 원인 가르기
 
 | 증상 | 의심 | 이유 |

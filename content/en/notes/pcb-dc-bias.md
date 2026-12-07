@@ -12,6 +12,8 @@ links: [pcb-boot-cap, pcb-tvs-rating, pcb-cheap-diode]
 
 The buck converter output got a **22 µF** ceramic capacitor. The calculation said it was enough. At **5 V it is actually about 12 µF**.
 
+![Ceramic capacitors lose capacitance under DC voltage](/assets/img/fig/pcb-dc-bias-en.svg)
+
 ## What DC bias is
 
 - Multilayer ceramic capacitors (MLCC, especially X5R/X7R) **lose capacitance as DC voltage rises.**

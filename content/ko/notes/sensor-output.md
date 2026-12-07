@@ -19,6 +19,8 @@ links: [do-sensor, shield-ground, tool-4-20ma, rs485-basics]
 
 비유하면, 전류는 **수도관의 물 양**이라 멀리 가도 그대로고, 전압은 **물 높이**라 멀리 가면 낮아진다.
 
+![4-20mA: 4가 0%, 20이 100%](/assets/img/fig/sensor-output.svg)
+
 ## 왜 4mA부터인가
 
 - 0부터 시작하면 **선이 끊어져도 0**, 값이 **진짜 0이어도 0**이라 구분이 안 된다.

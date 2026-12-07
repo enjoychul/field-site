@@ -243,3 +243,4 @@ svg text.nl.gh{fill:#5f6f86}
 .doc details.code pre{margin:0;border-radius:0 0 var(--r) var(--r);max-height:640px}
 .doc a.dl{display:inline-block;margin:4px 0 8px;padding:8px 14px;border:1px solid var(--cy);border-radius:var(--r);font-weight:700}
 .doc img{max-height:480px;width:auto;max-width:100%}
+.gpanel .nl,.lgraph .nl{paint-order:stroke;stroke:#040812;stroke-width:3px;stroke-linejoin:round}

@@ -14,6 +14,8 @@ links: [rs485-basics, tool-485-check, modbus-40001, rs485-distance]
 
 Both sides are set to **9600** and there's still no reply.
 
+![One character on the wire — 8N1](/assets/img/fig/baud-8n1-en.svg)
+
 ## 8N1 — the three settings that go with speed
 
 | Letter | Meaning | Common values |

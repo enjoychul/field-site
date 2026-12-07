@@ -62,7 +62,7 @@ lang:
       - STM32 보드 설계·펌웨어 수정
       - 설비 가동률·현장 데이터 원격 감시
     graph_label: 항목 연결 지도
-    graph_hint: 점에 마우스를 올리면 연결이 보이고, 누르면 그 페이지로 갑니다. 점선은 준비 중인 주제입니다.
+    graph_hint: 점에 마우스를 올리면 연결이 보이고, 누르면 그 페이지로 갑니다.
     sheet: 현장 노트 지도
     graph_h: 연결 지도
     toc_h: 목차
@@ -108,7 +108,7 @@ lang:
       - STM32 board design and firmware fixes
       - Remote monitoring of equipment uptime and field data
     graph_label: Map of linked topics
-    graph_hint: Hover a dot to see its links; click to open the page. Dashed dots are topics coming soon.
+    graph_hint: Hover a dot to see its links; click to open the page.
     sheet: Field note map
     graph_h: Graph view
     toc_h: Contents

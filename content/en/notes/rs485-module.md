@@ -19,6 +19,8 @@ video: https://www.youtube.com/shorts/nLYPNfKLDJ4
 
 E stands for Enable: DE = driver enable, RE = receiver enable.
 
+![DE/RE module: High only while sending, Low after the last byte](/assets/img/fig/rs485-module-en.svg)
+
 ## Using a DE/RE module
 
 1. **Tie DE and RE together** to one MCU pin.

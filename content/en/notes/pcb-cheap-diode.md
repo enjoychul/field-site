@@ -12,6 +12,8 @@ links: [pcb-boot-cap, pcb-dc-bias, pcb-tvs-rating]
 
 On v1.1 of an industrial board (an STM32H743 carrier), the buck converter's catch diode was changed from SS36 to **SS210** to **cut cost**. On paper it looked at least as good, so the part was simply swapped in the schematic.
 
+![Libraries number diode pins differently (example)](/assets/img/fig/pcb-cheap-diode-en.svg)
+
 ## Caught at the final polarity check
 
 After the schematic was done, every polarised part was checked one by one.

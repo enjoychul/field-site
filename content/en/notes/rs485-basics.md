@@ -14,6 +14,8 @@ links: [ab-swap, termination, daisy-chain, baud-8n1, modbus-40001, rs232-422-485
 
 RS stands for Recommended Standard. How 232, 422 and 485 differ → [232 vs 422 vs 485](/notes/rs232-422-485/)
 
+![A and B move opposite; the receiver reads only the difference](/assets/img/fig/rs485-basics-en.svg)
+
 ## Why it resists noise
 
 A and B always move **in opposite directions**. The receiver only looks at the **difference**. Noise that lands equally on both wires cancels out.

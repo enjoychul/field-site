@@ -14,6 +14,8 @@ links: [sensor-output, rs485-basics, do-sensor, night-noise]
 
 A 4–20 mA reading is fine most of the time, then **suddenly jumps**.
 
+![Two ground points: the voltage between them shows up as jumps](/assets/img/fig/shield-ground-en.svg)
+
 ## Cause — ground is not the same everywhere
 
 - The sensor supply is grounded to **rod A**, the PLC to **rod B**.

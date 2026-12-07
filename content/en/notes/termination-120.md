@@ -14,6 +14,8 @@ video: https://www.youtube.com/shorts/rPAgU8K-Kv4
 
 While tidying the wiring you **remove the 120 Ω resistor** at the last device, and errors pour in.
 
+![Without 120 Ω at the end, the signal bounces back](/assets/img/fig/termination-120-en.svg)
+
 ## Signals bounce off the cable end
 
 - A signal reaching the end of a cable doesn't just disappear; it **reflects** back.

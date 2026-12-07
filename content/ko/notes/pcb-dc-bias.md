@@ -12,6 +12,8 @@ links: [pcb-boot-cap, pcb-tvs-rating, pcb-cheap-diode]
 
 벅 컨버터 출력에 **22µF** 세라믹 커패시터를 달았다. 계산상 충분했다. 그런데 이 커패시터는 **5V를 걸면 실제로 12µF 정도**밖에 안 된다.
 
+![세라믹 커패시터는 전압이 걸리면 용량이 줄어든다](/assets/img/fig/pcb-dc-bias.svg)
+
 ## DC 바이어스란
 
 - 적층 세라믹 커패시터(MLCC, 특히 X5R·X7R)는 **걸리는 직류 전압이 클수록 용량이 줄어든다.**

@@ -19,6 +19,8 @@ links: [pcb-boot-cap, pcb-dc-bias, pcb-cheap-diode]
 | TVS | 서지 흡수 | SMBJ33A |
 | 입력 전해 커패시터 | 전원 안정 | **47µF 63V** (처음 50V에서 교체) |
 
+![TVS가 서지를 잡아도 그 순간 약 53V까지 오른다](/assets/img/fig/pcb-tvs-rating.svg)
+
 ## 함정 — TVS가 잡아도 전압은 꽤 올라간다
 
 TVS SMBJ33A는 서지를 잡을 때 **약 53V 근처**까지 올라간다. 처음엔 입력 커패시터를 50V로 골랐는데, 그 순간을 버티지 못한다.

@@ -14,6 +14,8 @@ links: [rs485-basics, tool-485-check, modbus-40001, rs485-distance]
 
 양쪽 속도를 **9600**으로 똑같이 맞췄는데 응답이 없다.
 
+![한 글자가 선을 타는 모양 — 8N1](/assets/img/fig/baud-8n1.svg)
+
 ## 8N1 — 속도와 같이 맞춰야 하는 세 가지
 
 | 글자 | 뜻 | 흔한 값 |

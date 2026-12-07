@@ -14,6 +14,8 @@ links: [rs485-basics, termination]
 
 판넬에서 장비마다 **따로따로** 선을 뺐더니(별 모양) 통신이 안 되거나 불안정하다.
 
+![485는 별 모양이 아니라 한 줄](/assets/img/fig/daisy-chain.svg)
+
 ## 485는 빨랫줄처럼
 
 | 방식 | 모양 | 485에서 |

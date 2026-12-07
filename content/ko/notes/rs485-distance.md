@@ -14,6 +14,8 @@ video: https://www.youtube.com/shorts/MtbHlPFw1fw
 
 "485는 1.2km까지 된다"고 해서 깔았는데 **몇백 미터에서 끊긴다.**
 
+![속도를 올릴수록 갈 수 있는 거리가 짧아진다](/assets/img/fig/rs485-distance.svg)
+
 ## 1.2km는 조건부다
 
 - 규격상 약 1,200m는 **저속**(대략 100kbps 이하) 기준이다.

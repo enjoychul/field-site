@@ -14,6 +14,8 @@ links: [rs485-basics, tool-485-check, rs485-module]
 
 **Nothing burns.** It just won't talk.
 
+![Swap A and B and every bit flips](/assets/img/fig/ab-swap-en.svg)
+
 ## Why
 
 RS-485 tells 0 from 1 by the **difference** between A and B. Swap the wires and the sign flips, so **every bit reads inverted**. You get no reply or framing errors; a normal transceiver is not damaged.

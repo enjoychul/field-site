@@ -14,6 +14,8 @@ video: https://www.youtube.com/shorts/lATzPbh_AAM
 
 낮에는 잘 되던 RS-485 통신이 **밤에만** 끊긴다.
 
+![밤에 도는 인버터 노이즈가 통신선을 탄다](/assets/img/fig/night-noise.svg)
+
 ## 범인 — 밤에 도는 모터·인버터
 
 - 심야전기가 싸서 **밤에 모터·인버터를 몰아서 돌리는** 공장이 많다.

@@ -14,6 +14,8 @@ video: https://www.youtube.com/shorts/MtbHlPFw1fw
 
 You were told RS-485 reaches 1.2 km, but it **drops at a few hundred metres**.
 
+![Faster speed, shorter reach](/assets/img/fig/rs485-distance-en.svg)
+
 ## 1.2 km comes with conditions
 
 - The ~1,200 m figure assumes **low speed** (roughly 100 kbps or less).

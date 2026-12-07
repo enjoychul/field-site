@@ -19,6 +19,8 @@ links: [do-sensor, shield-ground, tool-4-20ma, rs485-basics]
 
 Think of current as **flow in a pipe** — it arrives intact — and voltage as **water height**, which drops over distance.
 
+![4-20 mA: 4 is 0 %, 20 is 100 %](/assets/img/fig/sensor-output-en.svg)
+
 ## Why start at 4 mA?
 
 - If the range started at 0, a **broken wire** and a **real zero** would both read 0.

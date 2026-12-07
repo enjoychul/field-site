@@ -14,6 +14,8 @@ links: [rs485-basics, termination]
 
 You ran a **separate** cable from the panel to every device (a star) and communication fails or is unstable.
 
+![RS-485 is one line, not a star](/assets/img/fig/daisy-chain-en.svg)
+
 ## RS-485 is a clothesline
 
 | Topology | Shape | On RS-485 |
