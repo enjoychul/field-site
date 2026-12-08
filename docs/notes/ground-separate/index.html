@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>모터 접지와 보드 접지 분리 — 통신 끊기고 값 틀어질 때 · 현장맨 김폭기</title>
+<meta name="description" content="보드 접지가 펌프·모터 접지와 한 바에 같이 물려 있으면, 모터가 돌 때마다 노이즈가 접지선을 타고 보드로 들어와 통신이 끊기고 센서 값이 틀어진다. 힘쓰는 놈 접지와 신호 보는 놈 접지는 섞지 않는다.">
+<link rel="canonical" href="https://field.naturewide.co.kr/notes/ground-separate/"><link rel="alternate" hreflang="ko" href="https://field.naturewide.co.kr/notes/ground-separate/"><link rel="alternate" hreflang="en" href="https://field.naturewide.co.kr/en/notes/ground-separate/"><link rel="alternate" hreflang="x-default" href="https://field.naturewide.co.kr/en/notes/ground-separate/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="현장맨 김폭기"><meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="모터 접지와 보드 접지 분리 — 통신 끊기고 값 틀어질 때 · 현장맨 김폭기"><meta property="og:description" content="보드 접지가 펌프·모터 접지와 한 바에 같이 물려 있으면, 모터가 돌 때마다 노이즈가 접지선을 타고 보드로 들어와 통신이 끊기고 센서 값이 틀어진다. 힘쓰는 놈 접지와 신호 보는 놈 접지는 섞지 않는다."><meta property="og:url" content="https://field.naturewide.co.kr/notes/ground-separate/"><meta property="og:image" content="https://field.naturewide.co.kr/assets/og/ko-ground-separate.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://field.naturewide.co.kr/assets/og/ko-ground-separate.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0a111d">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.20/400.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><meta name="google-site-verification" content="0jEmgipsirR8B7gmE6WSxu3eVQ7m00kze8tA1I3dRH4"><meta name="naver-site-verification" content="7bed696542a0028e33497b32ce124d578d298189">
+<link rel="stylesheet" href="/assets/site.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "통신 끊기고 값 틀어질 때 — 모터 접지와 보드 접지 분리", "description": "보드 접지가 펌프·모터 접지와 한 바에 같이 물려 있으면, 모터가 돌 때마다 노이즈가 접지선을 타고 보드로 들어와 통신이 끊기고 센서 값이 틀어진다. 힘쓰는 놈 접지와 신호 보는 놈 접지는 섞지 않는다.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "inLanguage": "ko", "author": {"@type": "Person", "name": "현장맨 김폭기"}, "publisher": {"@type": "Organization", "name": "Naturewide", "url": "https://naturewide.co.kr"}, "mainEntityOfPage": "https://field.naturewide.co.kr/notes/ground-separate/", "image": "https://field.naturewide.co.kr/assets/img/fig/ground-separate.svg"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "현장맨 김폭기", "item": "https://field.naturewide.co.kr/"}, {"@type": "ListItem", "position": 2, "name": "센서·현장", "item": "https://field.naturewide.co.kr/#notes"}, {"@type": "ListItem", "position": 3, "name": "통신 끊기고 값 틀어질 때 — 모터 접지와 보드 접지 분리", "item": "https://field.naturewide.co.kr/notes/ground-separate/"}]}</script>
+</head><body>
+<header class="top"><div class="topin">
+<a class="brand" href="/"><span class="led"></span>현장맨 김폭기</a>
+<nav class="tabs"><a href="/#notes">고장 노트</a><a href="/#tools">무료 도구</a><a href="https://www.youtube.com/@hyunjangman">YouTube</a><a href="https://kmong.com/gig/872054">전자책</a><a class="lang" href="/en/notes/ground-separate/" hreflang="en">English</a><a class="cta" href="/contact/">현장 문의</a></nav>
+<button class="menu" type="button" aria-label="menu" aria-expanded="false">☰</button></div></header>
+<div class="page">
+<aside class="left">
+<div class="ts"><label for="ts" class="sr">사이트 검색</label><input id="ts" type="search" placeholder="검색 (예: 22억)" autocomplete="off"><div id="tsr" class="tsr" hidden></div></div>
+<nav class="exp"><details open class="cat" style="--c:#1f47b8"><summary><svg class="ic" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h3l2-4 2 8 2-4h3"/></svg><span class="cn">485·Modbus</span><span class="n">12<small>/12</small></span></summary><div class="bar"><i style="width:100%"></i></div><ul><li><a href="/notes/ab-swap/"><span class="nd"></span>A/B 반대로 꽂기</a></li><li><a href="/notes/baud-8n1/"><span class="nd"></span>통신 속도 8N1</a></li><li><a href="/notes/daisy-chain/"><span class="nd"></span>데이지체인</a></li><li><a href="/notes/modbus-40001/"><span class="nd"></span>40001 번지</a></li><li><a href="/notes/night-noise/"><span class="nd"></span>밤에만 끊김</a></li><li><a href="/notes/rs232-422-485/"><span class="nd"></span>232·422·485 차이</a></li><li><a href="/notes/rs485-basics/"><span class="nd"></span>485 기초</a></li><li><a href="/notes/rs485-distance/"><span class="nd"></span>485 통신 거리</a></li><li><a href="/notes/rs485-module/"><span class="nd"></span>485 모듈 고르기</a></li><li><a href="/notes/termination-120/"><span class="nd"></span>종단저항 120Ω</a></li><li><a href="/notes/termination/"><span class="nd"></span>종단저항</a></li><li><a href="/notes/word-swap/"><span class="nd"></span>워드 스왑</a></li></ul></details><details open class="cat here" style="--c:#17805a"><summary><svg class="ic" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="2.5"/><path d="M3.5 3.5a6.4 6.4 0 0 0 0 9M12.5 3.5a6.4 6.4 0 0 1 0 9"/></svg><span class="cn">센서·현장</span><span class="n">4<small>/4</small></span></summary><div class="bar"><i style="width:100%"></i></div><ul><li><a href="/notes/do-sensor/"><span class="nd"></span>폭기조 DO 센서</a></li><li><a href="/notes/ground-separate/" class=cur><span class="nd"></span>동력 접지 vs 신호 접지</a></li><li><a href="/notes/sensor-output/"><span class="nd"></span>센서 출력 타입</a></li><li><a href="/notes/shield-ground/"><span class="nd"></span>센서값 튐·실드 접지</a></li></ul></details><details open class="cat" style="--c:#9b2318"><summary><svg class="ic" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="8" height="8" rx="1"/><path d="M6 2v2M10 2v2M6 12v2M10 12v2M2 6h2M2 10h2M12 6h2M12 10h2"/></svg><span class="cn">전원부·PCB</span><span class="n">4<small>/4</small></span></summary><div class="bar"><i style="width:100%"></i></div><ul><li><a href="/notes/pcb-boot-cap/"><span class="nd"></span>BOOT 커패시터</a></li><li><a href="/notes/pcb-cheap-diode/"><span class="nd"></span>싼 다이오드 핀 반대</a></li><li><a href="/notes/pcb-dc-bias/"><span class="nd"></span>22µF가 12µF?</a></li><li><a href="/notes/pcb-tvs-rating/"><span class="nd"></span>TVS와 커패시터 정격</a></li></ul></details><details open class="cat" style="--c:#0e7c7b"><summary><svg class="ic" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3" width="11" height="7.5" rx="1"/><path d="M5 13.5h6M8 10.5v3M4.5 8l2-2 1.5 1.5 3-3"/></svg><span class="cn">현장맨 공작소</span><span class="n">1<small>/1</small></span></summary><div class="bar"><i style="width:100%"></i></div><ul><li><a href="/notes/coin-ticker/"><span class="nd"></span>NodeMCU 코인 시세판</a></li></ul></details><details open class="cat" style="--c:#b07a00"><summary><svg class="ic" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 2.5a3 3 0 0 0-3.8 3.8L2.5 10.5l3 3 4.2-4.2a3 3 0 0 0 3.8-3.8l-2 2-1.5-.5-.5-1.5z"/></svg><span class="cn">무료 도구</span><span class="n">4<small>/4</small></span></summary><div class="bar"><i style="width:100%"></i></div><ul><li><a href="/tools/4-20ma/"><span class="nd"></span>4-20mA 환산기</a></li><li><a href="/tools/rs485-check/"><span class="nd"></span>485 점검표</a></li><li><a href="/tools/modbus-address/"><span class="nd"></span>번지 변환기</a></li><li><a href="/tools/modbus-float/"><span class="nd"></span>Float 변환기</a></li></ul></details><details open class="cat" style="--c:#5b4fc4"><summary><svg class="ic" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h4a2 2 0 0 1 2 2v8a1.5 1.5 0 0 0-1.5-1.5H3zM13 3H9.5"/><path d="M13 3v8.5H9"/></svg><span class="cn">전자책·문의</span><span class="n">2<small>/2</small></span></summary><div class="bar"><i style="width:100%"></i></div><ul><li><a href="https://kmong.com/gig/872054"><span class="nd"></span>전자책</a></li><li><a href="/contact/"><span class="nd"></span>현장 문의</a></li></ul></details>
+</nav>
+</aside>
+<main class="center"><article class="doc">
+<p class="crumbs"><a href="/">현장맨 김폭기</a> › <span>센서·현장</span></p>
+<h1>통신 끊기고 값 틀어질 때 — 모터 접지와 보드 접지 분리</h1>
+<a class="shorts" href="https://www.youtube.com/@hyunjangman"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="#ff0033"/><path d="M10 8.5v7l6-3.5z" fill="#fff"/></svg><span class="sl">쇼츠 보기 · YouTube</span><span class="se">18편</span><span class="st">통신 끊기고 값 틀어질 때 — 모터 접지와 보드 접지 분리</span></a>
+<p class="lede">보드 접지가 펌프·모터 접지와 한 바에 같이 물려 있으면, 모터가 돌 때마다 노이즈가 접지선을 타고 보드로 들어와 통신이 끊기고 센서 값이 틀어진다. 힘쓰는 놈 접지와 신호 보는 놈 접지는 섞지 않는다.</p>
+<h2 id="s1">증상</h2>
+<ul>
+<li>원격으로 보는 화면(사무실 PC·휴대폰)에서 <strong>통신이 끊겼다 붙었다</strong> 한다.</li>
+<li>붙어 있을 때도 <strong>센서 값이 틀어져</strong> 들어온다.</li>
+<li>프로그램·설정을 아무리 들여다봐도 <strong>이상이 없다.</strong></li>
+</ul>
+<p>현장에 있을 때는 멀쩡하다가 자리를 뜨면 문제가 생긴다면, 사람이 있고 없고가 아니라 그 시간대 <strong>장비 운전 패턴</strong>이 다를 가능성이 크다. 펌프·모터가 언제 도는지와 함께 봐야 한다.</p>
+<p>이럴 때는 코드를 더 파기 전에 <strong>접지선이 어디에 물려 있는지</strong>부터 본다.</p>
+<p><img alt="힘쓰는 놈 접지와 신호 보는 놈 접지는 섞지 않는다" src="/assets/img/fig/ground-separate.svg" /></p>
+<h2 id="s2">원인 — 힘쓰는 놈과 신호 보는 놈이 한 접지에</h2>
+<ul>
+<li>펌프·모터는 돌 때 큰 전류와 <strong>노이즈</strong>를 만든다. 그 일부가 접지선으로 빠진다.</li>
+<li>제어 보드의 접지(0V 기준)가 <strong>같은 접지 바</strong>에 물려 있으면, 그 노이즈가 접지선을 타고 <strong>보드 쪽으로 들어온다.</strong></li>
+<li>보드는 0V를 기준으로 신호를 읽고 통신을 한다. 기준이 흔들리니 <strong>통신 오류</strong>가 나고 <strong>아날로그 값이 틀어진다.</strong></li>
+<li>모터가 도는 시간에만, 혹은 현장을 떠난 뒤에야 증상이 보이는 경우가 많아 찾기 어렵다.</li>
+</ul>
+<h2 id="s3">왜 분리하면 좋아지나</h2>
+<p>접지선도 결국 전선이다. 길이가 있고 저항이 있어서, 큰 전류나 빠르게 바뀌는 전류가 흐르면 선 양 끝에 전압 차이가 생긴다. 모터 쪽에서 흘러든 노이즈 전류가 보드와 함께 쓰는 접지선을 지나가면, 보드 입장에서는 자기 0V가 출렁이는 것과 같다. 통신은 0과 1의 문턱을 넘나드는 신호라 기준이 흔들리면 글자가 깨지고, 아날로그 입력은 기준과의 차이로 값을 계산하니 그만큼 값이 틀어진다. 길을 나눠 주면 모터 전류는 동력 쪽으로만 흐르고, 보드의 0V는 조용해진다.</p>
+<h2 id="s4">해결</h2>
+<ol>
+<li>보드(신호) 접지가 <strong>펌프·모터(동력) 접지와 같이 물려 있는지</strong> 접지선을 끝까지 따라가 확인한다.</li>
+<li>같이 물려 있으면 <strong>분리</strong>한다. 동력 쪽은 동력 쪽대로, 신호 쪽은 신호 쪽대로.</li>
+<li>신호 쪽 접지는 다시 <strong>한 점으로 모은다.</strong> 여기저기 따로 물리면 이번엔 접지 루프가 생긴다 → <a href="/notes/shield-ground/">센서 값이 가끔 확 튀어요</a></li>
+<li>동력선과 신호·통신선은 <strong>떨어뜨려</strong> 배선한다 → <a href="/notes/night-noise/">밤에만 끊겨요</a></li>
+</ol>
+<h2 id="s5">이렇게 좁혀 간다 (순서)</h2>
+<ol>
+<li><strong>언제</strong> 끊기는지 본다. 트렌드나 통신 기록을 펼쳐 놓고 끊긴 시각을 표시한다. 펌프·모터가 켜진 시간과 겹치면 노이즈를 먼저 의심한다.</li>
+<li><strong>어디서</strong> 들어오는지 본다. 보드 전원 0V, 센서 공통선, 통신선의 GND가 각각 어느 단자·어느 바로 가는지 판넬 안에서 손으로 짚어 가며 따라간다. 도면보다 실제 배선을 믿는다.</li>
+<li><strong>무엇과</strong> 같이 물렸는지 본다. 같은 바에 펌프·모터 외함, 인버터, 히터 같은 힘쓰는 장비 접지가 같이 있으면 그게 노이즈 통로다.</li>
+<li><strong>하나씩</strong> 떼어 보며 확인한다. 한 번에 다 바꾸면 무엇이 원인이었는지 모른다. 떼고, 모터를 돌려 보고, 기록을 다시 본다.</li>
+<li>고친 뒤에도 하루 이틀 <strong>기록을 남겨</strong> 같은 시간대에 다시 끊기지 않는지 확인한다.</li>
+</ol>
+<h2 id="s6">현장 사례</h2>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장치</td>
+<td>제지 공장 약품 공급 장치 원격 모니터링 (OpenPLC 제어 보드 + EasyView HMI, 사무실 PC·휴대폰으로 확인)</td>
+</tr>
+<tr>
+<td>위치</td>
+<td>현장은 대구, 보는 사람은 대전</td>
+</tr>
+<tr>
+<td>증상</td>
+<td>대전으로 올라오기만 하면 통신이 끊기고 센서 값이 틀어짐. 프로그램을 아무리 봐도 이상 없음</td>
+</tr>
+<tr>
+<td>원인</td>
+<td>보드 접지가 펌프·모터 쪽 접지와 같이 물려 있음 → 모터가 돌 때마다 노이즈가 접지선 타고 보드로</td>
+</tr>
+<tr>
+<td>조치</td>
+<td>보드 접지를 펌프·모터 접지에서 싹 다 분리</td>
+</tr>
+<tr>
+<td>결과</td>
+<td>그다음부터 통신·센서 값 모두 정상</td>
+</tr>
+</tbody>
+</table>
+<p><strong>주의</strong></p>
+<ul>
+<li>"접지는 다 같은 땅"이 아니다. 무엇과 무엇이 <strong>같은 선·같은 바</strong>에 물려 있는지가 중요하다.</li>
+<li>분리는 <strong>노이즈를 막기 위한 것</strong>이지 접지를 없애는 것이 아니다. 감전 보호용 외함 접지(PE)는 규정대로 유지한다.</li>
+<li>인버터를 쓰는 모터는 노이즈가 더 크다. 동력선·접지선 배선을 신호선과 특히 멀리 둔다.</li>
+<li>증상이 모터 운전 시간과 겹치는지 <strong>기록(트렌드)으로 먼저 확인</strong>하면 원인을 빨리 좁힌다.</li>
+</ul>
+<h2 id="s7">체크 포인트</h2>
+<ul>
+<li>[ ] 보드 0V·신호 접지선을 <strong>끝까지</strong> 따라가 봤나</li>
+<li>[ ] 펌프·모터·인버터 접지와 <strong>같은 바</strong>에 물려 있지 않은가</li>
+<li>[ ] 신호 쪽 접지는 <strong>한 점</strong>으로 모았나</li>
+<li>[ ] 동력선과 통신선이 <strong>같은 덕트</strong>에 같이 가지 않는가</li>
+<li>[ ] 끊김·값 튐 시간이 <strong>모터 운전 시간</strong>과 겹치는가</li>
+</ul>
+<aside class="rel"><h2>연결된 항목</h2><div><a class="chip" href="/notes/shield-ground/"><span class='dot' style='background:#17805a'></span>센서 값이 가끔 확 튀어요 — 접지와 실드</a><a class="chip" href="/notes/night-noise/"><span class='dot' style='background:#1f47b8'></span>485가 밤에만 끊겨요 — 심야 모터·인버터 노이즈</a><a class="chip" href="/notes/sensor-output/"><span class='dot' style='background:#17805a'></span>센서 출력이 세 종류? — 4-20mA, 0-5V, RS-485</a><a class="chip" href="/notes/rs485-basics/"><span class='dot' style='background:#1f47b8'></span>RS-485 기초 — A, B 두 선이면 된다면서 GND 단자는 왜 있을까</a></div></aside>
+</article><section class="band"><div><h2>현장에서 막혔나요?</h2><p>485·Modbus 통신, 센서 연결, STM32 보드·펌웨어, 모니터링(InfluxDB·Grafana) 구축까지 직접 해결합니다.</p></div>
+<div class="bandbtn"><a class="btn" href="/contact/">현장 문의</a><a class="btn line" href="https://kmong.com/gig/872054">전자책 보기</a></div></section></main>
+<aside class="right"><section class="panel hud lg"><h3>연결 지도</h3><div class="lgraph" data-focus="ground-separate"></div></section><section class="panel yt"><h3><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="#ff0033"/><path d="M10 8.5v7l6-3.5z" fill="#fff"/></svg><span>쇼츠 바로가기</span></h3><ul><li><a href="https://www.youtube.com/shorts/UcUF4FNVF_0"><span class="th"><img src="/assets/img/shorts/ep14.jpg" alt="" loading="lazy" width="72" height="128"><i class="pl"></i></span><span class="tx"><span class="hd"><b>14편</b>워드 스왑</span><span class="ti">적산 유량 10만인데 22억이 찍힌다</span></span></a></li><li><a href="https://www.youtube.com/shorts/iRK2R1ipSss"><span class="th"><img src="/assets/img/shorts/ep13.jpg" alt="" loading="lazy" width="72" height="128"><i class="pl"></i></span><span class="tx"><span class="hd"><b>13편</b>40001 번지</span><span class="ti">매뉴얼엔 40001인데 프로그램엔 0번?</span></span></a></li><li><a href="https://www.youtube.com/shorts/kWV-zUOqzqA"><span class="th"><img src="/assets/img/shorts/ep12.jpg" alt="" loading="lazy" width="72" height="128"><i class="pl"></i></span><span class="tx"><span class="hd"><b>12편</b>NodeMCU 코인 시세판</span><span class="ti">서랍 속 NodeMCU로 코인 시세판 만들기 — 배선표와 전체 코드</span></span></a></li></ul><a class="more" href="https://www.youtube.com/@hyunjangman">채널 전체 보기 →</a></section>
+
+<section class="panel book"><h3>전자책</h3><p class="bt">「AI와 함께 STM32 산업용 보드 혼자 만들기」</p><p class="sm">STM32H743 산업용 보드를 AI와 함께 설계한 전 과정 · 크몽에서 판매 중</p><a class="btn" href="https://kmong.com/gig/872054">전자책 보기</a></section>
+<section class="panel"><h3>현장 문의</h3><p class="sm">485·Modbus·센서·STM32 현장 문제를 직접 해결합니다.</p><a class="btn line" href="/contact/">현장 문의</a></section><section class="panel"><h3>이 글을 참조하는 노트</h3><ul class="back"><li class="gh">—</li></ul></section></aside>
+</div>
+<footer class="foot"><span>현장맨 김폭기 · Naturewide</span><span><a href="/about/">소개</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="mailto:enjoychul@naver.com">enjoychul@naver.com</a></span></footer>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.8.5/dist/d3.min.js"></script>
+<script src="/assets/graph.js"></script>
+<script src="/assets/search.js"></script><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dab2484cdd004817b9ce510db1831dc3"}'></script>
+</body></html>

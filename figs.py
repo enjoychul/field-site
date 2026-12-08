@@ -278,6 +278,26 @@ def f_dio(L):
     return svg(560, 236, o)
 F["pcb-cheap-diode"] = (f_dio, {"ko": dict(t="라이브러리마다 다이오드 1번 핀 방향이 다르다 (예시)", a="심볼 ①: 1번 = 캐소드 쪽", b="심볼 ②: 1번 = 애노드 쪽", note="부품만 바꿔 끼우면 방향이 뒤집혀 전원 단락", note2="극성 부품은 바꿀 때마다 심볼과 풋프린트 둘 다 다시 대조"),
                                 "en": dict(t="Libraries number diode pins differently (example)", a="symbol ①: pin 1 = cathode", b="symbol ②: pin 1 = anode", note="Swap the part as-is and the diode is reversed — a short", note2="Re-check symbol and footprint polarity on every part change")})
+# 18. ground-separate — 동력 접지와 신호 접지
+def f_gsep(L):
+    o = T(24, 34, L["t"], 17, INK, 700)
+    def side(x0, ok):
+        s = T(x0 + 120, 66, L["good"] if ok else L["bad"], 15, GRN if ok else RED, 700, "middle")
+        s += dev(x0 + 10, 84, L["board"], 90, 40, "#eaf1fb", "#7d9cc8") + dev(x0 + 140, 84, L["motor"], 90, 40, "#fff4e0", "#d9a441")
+        if ok:
+            s += Ln(x0 + 55, 124, x0 + 55, 176, BLU, 3) + Ln(x0 + 185, 124, x0 + 185, 176, AMB, 3)
+            s += R(x0 + 20, 176, 70, 10, BLU, BLU, 3) + R(x0 + 150, 176, 70, 10, AMB, AMB, 3)
+            s += T(x0 + 55, 206, L["sig"], 12, BLU, 700, "middle") + T(x0 + 185, 206, L["pw"], 12, AMB, 700, "middle")
+        else:
+            s += Ln(x0 + 55, 124, x0 + 55, 176, RED, 3) + Ln(x0 + 185, 124, x0 + 185, 176, RED, 3) + R(x0 + 20, 176, 200, 10, "#e7a9a2", RED, 3)
+            s += P(f"M{x0+175} 150 q6 -8 12 0 t12 0 M{x0+95} 165 q6 -8 12 0 t12 0", AMB, 2)
+            s += T(x0 + 120, 206, L["noise"], 12, RED, 700, "middle")
+        return s
+    o += side(20, False) + side(300, True) + Ln(290, 60, 290, 210, LINE, 1.5, "4 4")
+    o += T(24, 240, L["note"], 13, SUB)
+    return svg(560, 256, o)
+F["ground-separate"] = (f_gsep, {"ko": dict(t="힘쓰는 놈 접지와 신호 보는 놈 접지는 섞지 않는다", bad="✗ 한 바에 같이 물림", good="✓ 따로 분리", board="제어 보드", motor="펌프·모터", noise="모터 노이즈 → 보드 0V로", sig="신호 접지", pw="동력 접지", note="신호 쪽은 다시 한 점으로 모은다 (→ 센서 값 튐 노트) · 실제 배선은 접지선을 끝까지 따라가 확인"),
+                                 "en": dict(t="Keep power grounds and signal grounds apart", bad="✗ tied to one bar", good="✓ separated", board="control board", motor="pump / motor", noise="motor noise → board 0 V", sig="signal ground", pw="power ground", note="Then bring the signal side to one point (see the jumping-values note) · trace each ground wire to its end")})
 for slug, (fn, langs) in F.items():
     for lang, L in langs.items():
         (OUT / (slug + ("" if lang == "ko" else "-en") + ".svg")).write_text(fn(L), encoding="utf-8")
