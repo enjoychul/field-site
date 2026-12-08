@@ -1,0 +1,17 @@
+name = "field-ask"
+main = "src/index.js"
+compatibility_date = "2024-11-01"
+
+[vars]
+ALLOW_ORIGINS = "https://field.naturewide.co.kr,http://localhost:8790"
+TG_USERNAME = "everrichfa"
+SITE_URL = "https://field.naturewide.co.kr"
+# 아래 3개는 비밀 값 — 사장님이 Cloudflare 화면에서 직접 넣음 (코드·저장소에 절대 안 들어감)
+#   TELEGRAM_TOKEN   : 텔레그램 봇 토큰
+#   ADMIN_KEY        : 관리자 화면 비밀번호
+#   TURNSTILE_SECRET : 스팸 방지 비밀 키
+
+[[d1_databases]]
+binding = "DB"
+database_name = "field-ask"
+database_id = "LOCAL-ONLY"

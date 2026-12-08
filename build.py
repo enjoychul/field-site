@@ -8,7 +8,7 @@ content/en/{notes,tools}/*.md  → dist/en/     (영어)
 사용:  python build.py          → dist/        (GitHub에 올릴 결과)
        python build.py --local  → dist_local/  (index.html 더블클릭 미리보기용)
 """
-import re, json, shutil, html, datetime, sys
+import os, re, json, shutil, html, datetime, sys
 from pathlib import Path
 import yaml, markdown
 
@@ -18,6 +18,7 @@ PREFIX = sys.argv[sys.argv.index("--prefix") + 1].rstrip("/") if "--prefix" in s
 ROOT = Path(__file__).parent
 DIST = ROOT / ("dist_local" if LOCAL else "dist")
 CFG = yaml.safe_load((ROOT / "site.yaml").read_text(encoding="utf-8"))
+BOARD_API = os.environ.get("BOARD_API") or CFG.get("board_api", "")
 LANGS = ["ko", "en"]
 BASE = CFG["base_url"]
 E = html.escape
@@ -367,12 +368,18 @@ for lang in LANGS:
         sitemap.append((p["url"], str(p.get("updated", p["date"]))))
 
     svc = "".join(f"<li>{E(x)}</li>" for x in L(lang, "services"))
+    board = (f"""<div id="board" data-api="{E(BOARD_API)}" data-lang="{lang}" data-sitekey="{E(CFG.get('turnstile_sitekey',''))}"></div>"""
+             f"""<noscript><p class="hint">{'게시판은 자바스크립트가 켜져 있어야 보입니다.' if lang=='ko' else 'The question board needs JavaScript.'}</p></noscript><script src="/assets/board.js" defer></script>""") if BOARD_API else ""
     contact = f"""<article class="doc"><p class="crumbs"><a href="{pre(lang)}/">{E(L(lang,'title'))}</a> › <span>{L(lang,'contact_btn')}</span></p>
 <h1>{L(lang,'contact_btn')}</h1>
 <p class="lede">{E(L(lang,'contact_lede'))}</p><h2>{L(lang,'contact_what')}</h2><ul>{svc}</ul>
 <h2>{L(lang,'contact_how')}</h2><p>Email <a href="mailto:{CFG['email']}">{CFG['email']}</a></p>
-<p class="hint">{E(L(lang,'contact_hint'))}</p></article>"""
+<p class="hint">{E(L(lang,'contact_hint'))}</p>{board}</article>"""
     write(lang, "/contact/", shell(lang, "/contact/", L(lang, "contact_btn"), contact, L(lang, "contact_sub"), cur="contact"))
+    if BOARD_API and lang == "ko":  # 관리자 화면 (검색 제외)
+        adm = f"""<article class="doc"><h1>현장 문의 관리</h1><div id="board-admin" data-api="{E(BOARD_API)}"></div></article><script src="/assets/board-admin.js" defer></script>"""
+        page = shell(lang, "/contact/admin/", "현장 문의 관리", adm, "", cur="contact").replace("<head>", '<head>\n<meta name="robots" content="noindex,nofollow">', 1)
+        write(lang, "/contact/admin/", page)
     sitemap.append((pre(lang) + "/contact/", TODAY))
 
     for slug in ("about", "privacy"):

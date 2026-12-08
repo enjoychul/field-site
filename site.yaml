@@ -1,6 +1,8 @@
 # 사이트 설정 — 여기만 고치면 전체 반영
 base_url: https://field.naturewide.co.kr
 email: enjoychul@naver.com
+board_api: "https://ask.naturewide.co.kr"
+turnstile_sitekey: "0x4AAAAAAGlxFO1q0J3jrm25"
 youtube: https://www.youtube.com/@hyunjangman
 
 # 애드센스 승인 후 입력 (비워 두면 광고 안 나옴)

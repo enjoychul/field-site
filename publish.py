@@ -65,9 +65,10 @@ def push(msg):
     sh("git fetch --depth=1 -q && git reset -q --hard origin/main", REPO)
     for f in ("build.py", "site.yaml", "og.py", "figs.py", "publish.py"):
         if (ROOT / f).exists(): shutil.copy(ROOT / f, REPO / f)
-    for d in ("assets", "content", "docs"):
+    for d in ("assets", "content", "docs", "board"):
         if (REPO / d).exists(): shutil.rmtree(REPO / d)
     shutil.copytree(ROOT / "assets", REPO / "assets")
+    shutil.copytree(ROOT / "board", REPO / "board")
     shutil.copytree(ROOT / "content", REPO / "content")
     shutil.copytree(ROOT / "dist", REPO / "docs")
     sh("git add -A", REPO)
