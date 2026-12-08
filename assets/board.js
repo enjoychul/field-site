@@ -8,14 +8,14 @@
       bodyPh: "장비 모델명, 증상, 언제부터 그런지 적어 주시면 빨리 답할 수 있습니다.", pw: "비밀번호 (4자 이상)", pwHint: "글을 다시 볼 때 필요합니다.",
       isSecret: "비밀글로 쓰기 (나와 관리자만 봄)", agree: "개인정보 수집·이용에 동의합니다", agreeDetail: "수집 항목: 이름, 연락처 · 목적: 문의 답변 · 보관: 답변 후 1년, 요청 시 즉시 삭제",
       submit: "문의 올리기", sending: "올리는 중…", ok: "문의가 올라갔습니다. 확인 후 답변드리겠습니다.", open: "열기", pwAsk: "글 비밀번호", view: "보기",
-      badpw: "비밀번호가 맞지 않습니다.", answer: "답변", noAnswer: "아직 답변 전입니다.", err: { agree: "개인정보 수집에 동의해 주세요.", required: "이름, 제목, 내용을 채워 주세요.", pw: "비밀번호를 4자 이상 넣어 주세요.", bot: "자동 등록 방지 확인을 다시 해 주세요.", rate: "잠시 후 다시 올려 주세요.", server: "잠시 후 다시 시도해 주세요." },
+      badpw: "비밀번호가 맞지 않습니다.", answer: "답변", noAnswer: "아직 답변 전입니다.", err: { agree: "개인정보 수집에 동의해 주세요.", required: "이름, 제목, 내용을 채워 주세요.", pw: "비밀번호를 4자 이상 넣어 주세요.", bot: "아래 '사람인지 확인' 칸에 체크해 주세요.", rate: "잠시 후 다시 올려 주세요.", server: "잠시 후 다시 시도해 주세요." },
       prev: "이전", next: "다음", close: "닫기" },
     en: { list: "Questions", write: "Ask a question", none: "No posts yet. Be the first to ask.", secret: "Private post", done: "Answered", wait: "Waiting",
       name: "Name", contact: "Contact (phone or email)", contactHint: "Only the admin sees this. Add it if you want a direct reply.", cat: "Equipment", title: "Title", body: "Message",
       bodyPh: "Device model, symptom and since when — the more detail, the faster the answer.", pw: "Password (4+ characters)", pwHint: "Needed to read your post again.",
       isSecret: "Private (only you and the admin can read it)", agree: "I agree to the collection and use of my personal data", agreeDetail: "Collected: name, contact · Purpose: replying to you · Kept: 1 year after the answer, deleted on request",
       submit: "Post question", sending: "Posting…", ok: "Posted. I will reply after checking.", open: "Open", pwAsk: "Post password", view: "View",
-      badpw: "Wrong password.", answer: "Answer", noAnswer: "No answer yet.", err: { agree: "Please agree to the personal data notice.", required: "Fill in name, title and message.", pw: "Use a password of 4+ characters.", bot: "Please complete the anti-spam check again.", rate: "Please try again later.", server: "Please try again later." },
+      badpw: "Wrong password.", answer: "Answer", noAnswer: "No answer yet.", err: { agree: "Please agree to the personal data notice.", required: "Fill in name, title and message.", pw: "Use a password of 4+ characters.", bot: "Please tick the 'verify you are human' box below.", rate: "Please try again later.", server: "Please try again later." },
       prev: "Prev", next: "Next", close: "Close" } }[LANG];
   const CATS = ["RS-485·Modbus", "PLC", "센서", "라즈베리파이·게이트웨이", "보드·PCB", "기타"];
   const CAT_EN = { "RS-485·Modbus": "RS-485·Modbus", "PLC": "PLC", "센서": "Sensors", "라즈베리파이·게이트웨이": "Raspberry Pi·Gateway", "보드·PCB": "Board·PCB", "기타": "Other" };
@@ -53,6 +53,7 @@
     const body = { name: f.get("name"), contact: f.get("contact"), category: f.get("category"), title: f.get("title"), body: f.get("body"), pw: f.get("pw"),
       secret: !!f.get("secret"), agree: !!f.get("agree"), website: f.get("website"), lang: LANG, turnstile: f.get("cf-turnstile-response") || "" };
     if (!body.agree) { msg.textContent = T.err.agree; msg.className = "bd-msg bad"; return; }
+    if (SITEKEY && !body.turnstile) { msg.textContent = T.err.bot; msg.className = "bd-msg bad"; return; }
     btn.disabled = true; btn.textContent = T.sending; msg.textContent = "";
     const r = await api("/api/posts", { method: "POST", body: JSON.stringify(body) }).catch(() => ({ status: 0, data: {} }));
     btn.disabled = false; btn.textContent = T.submit;
