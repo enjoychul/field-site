@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pros and cons from the field — Why a Raspberry Pi instead of a PLC? · Field Fix Notes</title>
+<meta name="description" content="A PLC is tough, but adding Ethernet, screens or JSON costs money every time. A Raspberry Pi runs Linux, so it does all of that. Run it in the field long enough, though, and three problems show up — storage, logs and GPIO.">
+<link rel="canonical" href="https://field.naturewide.co.kr/en/notes/rpi-vs-plc/"><link rel="alternate" hreflang="ko" href="https://field.naturewide.co.kr/notes/rpi-vs-plc/"><link rel="alternate" hreflang="en" href="https://field.naturewide.co.kr/en/notes/rpi-vs-plc/"><link rel="alternate" hreflang="x-default" href="https://field.naturewide.co.kr/en/notes/rpi-vs-plc/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Field Fix Notes"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="Pros and cons from the field — Why a Raspberry Pi instead of a PLC? · Field Fix Notes"><meta property="og:description" content="A PLC is tough, but adding Ethernet, screens or JSON costs money every time. A Raspberry Pi runs Linux, so it does all of that. Run it in the field long enough, though, and three problems show up — storage, logs and GPIO."><meta property="og:url" content="https://field.naturewide.co.kr/en/notes/rpi-vs-plc/"><meta property="og:image" content="https://field.naturewide.co.kr/assets/og/en-rpi-vs-plc.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://field.naturewide.co.kr/assets/og/en-rpi-vs-plc.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0a111d">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.20/400.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><meta name="google-site-verification" content="0jEmgipsirR8B7gmE6WSxu3eVQ7m00kze8tA1I3dRH4"><meta name="naver-site-verification" content="7bed696542a0028e33497b32ce124d578d298189">
+<link rel="stylesheet" href="/assets/site.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Why a Raspberry Pi instead of a PLC? — pros and cons from the field", "description": "A PLC is tough, but adding Ethernet, screens or JSON costs money every time. A Raspberry Pi runs Linux, so it does all of that. Run it in the field long enough, though, and three problems show up — storage, logs and GPIO.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "inLanguage": "en", "author": {"@type": "Person", "name": "Field Fix Notes"}, "publisher": {"@type": "Organization", "name": "Naturewide", "url": "https://naturewide.co.kr"}, "mainEntityOfPage": "https://field.naturewide.co.kr/en/notes/rpi-vs-plc/", "image": "https://field.naturewide.co.kr/assets/img/fig/rpi-vs-plc-en.svg"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Field Fix Notes", "item": "https://field.naturewide.co.kr/en/"}, {"@type": "ListItem", "position": 2, "name": "Raspberry Pi & gateways", "item": "https://field.naturewide.co.kr/en/#notes"}, {"@type": "ListItem", "position": 3, "name": "Why a Raspberry Pi instead of a PLC? — pros and cons from the field", "item": "https://field.naturewide.co.kr/en/notes/rpi-vs-plc/"}]}</script>
+</head><body>
+<header class="top"><div class="topin">
+<a class="brand" href="/en/"><span class="led"></span>Field Fix Notes</a>
+<nav class="tabs"><a href="/en/#notes">Field notes</a><a href="/en/#tools">Free tools</a><a href="https://www.youtube.com/@hyunjangman">YouTube</a><a href="https://kmong.com/gig/872054">Book</a><a class="lang" href="/notes/rpi-vs-plc/" hreflang="ko">한국어</a><a class="cta" href="/en/contact/">Contact</a></nav>
+<button class="menu" type="button" aria-label="menu" aria-expanded="false">☰</button></div></header>
+<div class="page">
+<aside class="left">
+<div class="ts"><label for="ts" class="sr">Search</label><input id="ts" type="search" placeholder="Search (e.g. 40001)" autocomplete="off"><div id="tsr" class="tsr" hidden></div></div>
+<nav class="exp"><details open class="cat" style="--c:#1f47b8"><summary><svg class="ic" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h3l2-4 2 8 2-4h3"/></svg><span class="cn">RS-485 &amp; Modbus</span><span class="n">12<small>/12</small></span></summary><div class="bar"><i style="width:100%"></i></div><ul><li><a href="/en/notes/ab-swap/"><span class="nd"></span>A/B swapped</a></li><li><a href="/en/notes/baud-8n1/"><span class="nd"></span>Baud rate &amp; 8N1</a></li><li><a href="/en/notes/daisy-chain/"><span class="nd"></span>Daisy chain</a></li><li><a href="/en/notes/modbus-40001/"><span class="nd"></span>Address 40001</a></li><li><a href="/en/notes/night-noise/"><span class="nd"></span>Drops at night</a></li><li><a href="/en/notes/rs232-422-485/"><span class="nd"></span>232 vs 422 vs 485</a></li><li><a href="/en/notes/rs485-basics/"><span class="nd"></span>RS-485 basics</a></li><li><a href="/en/notes/rs485-distance/"><span class="nd"></span>RS-485 distance</a></li><li><a href="/en/notes/rs485-module/"><span class="nd"></span>Choosing a 485 module</a></li><li><a href="/en/notes/termination-120/"><span class="nd"></span>120 Ω terminator</a></li><li><a href="/en/notes/termination/"><span class="nd"></span>Termination</a></li><li><a href="/en/notes/word-swap/"><span class="nd"></span>Word swap</a></li></ul></details><details open class="cat" style="--c:#17805a"><summary><svg class="ic" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="2.5"/><path d="M3.5 3.5a6.4 6.4 0 0 0 0 9M12.5 3.5a6.4 6.4 0 0 1 0 9"/></svg><span class="cn">Sensors &amp; Field</span><span class="n">4<small>/4</small></span></summary><div class="bar"><i style="width:100%"></i></div><ul><li><a href="/en/notes/do-sensor/"><span class="nd"></span>Aeration DO sensor</a></li><li><a href="/en/notes/ground-separate/"><span class="nd"></span>Power vs signal ground</a></li><li><a href="/en/notes/sensor-output/"><span class="nd"></span>Sensor output types</a></li><li><a href="/en/notes/shield-ground/"><span class="nd"></span>Jumping values &amp; shield</a></li></ul></details><details open class="cat" style="--c:#9b2318"><summary><svg class="ic" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="8" height="8" rx="1"/><path d="M6 2v2M10 2v2M6 12v2M10 12v2M2 6h2M2 10h2M12 6h2M12 10h2"/></svg><span class="cn">Power &amp; PCB</span><span class="n">4<small>/4</small></span></summary><div class="bar"><i style="width:100%"></i></div><ul><li><a href="/en/notes/pcb-boot-cap/"><span class="nd"></span>Bootstrap cap</a></li><li><a href="/en/notes/pcb-cheap-diode/"><span class="nd"></span>Cheap diode, reversed pins</a></li><li><a href="/en/notes/pcb-dc-bias/"><span class="nd"></span>22 µF → 12 µF?</a></li><li><a href="/en/notes/pcb-tvs-rating/"><span class="nd"></span>TVS vs capacitor rating</a></li></ul></details><details open class="cat here" style="--c:#b0245a"><summary><svg class="ic" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="12" height="9" rx="1.5"/><rect x="6" y="6.5" width="4" height="4" rx=".5"/><path d="M4 2v2M6.5 2v2M9 2v2M11.5 2v2"/></svg><span class="cn">Raspberry Pi &amp; gateways</span><span class="n">1<small>/1</small></span></summary><div class="bar"><i style="width:100%"></i></div><ul><li><a href="/en/notes/rpi-vs-plc/" class=cur><span class="nd"></span>Raspberry Pi vs PLC</a></li></ul></details><details open class="cat" style="--c:#0e7c7b"><summary><svg class="ic" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3" width="11" height="7.5" rx="1"/><path d="M5 13.5h6M8 10.5v3M4.5 8l2-2 1.5 1.5 3-3"/></svg><span class="cn">Maker bench</span><span class="n">1<small>/1</small></span></summary><div class="bar"><i style="width:100%"></i></div><ul><li><a href="/en/notes/coin-ticker/"><span class="nd"></span>NodeMCU price ticker</a></li></ul></details><details open class="cat" style="--c:#b07a00"><summary><svg class="ic" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 2.5a3 3 0 0 0-3.8 3.8L2.5 10.5l3 3 4.2-4.2a3 3 0 0 0 3.8-3.8l-2 2-1.5-.5-.5-1.5z"/></svg><span class="cn">Free tools</span><span class="n">4<small>/4</small></span></summary><div class="bar"><i style="width:100%"></i></div><ul><li><a href="/en/tools/4-20ma/"><span class="nd"></span>4-20mA scaler</a></li><li><a href="/en/tools/rs485-check/"><span class="nd"></span>RS-485 checklist</a></li><li><a href="/en/tools/modbus-address/"><span class="nd"></span>Address converter</a></li><li><a href="/en/tools/modbus-float/"><span class="nd"></span>Float converter</a></li></ul></details><details open class="cat" style="--c:#5b4fc4"><summary><svg class="ic" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h4a2 2 0 0 1 2 2v8a1.5 1.5 0 0 0-1.5-1.5H3zM13 3H9.5"/><path d="M13 3v8.5H9"/></svg><span class="cn">Book &amp; contact</span><span class="n">2<small>/2</small></span></summary><div class="bar"><i style="width:100%"></i></div><ul><li><a href="https://kmong.com/gig/872054"><span class="nd"></span>Book</a></li><li><a href="/en/contact/"><span class="nd"></span>Contact</a></li></ul></details>
+</nav>
+</aside>
+<main class="center"><article class="doc">
+<p class="crumbs"><a href="/en/">Field Fix Notes</a> › <span>Raspberry Pi &amp; gateways</span></p>
+<h1>Why a Raspberry Pi instead of a PLC? — pros and cons from the field</h1>
+<a class="shorts" href="https://www.youtube.com/@hyunjangman"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="#ff0033"/><path d="M10 8.5v7l6-3.5z" fill="#fff"/></svg><span class="sl">Watch on YouTube Shorts</span><span class="se">#19</span><span class="st">Why a Raspberry Pi instead of a PLC? — pros and cons from the field</span></a>
+<p class="lede">A PLC is tough, but adding Ethernet, screens or JSON costs money every time. A Raspberry Pi runs Linux, so it does all of that. Run it in the field long enough, though, and three problems show up — storage, logs and GPIO.</p>
+<h2 id="s1">The short answer</h2>
+<p><strong>A PLC is tough; a Raspberry Pi can do everything.</strong> In the field it is not either/or — you split the work by what each one is good at.</p>
+<h2 id="s2">PLC — great, but changes cost money</h2>
+<ul>
+<li>A PLC is <strong>tough.</strong> It takes field signals (contacts, analog) and runs for years without dying.</li>
+<li>But today's sites want more:</li>
+<li>pushing data up over <strong>Ethernet</strong></li>
+<li><strong>screens</strong> to view from the office or a phone</li>
+<li>sending signals as <strong>JSON</strong>, which AI tools and web servers like</li>
+<li>A PLC <strong>can</strong> do it: add a comm module, an HMI, a converter. The catch is that each one <strong>costs money.</strong></li>
+</ul>
+<h2 id="s3">Raspberry Pi — it runs Linux, so it does it all</h2>
+<ul>
+<li>A Raspberry Pi is a small computer with <strong>Linux (Raspberry Pi OS)</strong> on it.</li>
+<li>Ethernet, web pages, JSON, a database and Python programs all run on one board <strong>with no extra hardware.</strong></li>
+<li>On site I have run a lot of <strong>CM4 (Compute Module 4)</strong> boards, which plug into a carrier board. It really is convenient.</li>
+</ul>
+<p><img alt="A PLC costs more with every add-on; a Pi does it on one board" src="/assets/img/fig/rpi-vs-plc-en.svg" /></p>
+<h2 id="s4">The combination that works on site</h2>
+<p>The setup that causes the least trouble on site is <strong>a PLC and a Raspberry Pi together.</strong> Field signals such as contacts and analog go into the PLC or isolated inputs that were built for that job. The Pi reads those values over comms (Modbus and the like), stores them in a database, shows them on a web page and passes them on as JSON where needed. Split this way, the PLC rarely needs changing, and changing requirements (a new screen, a new transfer format) only mean editing the Pi's program. Software replaces buying one expensive module after another.</p>
+<h2 id="s5">Side by side</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>PLC</th>
+<th>Raspberry Pi (CM4)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Taking field signals</td>
+<td>Tough (I/O built for the field)</td>
+<td>Weak → episodes 22–23</td>
+</tr>
+<tr>
+<td>Ethernet · screens · JSON</td>
+<td>Add modules = money</td>
+<td>Built in</td>
+</tr>
+<tr>
+<td>Changing the program</td>
+<td>Vendor tool, limited</td>
+<td>Linux · Python, anything</td>
+</tr>
+<tr>
+<td>Running for months</td>
+<td>Strong</td>
+<td>Storage and logs need care</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s6">Three problems after running it for a long time</h2>
+<ol>
+<li><strong>Storage</strong> — installing the OS fills nearly half the storage. (episode 20)</li>
+<li><strong>Logs</strong> — logs keep piling up. Every cleanup method I tried still did not get it to 100%. (episode 21)</li>
+<li><strong>GPIO</strong> — the pins are weak. A little outside interference and they freeze or misbehave. (episodes 22–23)</li>
+</ol>
+<p>The next notes go through them one by one.</p>
+<h2 id="s7">Terms in one line</h2>
+<ul>
+<li><strong>CM4 (Compute Module 4)</strong>: the core of a Raspberry Pi 4 as a small module that plugs into a carrier board, which makes it easy to build into field equipment.</li>
+<li><strong>Raspberry Pi OS</strong>: Linux for the Pi. Python, web servers and databases install as usual.</li>
+<li><strong>JSON</strong>: a text format that pairs names and values, like <code>{"temp": 23.5}</code>. Web and AI software read it most easily.</li>
+<li><strong>GPIO</strong>: the board's general-purpose I/O pins. They work at 3.3 V, so never wire 24 V field signals straight to them.</li>
+</ul>
+<h2 id="s8">Field case</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Board</td>
+<td>Raspberry Pi CM4 (module on a carrier board)</td>
+</tr>
+<tr>
+<td>Job</td>
+<td>Read field sensors, store to a database, show graphs, pass values to other equipment over comms</td>
+</tr>
+<tr>
+<td>Count</td>
+<td>Many units across many sites</td>
+</tr>
+<tr>
+<td>Good</td>
+<td>Ethernet, screens and JSON on one board with no extra cost</td>
+</tr>
+<tr>
+<td>To manage</td>
+<td>Storage and logs, GPIO durability</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Watch out</strong></p>
+<ul>
+<li>Be careful wiring a Raspberry Pi straight to field signals <strong>in place of</strong> a PLC. Take signals through a PLC or isolated inputs and keep the Pi on the <strong>collect-and-send</strong> side.</li>
+<li>If it will run for a long time, decide <strong>how you will manage storage and logs</strong> before you start.</li>
+<li>A regular board (4 or 5) and a CM4 are used differently. For site installs, plan the case, power and mounting too.</li>
+</ul>
+<h2 id="s9">How to choose</h2>
+<ul>
+<li>[ ] Need to take contacts or analog signals <strong>directly</strong>? → PLC</li>
+<li>[ ] Need Ethernet, screens, JSON, a database? → Raspberry Pi</li>
+<li>[ ] Both? → PLC takes the signals, the Pi collects and sends — <strong>use them together</strong></li>
+<li>[ ] Running for months or years? → plan storage and logs first</li>
+</ul>
+<aside class="rel"><h2>Related</h2><div><a class="chip" href="/en/notes/ground-separate/"><span class='dot' style='background:#17805a'></span>Comms drop and readings drift — separate motor ground from board ground</a><a class="chip" href="/en/notes/rs485-basics/"><span class='dot' style='background:#1f47b8'></span>RS-485 basics — if A and B are enough, why is there a GND terminal?</a><a class="chip" href="/en/notes/modbus-40001/"><span class='dot' style='background:#1f47b8'></span>The manual says 40001, but the PLC wants 0?</a><a class="chip" href="/en/notes/sensor-output/"><span class='dot' style='background:#17805a'></span>Three kinds of sensor output — 4-20mA, 0-5V, RS-485</a></div></aside>
+</article><section class="band"><div><h2>Stuck on site?</h2><p>RS-485/Modbus communication, sensor wiring, STM32 boards and firmware, monitoring with InfluxDB and Grafana — solved hands-on.</p></div>
+<div class="bandbtn"><a class="btn" href="/en/contact/">Contact</a><a class="btn line" href="https://kmong.com/gig/872054">About the book</a></div></section></main>
+<aside class="right"><section class="panel hud lg"><h3>Graph view</h3><div class="lgraph" data-focus="rpi-vs-plc"></div></section><section class="panel yt"><h3><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="#ff0033"/><path d="M10 8.5v7l6-3.5z" fill="#fff"/></svg><span>Watch the Shorts</span></h3><ul><li><a href="https://www.youtube.com/shorts/UcUF4FNVF_0"><span class="th"><img src="/assets/img/shorts/ep14.jpg" alt="" loading="lazy" width="72" height="128"><i class="pl"></i></span><span class="tx"><span class="hd"><b>#14</b>Word swap</span><span class="ti">The flow totalizer should read 100,000 — it shows 2.26 billion</span></span></a></li><li><a href="https://www.youtube.com/shorts/iRK2R1ipSss"><span class="th"><img src="/assets/img/shorts/ep13.jpg" alt="" loading="lazy" width="72" height="128"><i class="pl"></i></span><span class="tx"><span class="hd"><b>#13</b>Address 40001</span><span class="ti">The manual says 40001, but the PLC wants 0?</span></span></a></li><li><a href="https://www.youtube.com/shorts/kWV-zUOqzqA"><span class="th"><img src="/assets/img/shorts/ep12.jpg" alt="" loading="lazy" width="72" height="128"><i class="pl"></i></span><span class="tx"><span class="hd"><b>#12</b>NodeMCU price ticker</span><span class="ti">A crypto price ticker from a drawer NodeMCU — wiring and full code</span></span></a></li></ul><a class="more" href="https://www.youtube.com/@hyunjangman">See the channel →</a></section>
+
+<section class="panel book"><h3>Book</h3><p class="bt">Building an Industrial Board Solo, with AI</p><p class="sm">The full STM32H743 board design process (Korean edition, on Kmong)</p><a class="btn" href="https://kmong.com/gig/872054">About the book</a></section>
+<section class="panel"><h3>Need help on site?</h3><p class="sm">RS-485, Modbus, sensors and STM32 — hands-on troubleshooting.</p><a class="btn line" href="/en/contact/">Contact</a></section><section class="panel"><h3>Backlinks</h3><ul class="back"><li class="gh">—</li></ul></section></aside>
+</div>
+<footer class="foot"><span>Field Fix Notes · Naturewide</span><span><a href="/en/about/">About</a> · <a href="/en/privacy/">Privacy</a> · <a href="mailto:enjoychul@naver.com">enjoychul@naver.com</a></span></footer>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.8.5/dist/d3.min.js"></script>
+<script src="/assets/graph.js"></script>
+<script src="/assets/search.js"></script><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dab2484cdd004817b9ce510db1831dc3"}'></script>
+</body></html>

@@ -298,6 +298,20 @@ def f_gsep(L):
     return svg(560, 256, o)
 F["ground-separate"] = (f_gsep, {"ko": dict(t="힘쓰는 놈 접지와 신호 보는 놈 접지는 섞지 않는다", bad="✗ 한 바에 같이 물림", good="✓ 따로 분리", board="제어 보드", motor="펌프·모터", noise="모터 노이즈 → 보드 0V로", sig="신호 접지", pw="동력 접지", note="신호 쪽은 다시 한 점으로 모은다 (→ 센서 값 튐 노트) · 실제 배선은 접지선을 끝까지 따라가 확인"),
                                  "en": dict(t="Keep power grounds and signal grounds apart", bad="✗ tied to one bar", good="✓ separated", board="control board", motor="pump / motor", noise="motor noise → board 0 V", sig="signal ground", pw="power ground", note="Then bring the signal side to one point (see the jumping-values note) · trace each ground wire to its end")})
+# 19. rpi-vs-plc
+def f_rpi(L):
+    o = T(24, 34, L["t"], 17, INK, 700)
+    o += R(30, 60, 120, 110, "#eef3f8", "#7f8c99", 8, 2) + T(90, 122, "PLC", 18, INK, 700, "middle")
+    for i, k in enumerate(L["adds"]):
+        y = 62 + i * 40
+        o += Ln(150, 115, 200, y + 16, SUB, 1.5, "4 4") + R(200, y, 110, 32, "#f3f6fa", LINE, 6) + T(255, y + 21, k, 13, INK, 600, "middle") + C(326, y + 16, 11, "#f4c430") + T(326, y + 21, "₩", 12, "#6b4e00", 700, "middle")
+    o += Ln(360, 55, 360, 200, LINE, 1.5, "4 4")
+    o += R(390, 60, 150, 110, "#e3f3e8", GRN, 8, 2) + R(440, 85, 50, 40, "#1f2a24", GRN, 4, 1) + T(465, 150, L["pi"], 13, GRN, 700, "middle")
+    o += T(465, 192, L["all"], 13, GRN, 700, "middle")
+    o += T(24, 228, L["note"], 13, SUB)
+    return svg(560, 246, o)
+F["rpi-vs-plc"] = (f_rpi, {"ko": dict(t="PLC는 붙일 때마다 돈, 라즈베리파이는 한 장에서 다", adds=["이더넷 모듈", "화면(HMI)", "JSON 변환"], pi="라즈베리파이 CM4", all="이더넷 · 화면 · JSON ✓", note="대신 오래 돌리면 메모리 · 로그 · GPIO가 숙제 → 현장에선 PLC가 받고 파이가 모아서 올리는 조합"),
+                           "en": dict(t="A PLC costs more with every add-on; a Pi does it on one board", adds=["Ethernet module", "Screen (HMI)", "JSON gateway"], pi="Raspberry Pi CM4", all="Ethernet · screens · JSON ✓", note="But long runs bring storage, log and GPIO issues → let the PLC take signals and the Pi collect and send")})
 for slug, (fn, langs) in F.items():
     for lang, L in langs.items():
         (OUT / (slug + ("" if lang == "ko" else "-en") + ".svg")).write_text(fn(L), encoding="utf-8")

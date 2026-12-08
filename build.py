@@ -107,6 +107,7 @@ CAT_ORDER = list(CFG["categories"])
 ICONS = {  # 분류 아이콘 (선 아이콘, 16px)
  "w": '<rect x="2.5" y="3" width="11" height="7.5" rx="1"/><path d="M5 13.5h6M8 10.5v3M4.5 8l2-2 1.5 1.5 3-3"/>',
  "m": '<path d="M2 8h3l2-4 2 8 2-4h3"/>',
+ "g": '<rect x="2" y="4" width="12" height="9" rx="1.5"/><rect x="6" y="6.5" width="4" height="4" rx=".5"/><path d="M4 2v2M6.5 2v2M9 2v2M11.5 2v2"/>',
  "s": '<circle cx="8" cy="8" r="2.5"/><path d="M3.5 3.5a6.4 6.4 0 0 0 0 9M12.5 3.5a6.4 6.4 0 0 1 0 9"/>',
  "p": '<rect x="4" y="4" width="8" height="8" rx="1"/><path d="M6 2v2M10 2v2M6 12v2M10 12v2M2 6h2M2 10h2M12 6h2M12 10h2"/>',
  "t": '<path d="M10.5 2.5a3 3 0 0 0-3.8 3.8L2.5 10.5l3 3 4.2-4.2a3 3 0 0 0 3.8-3.8l-2 2-1.5-.5-.5-1.5z"/>',
