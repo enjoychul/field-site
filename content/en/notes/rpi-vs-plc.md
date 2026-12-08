@@ -6,7 +6,7 @@ cat: g
 episode: 19
 date: 2026-12-08
 summary: A PLC is tough, but adding Ethernet, screens or JSON costs money every time. A Raspberry Pi runs Linux, so it does all of that. Run it in the field long enough, though, and three problems show up — storage, logs and GPIO.
-links: [ground-separate, rs485-basics, modbus-40001, sensor-output]
+links: [rpi-storage, ground-separate, rs485-basics, modbus-40001, sensor-output]
 ---
 
 ## The short answer

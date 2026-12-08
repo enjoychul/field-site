@@ -312,6 +312,20 @@ def f_rpi(L):
     return svg(560, 246, o)
 F["rpi-vs-plc"] = (f_rpi, {"ko": dict(t="PLC는 붙일 때마다 돈, 라즈베리파이는 한 장에서 다", adds=["이더넷 모듈", "화면(HMI)", "JSON 변환"], pi="라즈베리파이 CM4", all="이더넷 · 화면 · JSON ✓", note="대신 오래 돌리면 메모리 · 로그 · GPIO가 숙제 → 현장에선 PLC가 받고 파이가 모아서 올리는 조합"),
                            "en": dict(t="A PLC costs more with every add-on; a Pi does it on one board", adds=["Ethernet module", "Screen (HMI)", "JSON gateway"], pi="Raspberry Pi CM4", all="Ethernet · screens · JSON ✓", note="But long runs bring storage, log and GPIO issues → let the PLC take signals and the Pi collect and send")})
+def f_rstor(L):
+    o = T(24, 34, L["t"], 17, INK, 700)
+    o += T(24, 70, L["bar"], 13, SUB)
+    o += R(24, 80, 512, 44, "#f3f6fa", LINE, 8) + R(26, 82, 508 * 0.53, 40, "#f2c6c0", RED, 7, 1.5) + T(26 + 254 * 0.53, 108, L["os"], 13, RED, 700, "middle")
+    o += T(26 + 508 * 0.53 + 120, 108, L["free"], 13, SUB, 600, "middle")
+    o += T(24, 158, L["need"], 13, INK, 700)
+    xs = [24, 200, 376]
+    for i, k in enumerate(L["f"]):
+        o += R(xs[i], 170, 160, 40, ["#e3f3e8", "#e6edfa", "#fbf1d6"][i], [GRN, BLU, AMB][i], 8, 1.5) + T(xs[i] + 80, 196, k, 13, INK, 700, "middle")
+    o += T(188, 196, "÷", 16, INK, 700, "middle") + T(364, 196, "=", 16, INK, 700, "middle")
+    o += T(24, 236, L["note"], 13, SUB)
+    return svg(560, 250, o)
+F["rpi-storage"] = (f_rstor, {"ko": dict(t="OS만 깔아도 반 — 로그는 몇 년치가 들어가야 한다", bar="내 CM4 저장공간 6.9G (df -h)", os="OS 3.5G (53%)", free="남은 3.2G", need="처음에 이 계산부터", f=["남은 공간", "하루 로그 양", "버티는 날"], note="프로그램·파이썬·DB를 더 깔면 남은 칸은 더 줄어든다 → 로그는 따로 붙인 저장장치로"),
+                              "en": dict(t="Half gone after the OS alone — logs need years of room", bar="My CM4 storage: 6.9G (df -h)", os="OS 3.5G (53%)", free="3.2G left", need="Do this math first", f=["Free space", "Log per day", "Days it lasts"], note="Programs, Python and a database shrink the free space further → put logs on separate storage")})
 for slug, (fn, langs) in F.items():
     for lang, L in langs.items():
         (OUT / (slug + ("" if lang == "ko" else "-en") + ".svg")).write_text(fn(L), encoding="utf-8")
