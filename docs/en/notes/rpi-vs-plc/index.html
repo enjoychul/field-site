@@ -47,6 +47,7 @@
 <p><img alt="A PLC costs more with every add-on; a Pi does it on one board" src="/assets/img/fig/rpi-vs-plc-en.svg" /></p>
 <h2 id="s4">The combination that works on site</h2>
 <p>The setup that causes the least trouble on site is <strong>a PLC and a Raspberry Pi together.</strong> Field signals such as contacts and analog go into the PLC or isolated inputs that were built for that job. The Pi reads those values over comms (Modbus and the like), stores them in a database, shows them on a web page and passes them on as JSON where needed. Split this way, the PLC rarely needs changing, and changing requirements (a new screen, a new transfer format) only mean editing the Pi's program. Software replaces buying one expensive module after another.</p>
+<p><img alt="A Raspberry Pi CM4 I used in the field, on its carrier board" src="/assets/img/rpi-cm4-board.jpg" /></p>
 <h2 id="s5">Side by side</h2>
 <table>
 <thead>

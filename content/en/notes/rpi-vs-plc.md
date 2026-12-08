@@ -34,6 +34,8 @@ links: [ground-separate, rs485-basics, modbus-40001, sensor-output]
 
 The setup that causes the least trouble on site is **a PLC and a Raspberry Pi together.** Field signals such as contacts and analog go into the PLC or isolated inputs that were built for that job. The Pi reads those values over comms (Modbus and the like), stores them in a database, shows them on a web page and passes them on as JSON where needed. Split this way, the PLC rarely needs changing, and changing requirements (a new screen, a new transfer format) only mean editing the Pi's program. Software replaces buying one expensive module after another.
 
+![A Raspberry Pi CM4 I used in the field, on its carrier board](/assets/img/rpi-cm4-board.jpg)
+
 ## Side by side
 
 | Item | PLC | Raspberry Pi (CM4) |
