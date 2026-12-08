@@ -44,7 +44,7 @@ async function turnstileOk(env, token, ip) {
   if (!env.TURNSTILE_SECRET) return true; // 아직 설정 전이면 통과 (로컬 시험용)
   const f = new FormData(); f.append("secret", env.TURNSTILE_SECRET); f.append("response", token || ""); if (ip) f.append("remoteip", ip);
   const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: f });
-  const d = await r.json().catch(() => ({})); return !!d.success;
+  const d = await r.json().catch(() => ({})); return d.success ? true : (d["error-codes"] || ["unknown"]).join(",");
 }
 
 async function tgChatId(env) {
@@ -66,6 +66,11 @@ export default {
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(req, env) });
     const ip = req.headers.get("cf-connecting-ip") || "";
     try {
+      // 상태 점검 (값은 안 보여 주고, 들어가 있는지만)
+      if (req.method === "GET" && p === "/api/health") {
+        let db = false; try { await env.DB.prepare("SELECT 1 FROM posts LIMIT 1").all(); db = true; } catch (_) {}
+        return J(req, env, { db, admin_key: !!env.ADMIN_KEY, telegram_token: !!env.TELEGRAM_TOKEN, turnstile_secret: !!env.TURNSTILE_SECRET, telegram_linked: db ? !!(await tgChatId(env)) : false });
+      }
       // 목록 (비밀글은 제목·내용 숨김)
       if (req.method === "GET" && p === "/api/posts") {
         const page = Math.max(1, parseInt(url.searchParams.get("page") || "1", 10)); const per = 15;
@@ -87,7 +92,8 @@ export default {
         if (!d.name || !d.title || !d.body) return J(req, env, { error: "required" }, 400);
         if (d.pw.length < 4) return J(req, env, { error: "pw" }, 400);
         if (b.website) return J(req, env, { ok: true }); // 숨은 칸 채운 봇 → 조용히 버림
-        if (!(await turnstileOk(env, b.turnstile, ip))) return J(req, env, { error: "bot" }, 400);
+        const ts = await turnstileOk(env, b.turnstile, ip);
+        if (ts !== true) return J(req, env, { error: "bot", code: ts }, 400);
         const ipHash = await sha(ip + "|field-ask");
         const recent = (await env.DB.prepare("SELECT COUNT(*) c FROM posts WHERE ip_hash=? AND created > ?")
           .bind(ipHash, new Date(Date.now() - 3600e3).toISOString()).first()).c;
@@ -146,7 +152,7 @@ export default {
       }
       return J(req, env, { error: "notfound" }, 404);
     } catch (e) {
-      return J(req, env, { error: "server" }, 500);
+      return J(req, env, { error: "server", code: String(e && e.message || e).slice(0, 120) }, 500);
     }
   },
 };

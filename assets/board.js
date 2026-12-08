@@ -58,7 +58,7 @@
     const r = await api("/api/posts", { method: "POST", body: JSON.stringify(body) }).catch(() => ({ status: 0, data: {} }));
     btn.disabled = false; btn.textContent = T.submit;
     if (r.data.ok) { form.reset(); form.hidden = true; msg.textContent = ""; page = 1; await load(); flash(T.ok); if (window.turnstile) turnstile.reset(); }
-    else { msg.textContent = T.err[r.data.error] || T.err.server; msg.className = "bd-msg bad"; if (window.turnstile) turnstile.reset(); }
+    else { msg.textContent = (T.err[r.data.error] || T.err.server) + ` [${r.status} ${r.data.error || "-"}${r.data.code ? " / " + r.data.code : ""}]`; msg.className = "bd-msg bad"; if (window.turnstile) turnstile.reset(); }
   };
   function flash(t) { const p = document.createElement("p"); p.className = "bd-flash"; p.textContent = t; root.querySelector("#bd-list").before(p); setTimeout(() => p.remove(), 6000); }
 
