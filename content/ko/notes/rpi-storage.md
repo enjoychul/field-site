@@ -6,7 +6,7 @@ cat: g
 episode: 20
 date: 2026-12-08
 summary: 라즈비안만 깔아도 CM4 저장공간이 반 넘게 찬다. 프로그램·파이썬·DB까지 올리면 남는 게 없다. 센서 값을 몇 년씩 쌓을 거면 처음부터 저장공간을 계산하고, 로그는 따로 붙인 저장장치에 둔다.
-links: [rpi-vs-plc, modbus-40001, rs485-basics]
+links: [rpi-log-full, rpi-vs-plc, modbus-40001, rs485-basics]
 ---
 
 ## 한 줄 결론

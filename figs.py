@@ -326,6 +326,17 @@ def f_rstor(L):
     return svg(560, 250, o)
 F["rpi-storage"] = (f_rstor, {"ko": dict(t="OS만 깔아도 반 — 로그는 몇 년치가 들어가야 한다", bar="내 CM4 저장공간 6.9G (df -h)", os="OS 3.5G (53%)", free="남은 3.2G", need="처음에 이 계산부터", f=["남은 공간", "하루 로그 양", "버티는 날"], note="프로그램·파이썬·DB를 더 깔면 남은 칸은 더 줄어든다 → 로그는 따로 붙인 저장장치로"),
                               "en": dict(t="Half gone after the OS alone — logs need years of room", bar="My CM4 storage: 6.9G (df -h)", os="OS 3.5G (53%)", free="3.2G left", need="Do this math first", f=["Free space", "Log per day", "Days it lasts"], note="Programs, Python and a database shrink the free space further → put logs on separate storage")})
+def f_rlog(L):
+    o = T(24, 34, L["t"], 17, INK, 700)
+    rows = [("1초", 86400, RED), ("10초", 8640, AMB), ("1분", 1440, GRN)] if L["ko"] else [("1 s", 86400, RED), ("10 s", 8640, AMB), ("1 min", 1440, GRN)]
+    for i, (k, v, c) in enumerate(rows):
+        y = 58 + i * 46; w = 380 * v / 86400
+        o += T(24, y + 24, k, 14, INK, 700) + R(90, y + 6, max(w, 6), 26, c, c, 5, 1) + T(100 + max(w, 6), y + 25, f"{v:,}" + L["row"], 13, INK, 700)
+    o += T(24, 214, L["note"], 13, SUB)
+    o += T(24, 236, L["note2"], 13, SUB)
+    return svg(560, 250, o)
+F["rpi-log-full"] = (f_rlog, {"ko": dict(ko=True, t="저장 간격별, 센서 1개가 하루에 쌓는 줄 수", row="줄", note="다들 1초를 원한다 → 1년이면 센서 1개에 3,153만 6천 줄", note2="여기에 시스템 로그까지 따로 쌓인다"),
+                               "en": dict(ko=False, t="Rows per sensor per day, by logging interval", row=" rows", note="Everyone wants 1 s → 31,536,000 rows per sensor per year", note2="System logs pile up separately on top of that")})
 for slug, (fn, langs) in F.items():
     for lang, L in langs.items():
         (OUT / (slug + ("" if lang == "ko" else "-en") + ".svg")).write_text(fn(L), encoding="utf-8")
