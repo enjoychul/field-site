@@ -90,7 +90,47 @@
 <li>Divide the Avail value from <code>df -h</code> by it</li>
 </ol>
 <p>If the result is shorter than the period you need (e.g. 3 years ≈ 1,095 days), add separate storage from day one and send the logs there.</p>
-<h2 id="s6">Three commands to check</h2>
+<h2 id="s6">Field case</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Device</td>
+<td>Raspberry Pi CM4 on a carrier board — several in the field as gateways that collect, store and send sensor data</td>
+</tr>
+<tr>
+<td>State</td>
+<td>Raspberry Pi OS only: 3.5G of 6.9G used (53%)</td>
+</tr>
+<tr>
+<td>Symptom</td>
+<td>After programs, Python and a database, almost no room left for logs</td>
+</tr>
+<tr>
+<td>Fix</td>
+<td>Added an SD card or external storage and wrote logs there</td>
+</tr>
+<tr>
+<td>Still open</td>
+<td>I tried every log-cleanup program; none worked 100% → episode 21</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s7">Checklist before you start</h2>
+<ul>
+<li>[ ] Run <code>df -h</code> right after installing the OS and note the Avail value</li>
+<li>[ ] Run <code>df -h</code> again after installing programs, Python and the DB — that is the real free space</li>
+<li>[ ] Measure the daily log size with <code>du -sh</code> twice, one day apart</li>
+<li>[ ] Days it lasts = free space ÷ log per day → compare with the years you need</li>
+<li>[ ] If it falls short, attach an SD card or external storage from day one and point logs there</li>
+<li>[ ] Check with <code>lsblk</code> that the added storage shows up</li>
+</ul>
+<h2 id="s8">Three commands to check</h2>
 <table>
 <thead>
 <tr>
@@ -113,9 +153,9 @@
 </tr>
 </tbody>
 </table>
-<h2 id="s7">Easy to mix up: memory vs storage</h2>
+<h2 id="s9">Easy to mix up: memory vs storage</h2>
 <p>People in the field often call both "memory". <strong>Storage</strong> (eMMC, SD card) keeps data after power-off — it is where logs live. <strong>Memory (RAM)</strong> is only used while programs run. The "half" in this note is storage.</p>
-<h2 id="s8">Next</h2>
+<h2 id="s10">Next</h2>
 <p>Even with logs moved elsewhere, records keep growing. Why a device that ran fine stops a few months later — episode 21.</p>
 <aside class="rel"><h2>Related</h2><div><a class="chip" href="/en/notes/rpi-vs-plc/"><span class='dot' style='background:#b0245a'></span>Why a Raspberry Pi instead of a PLC? — pros and cons from the field</a><a class="chip" href="/en/notes/modbus-40001/"><span class='dot' style='background:#1f47b8'></span>The manual says 40001, but the PLC wants 0?</a><a class="chip" href="/en/notes/rs485-basics/"><span class='dot' style='background:#1f47b8'></span>RS-485 basics — if A and B are enough, why is there a GND terminal?</a></div></aside>
 </article><section class="band"><div><h2>Stuck on site?</h2><p>RS-485/Modbus communication, sensor wiring, STM32 boards and firmware, monitoring with InfluxDB and Grafana — solved hands-on.</p></div>

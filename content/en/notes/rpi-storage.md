@@ -55,6 +55,25 @@ Measure the daily log size instead of guessing.
 
 If the result is shorter than the period you need (e.g. 3 years ≈ 1,095 days), add separate storage from day one and send the logs there.
 
+## Field case
+
+| Item | Details |
+|---|---|
+| Device | Raspberry Pi CM4 on a carrier board — several in the field as gateways that collect, store and send sensor data |
+| State | Raspberry Pi OS only: 3.5G of 6.9G used (53%) |
+| Symptom | After programs, Python and a database, almost no room left for logs |
+| Fix | Added an SD card or external storage and wrote logs there |
+| Still open | I tried every log-cleanup program; none worked 100% → episode 21 |
+
+## Checklist before you start
+
+- [ ] Run `df -h` right after installing the OS and note the Avail value
+- [ ] Run `df -h` again after installing programs, Python and the DB — that is the real free space
+- [ ] Measure the daily log size with `du -sh` twice, one day apart
+- [ ] Days it lasts = free space ÷ log per day → compare with the years you need
+- [ ] If it falls short, attach an SD card or external storage from day one and point logs there
+- [ ] Check with `lsblk` that the added storage shows up
+
 ## Three commands to check
 
 | Command | What it shows |
