@@ -15,6 +15,8 @@ links: [shield-ground, night-noise, sensor-output, rs485-basics]
 - Even when connected, **sensor readings come in wrong.**
 - The program and settings look **fine** no matter how long you stare at them.
 
+If it runs fine while you are on site and acts up once you leave, it is usually not about you being there but about **how the equipment runs** at those hours. Look at it alongside the pump and motor run times.
+
 Before digging further into code, find out **where each ground wire actually lands.**
 
 ![Keep power grounds and signal grounds apart](/assets/img/fig/ground-separate-en.svg)
@@ -26,12 +28,16 @@ Before digging further into code, find out **where each ground wire actually lan
 - The board reads signals and talks relative to 0 V. Shake the reference and you get **comm errors** and **drifting analog readings.**
 - It often shows up only while the motor runs, or only after you have left the site, which makes it hard to catch.
 
+## Why separating helps
+
+A ground wire is still a wire. It has length and resistance, so a large or fast-changing current through it leaves a voltage difference between its two ends. When noise current from the motor runs through a ground wire the board also uses, the board sees its own 0 V moving. Comms rely on signals crossing the 0/1 threshold, so a shaking reference corrupts characters; analog inputs measure against that reference, so the reading shifts by the same amount. Give the motor current its own path and the board's 0 V goes quiet.
+
 ## Fix
 
 1. Trace the board (signal) ground to its end and check whether it is **tied together with the pump/motor (power) ground.**
 2. If it is, **separate** them: power on its own, signal on its own.
-3. Bring the signal-side grounds back to **one point.** Grounding them all over the place creates a ground loop instead → [Sensor values jump now and then](/en/notes/shield-ground/)
-4. Run power cables away from signal and comm cables → [Drops only at night](/en/notes/night-noise/)
+3. Bring the signal-side grounds back to **one point.** Grounding them all over the place creates a ground loop instead → [Sensor values jump now and then](/notes/shield-ground/)
+4. Run power cables away from signal and comm cables → [Drops only at night](/notes/night-noise/)
 
 ## Narrowing it down (in order)
 

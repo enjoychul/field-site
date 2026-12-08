@@ -33,6 +33,7 @@
 <li>Even when connected, <strong>sensor readings come in wrong.</strong></li>
 <li>The program and settings look <strong>fine</strong> no matter how long you stare at them.</li>
 </ul>
+<p>If it runs fine while you are on site and acts up once you leave, it is usually not about you being there but about <strong>how the equipment runs</strong> at those hours. Look at it alongside the pump and motor run times.</p>
 <p>Before digging further into code, find out <strong>where each ground wire actually lands.</strong></p>
 <p><img alt="Keep power grounds and signal grounds apart" src="/assets/img/fig/ground-separate-en.svg" /></p>
 <h2 id="s2">Cause — the heavy lifters and the signal side share one ground</h2>
@@ -42,14 +43,16 @@
 <li>The board reads signals and talks relative to 0 V. Shake the reference and you get <strong>comm errors</strong> and <strong>drifting analog readings.</strong></li>
 <li>It often shows up only while the motor runs, or only after you have left the site, which makes it hard to catch.</li>
 </ul>
-<h2 id="s3">Fix</h2>
+<h2 id="s3">Why separating helps</h2>
+<p>A ground wire is still a wire. It has length and resistance, so a large or fast-changing current through it leaves a voltage difference between its two ends. When noise current from the motor runs through a ground wire the board also uses, the board sees its own 0 V moving. Comms rely on signals crossing the 0/1 threshold, so a shaking reference corrupts characters; analog inputs measure against that reference, so the reading shifts by the same amount. Give the motor current its own path and the board's 0 V goes quiet.</p>
+<h2 id="s4">Fix</h2>
 <ol>
 <li>Trace the board (signal) ground to its end and check whether it is <strong>tied together with the pump/motor (power) ground.</strong></li>
 <li>If it is, <strong>separate</strong> them: power on its own, signal on its own.</li>
-<li>Bring the signal-side grounds back to <strong>one point.</strong> Grounding them all over the place creates a ground loop instead → <a href="/en/en/notes/shield-ground/">Sensor values jump now and then</a></li>
-<li>Run power cables away from signal and comm cables → <a href="/en/en/notes/night-noise/">Drops only at night</a></li>
+<li>Bring the signal-side grounds back to <strong>one point.</strong> Grounding them all over the place creates a ground loop instead → <a href="/en/notes/shield-ground/">Sensor values jump now and then</a></li>
+<li>Run power cables away from signal and comm cables → <a href="/en/notes/night-noise/">Drops only at night</a></li>
 </ol>
-<h2 id="s4">Narrowing it down (in order)</h2>
+<h2 id="s5">Narrowing it down (in order)</h2>
 <ol>
 <li><strong>When</strong> does it drop? Lay out the trend or comm log and mark each dropout. If they line up with pump or motor run times, suspect noise first.</li>
 <li><strong>Where</strong> does it get in? Trace the board supply 0 V, the sensor common and the comm-cable GND by hand inside the panel and see which terminal and bar each lands on. Trust the actual wiring over the drawing.</li>
@@ -57,7 +60,7 @@
 <li>Change <strong>one thing at a time.</strong> Change everything at once and you never learn what fixed it. Lift one wire, run the motor, read the log again.</li>
 <li>After the fix, <strong>keep logging</strong> for a day or two to make sure it does not drop again at the same times.</li>
 </ol>
-<h2 id="s5">Field case</h2>
+<h2 id="s6">Field case</h2>
 <table>
 <thead>
 <tr>
@@ -99,7 +102,7 @@
 <li>Motors on inverters make even more noise. Keep their power and ground wiring well away from signal cables.</li>
 <li>Check a <strong>trend log first</strong> to see whether the dropouts line up with motor run times.</li>
 </ul>
-<h2 id="s6">Checklist</h2>
+<h2 id="s7">Checklist</h2>
 <ul>
 <li>[ ] Traced the board 0 V / signal ground wire <strong>to its end</strong></li>
 <li>[ ] It is not on the <strong>same bar</strong> as pump, motor or inverter grounds</li>
