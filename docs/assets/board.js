@@ -35,7 +35,6 @@
     <label>${T.body}<textarea name="body" rows="7" maxlength="4000" required placeholder="${esc(T.bodyPh)}"></textarea></label>
     <div class="bd-row"><label>${T.pw}<input name="pw" type="password" minlength="4" maxlength="40" required autocomplete="new-password"><small>${T.pwHint}</small></label>
       <label class="bd-check"><input name="secret" type="checkbox" checked> ${T.isSecret}</label></div>
-    <input name="bd_zq7" class="bd-hp" tabindex="-1" autocomplete="off" aria-hidden="true" value="">
     <label class="bd-check bd-agree"><input name="agree" type="checkbox" required> ${T.agree}<small>${T.agreeDetail}</small></label>
     ${SITEKEY ? `<div class="cf-turnstile" data-sitekey="${esc(SITEKEY)}" data-language="${LANG}"></div>` : ""}
     <p class="bd-msg" id="bd-msg" role="status" aria-live="polite"></p>
@@ -51,7 +50,7 @@
   form.onsubmit = async (e) => {
     e.preventDefault(); const f = new FormData(form); const btn = form.querySelector("[type=submit]");
     const body = { name: f.get("name"), contact: f.get("contact"), category: f.get("category"), title: f.get("title"), body: f.get("body"), pw: f.get("pw"),
-      secret: !!f.get("secret"), agree: !!f.get("agree"), website: f.get("bd_zq7"), lang: LANG, turnstile: f.get("cf-turnstile-response") || "" };
+      secret: !!f.get("secret"), agree: !!f.get("agree"), website: "", lang: LANG, turnstile: f.get("cf-turnstile-response") || "" };
     if (!body.agree) { msg.textContent = T.err.agree; msg.className = "bd-msg bad"; return; }
     if (SITEKEY && !body.turnstile) { msg.textContent = T.err.bot; msg.className = "bd-msg bad"; return; }
     btn.disabled = true; btn.textContent = T.sending; msg.textContent = "";

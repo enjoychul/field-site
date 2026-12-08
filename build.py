@@ -19,6 +19,8 @@ ROOT = Path(__file__).parent
 DIST = ROOT / ("dist_local" if LOCAL else "dist")
 CFG = yaml.safe_load((ROOT / "site.yaml").read_text(encoding="utf-8"))
 BOARD_API = os.environ.get("BOARD_API") or CFG.get("board_api", "")
+import hashlib
+ASSET_V = hashlib.md5(((ROOT / "assets" / "board.js").read_bytes() + (ROOT / "assets" / "board-admin.js").read_bytes())).hexdigest()[:8]
 LANGS = ["ko", "en"]
 BASE = CFG["base_url"]
 E = html.escape
@@ -369,7 +371,7 @@ for lang in LANGS:
 
     svc = "".join(f"<li>{E(x)}</li>" for x in L(lang, "services"))
     board = (f"""<div id="board" data-api="{E(BOARD_API)}" data-lang="{lang}" data-sitekey="{E(CFG.get('turnstile_sitekey',''))}"></div>"""
-             f"""<noscript><p class="hint">{'게시판은 자바스크립트가 켜져 있어야 보입니다.' if lang=='ko' else 'The question board needs JavaScript.'}</p></noscript><script src="/assets/board.js" defer></script>""") if BOARD_API else ""
+             f"""<noscript><p class="hint">{'게시판은 자바스크립트가 켜져 있어야 보입니다.' if lang=='ko' else 'The question board needs JavaScript.'}</p></noscript><script src="/assets/board.js?v={ASSET_V}" defer></script>""") if BOARD_API else ""
     contact = f"""<article class="doc"><p class="crumbs"><a href="{pre(lang)}/">{E(L(lang,'title'))}</a> › <span>{L(lang,'contact_btn')}</span></p>
 <h1>{L(lang,'contact_btn')}</h1>
 <p class="lede">{E(L(lang,'contact_lede'))}</p><h2>{L(lang,'contact_what')}</h2><ul>{svc}</ul>
@@ -377,7 +379,7 @@ for lang in LANGS:
 <p class="hint">{E(L(lang,'contact_hint'))}</p>{board}</article>"""
     write(lang, "/contact/", shell(lang, "/contact/", L(lang, "contact_btn"), contact, L(lang, "contact_sub"), cur="contact"))
     if BOARD_API and lang == "ko":  # 관리자 화면 (검색 제외)
-        adm = f"""<article class="doc"><h1>현장 문의 관리</h1><div id="board-admin" data-api="{E(BOARD_API)}"></div></article><script src="/assets/board-admin.js" defer></script>"""
+        adm = f"""<article class="doc"><h1>현장 문의 관리</h1><div id="board-admin" data-api="{E(BOARD_API)}"></div></article><script src="/assets/board-admin.js?v={ASSET_V}" defer></script>"""
         page = shell(lang, "/contact/admin/", "현장 문의 관리", adm, "", cur="contact").replace("<head>", '<head>\n<meta name="robots" content="noindex,nofollow">', 1)
         write(lang, "/contact/admin/", page)
     sitemap.append((pre(lang) + "/contact/", TODAY))
