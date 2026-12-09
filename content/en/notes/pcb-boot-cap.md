@@ -5,6 +5,7 @@ slug: pcb-boot-cap
 cat: p
 episode: 16
 date: 2026-12-06
+video: https://www.youtube.com/shorts/XNIUqV791c8
 summary: Without the BOOT capacitor, a buck converter can't turn on its high-side switch and the output stays at 0V. It's the part most often missing from power circuits copied off the internet.
 links: [pcb-cheap-diode, pcb-dc-bias, pcb-tvs-rating]
 ---

@@ -5,6 +5,7 @@ slug: pcb-cheap-diode
 cat: p
 episode: 17
 date: 2026-12-07
+video: https://www.youtube.com/shorts/mH7BbFqmvsM
 summary: To cut cost, the buck converter's catch diode was changed from SS36 to SS210 — and the two parts' symbol pins ran in opposite directions. Built as drawn, it would have shorted. Recheck polarity every time a part changes.
 links: [pcb-boot-cap, pcb-dc-bias, pcb-tvs-rating]
 ---

@@ -5,6 +5,7 @@ slug: sensor-output
 cat: s
 episode: 15
 date: 2026-12-05
+video: https://www.youtube.com/shorts/WvKu1SD6k38
 summary: Long runs use 4-20mA, short runs inside a panel can use 0-5V, and many values to a PLC go over RS-485. 4-20mA starts at 4, not 0, so a broken wire can be told apart from a real zero.
 links: [do-sensor, shield-ground, tool-4-20ma, rs485-basics]
 ---

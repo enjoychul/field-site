@@ -5,6 +5,7 @@ short: BOOT 커패시터
 cat: p
 episode: 16
 date: 2026-12-06
+video: https://www.youtube.com/shorts/XNIUqV791c8
 summary: 벅 컨버터의 BOOT 커패시터가 없으면 위쪽 스위치를 못 켜서 출력이 0V. 인터넷 회로를 가져다 쓸 때 가장 흔히 빠지는 부품.
 links: [pcb-cheap-diode, pcb-dc-bias, pcb-tvs-rating]
 ---

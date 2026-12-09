@@ -5,6 +5,7 @@ slug: pcb-cheap-diode
 cat: p
 episode: 17
 date: 2026-12-07
+video: https://www.youtube.com/shorts/mH7BbFqmvsM
 summary: 원가를 줄이려고 캐치 다이오드를 SS36에서 SS210으로 바꿨는데, 두 부품의 심볼 핀 방향이 반대였다. 그대로 만들었으면 쇼트. 부품을 바꿀 때마다 극성은 다시 본다.
 links: [pcb-boot-cap, pcb-dc-bias, pcb-tvs-rating]
 ---

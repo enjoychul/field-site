@@ -18,7 +18,7 @@ import yaml
 ROOT = Path(__file__).parent
 REPO = Path("/home/claude/field-site")
 OUT = Path("/mnt/user-data/outputs/pc_sync")
-ATTR = ("\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n"
+ATTR = ("\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\n"
         "Claude-Session: https://claude.ai/code/session_01FGrjFrULwHSy9in6P5x33e")
 MIN_CHARS = 1500   # 공백 뺀 본문 글자 수 목표 (경고만)
 

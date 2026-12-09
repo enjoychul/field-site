@@ -5,6 +5,7 @@ slug: sensor-output
 cat: s
 episode: 15
 date: 2026-12-05
+video: https://www.youtube.com/shorts/WvKu1SD6k38
 summary: 멀리 보낼 땐 4-20mA, 판넬 안에서 짧게는 전압(0-5V), 여러 값을 PLC로 받을 땐 RS-485. 4-20mA가 0이 아니라 4부터 시작하는 이유는 단선을 구분하기 위해서다.
 links: [do-sensor, shield-ground, tool-4-20ma, rs485-basics]
 ---
