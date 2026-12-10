@@ -5,6 +5,7 @@ slug: rpi-vs-plc
 cat: g
 episode: 19
 date: 2026-12-08
+video: https://www.youtube.com/shorts/oXPuH6uBdK8
 summary: PLC는 튼튼하지만 이더넷·화면·JSON 같은 걸 붙이려면 그때마다 돈이 든다. 라즈베리파이는 리눅스가 있어서 그걸 다 한다. 다만 현장에서 오래 돌려 보면 메모리·로그·GPIO, 문제 세 개가 나온다.
 links: [rpi-storage, ground-separate, rs485-basics, modbus-40001, sensor-output]
 ---

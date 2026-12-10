@@ -5,6 +5,7 @@ slug: ground-separate
 cat: s
 episode: 18
 date: 2026-12-08
+video: https://www.youtube.com/shorts/CjyOzkSnO5I
 summary: When a control board's ground shares a bar with pump and motor grounds, motor noise rides the ground wire into the board every time the motor runs — comms drop and sensor readings drift. Keep power grounds and signal grounds apart.
 links: [shield-ground, night-noise, sensor-output, rs485-basics]
 ---

@@ -5,6 +5,7 @@ slug: ground-separate
 cat: s
 episode: 18
 date: 2026-12-08
+video: https://www.youtube.com/shorts/CjyOzkSnO5I
 summary: 보드 접지가 펌프·모터 접지와 한 바에 같이 물려 있으면, 모터가 돌 때마다 노이즈가 접지선을 타고 보드로 들어와 통신이 끊기고 센서 값이 틀어진다. 힘쓰는 놈 접지와 신호 보는 놈 접지는 섞지 않는다.
 links: [shield-ground, night-noise, sensor-output, rs485-basics]
 ---
