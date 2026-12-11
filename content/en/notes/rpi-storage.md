@@ -5,6 +5,7 @@ slug: rpi-storage
 cat: g
 episode: 20
 date: 2026-12-08
+video: https://www.youtube.com/shorts/7C7F_otObj4
 summary: Installing Raspberry Pi OS alone filled more than half of my CM4 storage. Add programs, Python and a database and almost nothing is left. If sensor data must pile up for years, calculate storage first and keep logs on separate storage.
 links: [rpi-log-full, rpi-vs-plc, modbus-40001, rs485-basics]
 ---
