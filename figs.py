@@ -337,6 +337,25 @@ def f_rlog(L):
     return svg(560, 250, o)
 F["rpi-log-full"] = (f_rlog, {"ko": dict(ko=True, t="저장 간격별, 센서 1개가 하루에 쌓는 줄 수", row="줄", note="다들 1초를 원한다 → 1년이면 센서 1개에 3,153만 6천 줄", note2="여기에 시스템 로그까지 따로 쌓인다"),
                                "en": dict(ko=False, t="Rows per sensor per day, by logging interval", row=" rows", note="Everyone wants 1 s → 31,536,000 rows per sensor per year", note2="System logs pile up separately on top of that")})
+# 23. rpi-gpio-weak
+def f_gpio(L):
+    o = T(24, 34, L["t"], 17, INK, 700)
+    X = 70
+    o += T(X, 64, "3.3V", 13, RED, 700, "middle") + Ln(X, 70, X, 80, RED, 2)
+    o += res(X, 80, L["pu"], GRN) + Ln(X, 110, X, 150, INK, 2) + C(X, 130, 4, INK)
+    o += Ln(X, 130, 150, 130, INK, 2) + R(150, 114, 96, 32, "#e3f3e8", GRN, 6, 1.5) + T(198, 135, "GPIO 21", 13, GRN, 700, "middle")
+    o += C(X, 150, 3.5, INK) + Ln(X, 150, X, 178, AMB, 3) + C(X, 178, 3.5, INK) + T(X + 10, 170, L["sw"], 12, AMB, 700)
+    o += Ln(X, 178, X, 192, INK, 2) + Ln(X - 16, 192, X + 16, 192, SUB, 2.5) + Ln(X - 10, 198, X + 10, 198, SUB, 2) + Ln(X - 4, 204, X + 4, 204, SUB, 2)
+    o += T(X, 222, "GND", 12, SUB, 700, "middle")
+    o += R(150, 160, 96, 46, "#e6edfa", BLU, 6, 1.5) + T(198, 180, L["zero"], 12, BLU, 700, "middle") + T(198, 198, "→ 0", 13, BLU, 700, "middle")
+    o += Ln(278, 52, 278, 230, LINE, 1.5, "4 4")
+    o += P("M318 70 L304 96 L314 96 L306 118 L326 88 L315 88 L322 70 Z", AMB, 1.5, "#f4c430") + T(334, 100, L["shock"], 14, INK, 700)
+    o += R(300, 128, 116, 82, "#fbe9e7", RED, 8, 1.5) + T(358, 152, L["mal"], 14, RED, 700, "middle") + T(358, 176, "1 0 0 1 1", 13, INK, 700, "middle") + T(358, 198, L["mal2"], 11, SUB, 400, "middle")
+    o += R(424, 128, 116, 82, "#eef1f4", SUB, 8, 1.5) + T(482, 152, L["dead"], 14, SUB, 700, "middle") + T(482, 176, "0 0 0 0 0", 13, INK, 700, "middle") + T(482, 198, L["dead2"], 11, SUB, 400, "middle")
+    o += T(300, 234, L["note"], 12, RED, 700)
+    return svg(560, 250, o)
+F["rpi-gpio-weak"] = (f_gpio, {"ko": dict(t="풀업: 그라운드에 붙으면 0 — 그런데 쇼크를 먹으면", pu="풀업", sw="접점", zero="GND에 붙으면", shock="쇼크 조금만 먹어도", mal="오동작", mal2="안 눌렀는데 1", dead="안 먹힘", dead2="눌러도 0 그대로", note="→ 현장 선을 핀에 그대로 물리면 ✕"),
+                               "en": dict(t="Pull-up: tied to ground reads 0 — until a shock hits", pu="pull-up", sw="contact", zero="tied to GND", shock="a small shock", mal="Misbehaves", mal2="1, not pressed", dead="No response", dead2="pressed, still 0", note="→ never wire field cables straight to pins")})
 for slug, (fn, langs) in F.items():
     for lang, L in langs.items():
         (OUT / (slug + ("" if lang == "ko" else "-en") + ".svg")).write_text(fn(L), encoding="utf-8")

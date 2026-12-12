@@ -42,6 +42,24 @@ Tell the PLC, HMI or gateway to **swap the two words**. Every vendor names the s
 - Floats behave the same way. Wrong order gives 0.0000… or an enormous number.
 - The same device model can change order between firmware versions. One unit working doesn't prove they all will.
 
+## Finding it with the Signal Analyzer (episode 22)
+
+On site there's no time to work the order out by hand. So I built a program that does it for you: the **Signal Analyzer** (currently in testing).
+
+1. **No real device needed** — on one PC, run a slave as a fake flow meter. Register 0 = `34464`, register 1 = `1` (hex `86A0` · `0001`): 100,000 split across two registers.
+2. **Read it with the master** — both register values come in as they are, and all four orders are decoded at once.
+
+| Order | Value read | Verdict |
+|---|---|---|
+| CDAB | 100,000 | ✓ makes sense |
+| DCBA | 16,818,310 | ✗ |
+| ABCD | 2,258,632,705 | ✗ (about 2.26 billion) |
+| BADC | 2,693,136,640 | ✗ |
+
+3. **Pick the one that makes sense and lock that order. Done.** This fake meter sends the low register first, so CDAB is right.
+
+Only one of the four gives 100,000. When a value is absurdly large, don't start calculating — lay out all four orders and pick the sensible one.
+
 ## Work it out instantly
 
 Put both register values into the [32-bit and float converter](/tools/modbus-float/) — it decodes all four orders side by side so you can spot the right one.

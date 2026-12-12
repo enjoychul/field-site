@@ -80,4 +80,4 @@ For data you need to keep for a long time, do not build a setup that survives by
 
 ## Next
 
-The Pi's other weak spot: GPIO. A little outside interference and the pins freeze — episode 22.
+The Pi's other weak spot: GPIO. A small shock on the line and the pins stop working — episode 23, [Raspberry Pi pins suddenly dead](/notes/rpi-gpio-weak/).

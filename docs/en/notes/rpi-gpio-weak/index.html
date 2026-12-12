@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GPIO goes dead — pull-down by default, weak against shocks · Field Fix Notes</title>
+<meta name="description" content="Check a Raspberry Pi pin and it is pulled down by default. On site a pull-up is usually better, but that isn&#x27;t the end of it. A small shock on the signal and the input either misbehaves or stops responding. So never wire field cables straight to the pins.">
+<link rel="canonical" href="https://field.naturewide.co.kr/en/notes/rpi-gpio-weak/"><link rel="alternate" hreflang="ko" href="https://field.naturewide.co.kr/notes/rpi-gpio-weak/"><link rel="alternate" hreflang="en" href="https://field.naturewide.co.kr/en/notes/rpi-gpio-weak/"><link rel="alternate" hreflang="x-default" href="https://field.naturewide.co.kr/en/notes/rpi-gpio-weak/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Field Fix Notes"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="GPIO goes dead — pull-down by default, weak against shocks · Field Fix Notes"><meta property="og:description" content="Check a Raspberry Pi pin and it is pulled down by default. On site a pull-up is usually better, but that isn&#x27;t the end of it. A small shock on the signal and the input either misbehaves or stops responding. So never wire field cables straight to the pins."><meta property="og:url" content="https://field.naturewide.co.kr/en/notes/rpi-gpio-weak/"><meta property="og:image" content="https://field.naturewide.co.kr/assets/og/en-rpi-gpio-weak.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://field.naturewide.co.kr/assets/og/en-rpi-gpio-weak.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0a111d">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.20/400.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><meta name="google-site-verification" content="0jEmgipsirR8B7gmE6WSxu3eVQ7m00kze8tA1I3dRH4"><meta name="naver-site-verification" content="7bed696542a0028e33497b32ce124d578d298189">
+<link rel="stylesheet" href="/assets/site.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Raspberry Pi pins suddenly dead — pull-down by default, weak against shocks", "description": "Check a Raspberry Pi pin and it is pulled down by default. On site a pull-up is usually better, but that isn't the end of it. A small shock on the signal and the input either misbehaves or stops responding. So never wire field cables straight to the pins.", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "inLanguage": "en", "author": {"@type": "Person", "name": "Field Fix Notes"}, "publisher": {"@type": "Organization", "name": "Naturewide", "url": "https://naturewide.co.kr"}, "mainEntityOfPage": "https://field.naturewide.co.kr/en/notes/rpi-gpio-weak/", "image": "https://field.naturewide.co.kr/assets/img/fig/rpi-gpio-weak-en.svg"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Field Fix Notes", "item": "https://field.naturewide.co.kr/en/"}, {"@type": "ListItem", "position": 2, "name": "Raspberry Pi & gateways", "item": "https://field.naturewide.co.kr/en/#notes"}, {"@type": "ListItem", "position": 3, "name": "Raspberry Pi pins suddenly dead — pull-down by default, weak against shocks", "item": "https://field.naturewide.co.kr/en/notes/rpi-gpio-weak/"}]}</script>
+</head><body>
+<header class="top"><div class="topin">
+<a class="brand" href="/en/"><span class="led"></span>Field Fix Notes</a>
+<nav class="tabs"><a href="/en/#notes">Field notes</a><a href="/en/#tools">Free tools</a><a href="https://www.youtube.com/@hyunjangman">YouTube</a><a href="https://kmong.com/gig/872054">Book</a><a class="lang" href="/notes/rpi-gpio-weak/" hreflang="ko">한국어</a><a class="cta" href="/en/contact/">Contact</a></nav>
+<button class="menu" type="button" aria-label="menu" aria-expanded="false">☰</button></div></header>
+<div class="page">
+<aside class="left">
+<div class="ts"><label for="ts" class="sr">Search</label><input id="ts" type="search" placeholder="Search (e.g. 40001)" autocomplete="off"><div id="tsr" class="tsr" hidden></div></div>
+<nav class="exp"><details open class="cat" style="--c:#1f47b8"><summary><svg class="ic" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h3l2-4 2 8 2-4h3"/></svg><span class="cn">RS-485 &amp; Modbus</span><span class="n">12<small>/12</small></span></summary><div class="bar"><i style="width:100%"></i></div><ul><li><a href="/en/notes/ab-swap/"><span class="nd"></span>A/B swapped</a></li><li><a href="/en/notes/baud-8n1/"><span class="nd"></span>Baud rate &amp; 8N1</a></li><li><a href="/en/notes/daisy-chain/"><span class="nd"></span>Daisy chain</a></li><li><a href="/en/notes/modbus-40001/"><span class="nd"></span>Address 40001</a></li><li><a href="/en/notes/night-noise/"><span class="nd"></span>Drops at night</a></li><li><a href="/en/notes/rs232-422-485/"><span class="nd"></span>232 vs 422 vs 485</a></li><li><a href="/en/notes/rs485-basics/"><span class="nd"></span>RS-485 basics</a></li><li><a href="/en/notes/rs485-distance/"><span class="nd"></span>RS-485 distance</a></li><li><a href="/en/notes/rs485-module/"><span class="nd"></span>Choosing a 485 module</a></li><li><a href="/en/notes/termination-120/"><span class="nd"></span>120 Ω terminator</a></li><li><a href="/en/notes/termination/"><span class="nd"></span>Termination</a></li><li><a href="/en/notes/word-swap/"><span class="nd"></span>Word swap</a></li></ul></details><details open class="cat" style="--c:#17805a"><summary><svg class="ic" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="2.5"/><path d="M3.5 3.5a6.4 6.4 0 0 0 0 9M12.5 3.5a6.4 6.4 0 0 1 0 9"/></svg><span class="cn">Sensors &amp; Field</span><span class="n">4<small>/4</small></span></summary><div class="bar"><i style="width:100%"></i></div><ul><li><a href="/en/notes/do-sensor/"><span class="nd"></span>Aeration DO sensor</a></li><li><a href="/en/notes/ground-separate/"><span class="nd"></span>Power vs signal ground</a></li><li><a href="/en/notes/sensor-output/"><span class="nd"></span>Sensor output types</a></li><li><a href="/en/notes/shield-ground/"><span class="nd"></span>Jumping values &amp; shield</a></li></ul></details><details open class="cat" style="--c:#9b2318"><summary><svg class="ic" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="8" height="8" rx="1"/><path d="M6 2v2M10 2v2M6 12v2M10 12v2M2 6h2M2 10h2M12 6h2M12 10h2"/></svg><span class="cn">Power &amp; PCB</span><span class="n">4<small>/4</small></span></summary><div class="bar"><i style="width:100%"></i></div><ul><li><a href="/en/notes/pcb-boot-cap/"><span class="nd"></span>Bootstrap cap</a></li><li><a href="/en/notes/pcb-cheap-diode/"><span class="nd"></span>Cheap diode, reversed pins</a></li><li><a href="/en/notes/pcb-dc-bias/"><span class="nd"></span>22 µF → 12 µF?</a></li><li><a href="/en/notes/pcb-tvs-rating/"><span class="nd"></span>TVS vs capacitor rating</a></li></ul></details><details open class="cat here" style="--c:#b0245a"><summary><svg class="ic" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="12" height="9" rx="1.5"/><rect x="6" y="6.5" width="4" height="4" rx=".5"/><path d="M4 2v2M6.5 2v2M9 2v2M11.5 2v2"/></svg><span class="cn">Raspberry Pi &amp; gateways</span><span class="n">4<small>/4</small></span></summary><div class="bar"><i style="width:100%"></i></div><ul><li><a href="/en/notes/rpi-gpio-weak/" class=cur><span class="nd"></span>GPIO goes dead</a></li><li><a href="/en/notes/rpi-log-full/"><span class="nd"></span>Raspberry Pi logs</a></li><li><a href="/en/notes/rpi-storage/"><span class="nd"></span>Raspberry Pi storage</a></li><li><a href="/en/notes/rpi-vs-plc/"><span class="nd"></span>Raspberry Pi vs PLC</a></li></ul></details><details open class="cat" style="--c:#0e7c7b"><summary><svg class="ic" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3" width="11" height="7.5" rx="1"/><path d="M5 13.5h6M8 10.5v3M4.5 8l2-2 1.5 1.5 3-3"/></svg><span class="cn">Maker bench</span><span class="n">1<small>/1</small></span></summary><div class="bar"><i style="width:100%"></i></div><ul><li><a href="/en/notes/coin-ticker/"><span class="nd"></span>NodeMCU price ticker</a></li></ul></details><details open class="cat" style="--c:#b07a00"><summary><svg class="ic" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 2.5a3 3 0 0 0-3.8 3.8L2.5 10.5l3 3 4.2-4.2a3 3 0 0 0 3.8-3.8l-2 2-1.5-.5-.5-1.5z"/></svg><span class="cn">Free tools</span><span class="n">4<small>/4</small></span></summary><div class="bar"><i style="width:100%"></i></div><ul><li><a href="/en/tools/4-20ma/"><span class="nd"></span>4-20mA scaler</a></li><li><a href="/en/tools/rs485-check/"><span class="nd"></span>RS-485 checklist</a></li><li><a href="/en/tools/modbus-address/"><span class="nd"></span>Address converter</a></li><li><a href="/en/tools/modbus-float/"><span class="nd"></span>Float converter</a></li></ul></details><details open class="cat" style="--c:#5b4fc4"><summary><svg class="ic" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h4a2 2 0 0 1 2 2v8a1.5 1.5 0 0 0-1.5-1.5H3zM13 3H9.5"/><path d="M13 3v8.5H9"/></svg><span class="cn">Book &amp; contact</span><span class="n">2<small>/2</small></span></summary><div class="bar"><i style="width:100%"></i></div><ul><li><a href="https://kmong.com/gig/872054"><span class="nd"></span>Book</a></li><li><a href="/en/contact/"><span class="nd"></span>Contact</a></li></ul></details>
+</nav>
+</aside>
+<main class="center"><article class="doc">
+<p class="crumbs"><a href="/en/">Field Fix Notes</a> › <span>Raspberry Pi &amp; gateways</span></p>
+<h1>Raspberry Pi pins suddenly dead — pull-down by default, weak against shocks</h1>
+<a class="shorts" href="https://www.youtube.com/@hyunjangman"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="#ff0033"/><path d="M10 8.5v7l6-3.5z" fill="#fff"/></svg><span class="sl">Watch on YouTube Shorts</span><span class="se">#23</span><span class="st">Raspberry Pi pins suddenly dead — pull-down by default, weak against shocks</span></a>
+<p class="lede">Check a Raspberry Pi pin and it is pulled down by default. On site a pull-up is usually better, but that isn&#x27;t the end of it. A small shock on the signal and the input either misbehaves or stops responding. So never wire field cables straight to the pins.</p>
+<h2 id="s1">Bottom line</h2>
+<p><strong>A small shock and a Raspberry Pi pin goes dead.</strong> Switching the default pull-down to a pull-up is only the start. Wire field cables straight to the pins and inputs misbehave or stop responding.</p>
+<h2 id="s2">Check the pin state first — pull-down by default</h2>
+<p>I checked four pins I wanted as inputs on a Raspberry Pi 4 (GPIO 12, 16, 20, 21).</p>
+<pre><code>$ raspi-gpio get 12,16,20,21
+GPIO 12: level=0 fsel=0 func=INPUT pull=DOWN
+GPIO 16: level=0 fsel=0 func=INPUT pull=DOWN
+GPIO 20: level=0 fsel=0 func=INPUT pull=DOWN
+GPIO 21: level=0 fsel=0 func=INPUT pull=DOWN
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>level=0</code></td>
+<td>Value read right now (0 or 1)</td>
+</tr>
+<tr>
+<td><code>func=INPUT</code></td>
+<td>Used as an input</td>
+</tr>
+<tr>
+<td><code>pull=DOWN</code></td>
+<td>Pulled toward 0 internally = <strong>pull-down</strong></td>
+</tr>
+</tbody>
+</table>
+<p>All four are <strong>pulled down</strong>. With nothing connected they read 0.
+(On a Raspberry Pi 5, use <code>pinctrl get</code> instead of <code>raspi-gpio</code>.)</p>
+<h2 id="s3">On site, use a pull-up</h2>
+<p>For field inputs a <strong>pull-up</strong> is usually the better choice.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Nothing connected</th>
+<th>To read 1 / to read 0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pull-down (default)</td>
+<td>0</td>
+<td><strong>Must touch 3.3 V to read 1</strong></td>
+</tr>
+<tr>
+<td>Pull-up (field)</td>
+<td>1</td>
+<td><strong>Reads 0 when tied to ground (GND)</strong></td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Pull-up: the contact pulls the pin to ground and it reads 0 — until a shock hits" src="/assets/img/fig/rpi-gpio-weak-en.svg" /></p>
+<p>With a pull-up, one side of the contact only needs to go to <strong>ground</strong>. Ground pulls the pin down to 0. No need to run 3.3 V out to the field. The catch: "pressed = 0", so invert it in software.</p>
+<p>How to switch (GPIO 21 as the example):</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Command / setting</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Right now</td>
+<td><code>raspi-gpio set 21 ip pu</code></td>
+<td>Reverts on reboot</td>
+</tr>
+<tr>
+<td>Every boot</td>
+<td><code>gpio=21=ip,pu</code> in config.txt</td>
+<td><code>/boot/firmware/config.txt</code> (older OS: <code>/boot/config.txt</code>)</td>
+</tr>
+<tr>
+<td>Python</td>
+<td><code>Button(21)</code> (gpiozero)</td>
+<td>Pull-up by default; tied to GND = pressed</td>
+</tr>
+</tbody>
+</table>
+<p>No need to go deep into how pull-ups and pull-downs work. That's for another time.</p>
+<h2 id="s4">The real problem comes next — weak against shocks</h2>
+<p>Is switching to a pull-up enough? No. The real problem is what comes next. <strong>A small shock on the signal</strong> and:</p>
+<ul>
+<li><strong>It misbehaves</strong> — reads 1 when nothing is pressed; 0 and 1 flip on their own.</li>
+<li><strong>It stops responding</strong> — pressed, still 0.</li>
+</ul>
+<p>The pin's internal pull resistors are weak, in the tens of kΩ. A longer cable, or one running past motor or inverter wiring, and noise easily overpowers them. And the pins only take <strong>3.3 V</strong>. They are not a place for the 24 V common on site.</p>
+<h2 id="s5">So — never wire straight to the pins</h2>
+<p>Do <strong>not</strong> connect field cables straight to Raspberry Pi pins. How to take the signal instead — episode 24.</p>
+<h2 id="s6">Field case</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Device</td>
+<td>Raspberry Pi 4 — GPIO 12, 16, 20, 21 as inputs</td>
+</tr>
+<tr>
+<td>Check</td>
+<td><code>raspi-gpio get 12,16,20,21</code> → all four INPUT, pull=DOWN, level=0</td>
+</tr>
+<tr>
+<td>How it's used on site</td>
+<td>Pull-up — reads 0 when tied to ground</td>
+</tr>
+<tr>
+<td>Problem</td>
+<td>A small shock on the signal: misbehaves, or stops responding</td>
+</tr>
+<tr>
+<td>Conclusion</td>
+<td>Never connect field cables straight to the pins</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s7">Commands</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>raspi-gpio get</code></td>
+<td>Value, direction and pull state of every pin</td>
+</tr>
+<tr>
+<td><code>raspi-gpio get 21</code></td>
+<td>One pin only</td>
+</tr>
+<tr>
+<td><code>pinout</code></td>
+<td>Pin map (GPIO number ↔ physical pin, GND and 3V3 positions)</td>
+</tr>
+<tr>
+<td><code>pinctrl get 21</code></td>
+<td>Same check on a Raspberry Pi 5</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s8">Checklist before you start</h2>
+<ul>
+<li>[ ] Check the default state of the pins with <code>raspi-gpio get</code> (pull-down by default)</li>
+<li>[ ] Field inputs: pull-up, contact to GND, read "pressed = 0"</li>
+<li>[ ] Put it in config.txt so it survives a reboot</li>
+<li>[ ] Pins take 3.3 V only — never feed field voltages such as 24 V directly</li>
+<li>[ ] Never wire field cables straight to the pins (how to take them: episode 24)</li>
+</ul>
+<h2 id="s9">Next</h2>
+<p>"Can't I just plug in two wires?!" — episode 24.</p>
+<aside class="rel"><h2>Related</h2><div><a class="chip" href="/en/notes/rpi-vs-plc/"><span class='dot' style='background:#b0245a'></span>Why a Raspberry Pi instead of a PLC? — pros and cons from the field</a><a class="chip" href="/en/notes/rpi-log-full/"><span class='dot' style='background:#b0245a'></span>Raspberry Pi logs fill up in a year — why deleting never works 100%</a><a class="chip" href="/en/notes/rpi-storage/"><span class='dot' style='background:#b0245a'></span>Raspberry Pi storage is half gone after the OS — do this math before logging</a></div></aside>
+</article><section class="band"><div><h2>Stuck on site?</h2><p>RS-485/Modbus communication, sensor wiring, STM32 boards and firmware, monitoring with InfluxDB and Grafana — solved hands-on.</p></div>
+<div class="bandbtn"><a class="btn" href="/en/contact/">Contact</a><a class="btn line" href="https://kmong.com/gig/872054">About the book</a></div></section></main>
+<aside class="right"><section class="panel hud lg"><h3>Graph view</h3><div class="lgraph" data-focus="rpi-gpio-weak"></div></section><section class="panel yt"><h3><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="#ff0033"/><path d="M10 8.5v7l6-3.5z" fill="#fff"/></svg><span>Watch the Shorts</span></h3><ul><li><a href="https://www.youtube.com/shorts/rE6Oo-lVctc"><span class="th"><img src="/assets/img/shorts/ep21.jpg" alt="" loading="lazy" width="72" height="128"><i class="pl"></i></span><span class="tx"><span class="hd"><b>#21</b>Raspberry Pi logs</span><span class="ti">Raspberry Pi logs fill up in a year — why deleting never works 100%</span></span></a></li><li><a href="https://www.youtube.com/shorts/7C7F_otObj4"><span class="th"><img src="/assets/img/shorts/ep20.jpg" alt="" loading="lazy" width="72" height="128"><i class="pl"></i></span><span class="tx"><span class="hd"><b>#20</b>Raspberry Pi storage</span><span class="ti">Raspberry Pi storage is half gone after the OS — do this math before logging</span></span></a></li><li><a href="https://www.youtube.com/shorts/oXPuH6uBdK8"><span class="th"><img src="/assets/img/shorts/ep19.jpg" alt="" loading="lazy" width="72" height="128"><i class="pl"></i></span><span class="tx"><span class="hd"><b>#19</b>Raspberry Pi vs PLC</span><span class="ti">Why a Raspberry Pi instead of a PLC? — pros and cons from the field</span></span></a></li></ul><a class="more" href="https://www.youtube.com/@hyunjangman">See the channel →</a></section>
+
+<section class="panel book"><h3>Book</h3><p class="bt">Building an Industrial Board Solo, with AI</p><p class="sm">The full STM32H743 board design process (Korean edition, on Kmong)</p><a class="btn" href="https://kmong.com/gig/872054">About the book</a></section>
+<section class="panel"><h3>Need help on site?</h3><p class="sm">RS-485, Modbus, sensors and STM32 — hands-on troubleshooting.</p><a class="btn line" href="/en/contact/">Contact</a></section><section class="panel"><h3>Backlinks</h3><ul class="back"><li class="gh">—</li></ul></section></aside>
+</div>
+<footer class="foot"><span>Field Fix Notes · Naturewide</span><span><a href="/en/about/">About</a> · <a href="/en/privacy/">Privacy</a> · <a href="mailto:enjoychul@naver.com">enjoychul@naver.com</a></span></footer>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.8.5/dist/d3.min.js"></script>
+<script src="/assets/graph.js"></script>
+<script src="/assets/search.js"></script><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dab2484cdd004817b9ce510db1831dc3"}'></script>
+</body></html>
