@@ -5,6 +5,7 @@ slug: rpi-log-full
 cat: g
 episode: 21
 date: 2026-12-08
+video: https://www.youtube.com/shorts/rE6Oo-lVctc
 summary: 센서 값은 다들 1초마다 받고 싶어 한다. DB에도 시스템 로그에도 쌓여서 1년쯤 지나면 저장공간이 꽉 찬다. 지우는 프로그램과 시스템 설정을 다 써 봤지만 100%는 안 됐다. 오래 쌓을 거면 처음부터 다른 데 쌓는다.
 links: [rpi-storage, rpi-vs-plc, modbus-40001]
 ---

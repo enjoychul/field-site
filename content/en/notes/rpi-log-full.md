@@ -5,6 +5,7 @@ slug: rpi-log-full
 cat: g
 episode: 21
 date: 2026-12-08
+video: https://www.youtube.com/shorts/rE6Oo-lVctc
 summary: Everyone wants sensor values every second. They pile up in the database and in system logs, and after about a year the storage is full. I tried cleanup programs and system settings; none worked 100%. If data must be kept for long, store it somewhere else from the start.
 links: [rpi-storage, rpi-vs-plc, modbus-40001]
 ---
