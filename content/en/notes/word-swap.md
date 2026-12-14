@@ -60,6 +60,8 @@ On site there's no time to work the order out by hand. So I built a program that
 
 Only one of the four gives 100,000. When a value is absurdly large, don't start calculating — lay out all four orders and pick the sensible one.
 
+▶ Episode 22: https://www.youtube.com/shorts/EJhvQdlL2ts
+
 ## Work it out instantly
 
 Put both register values into the [32-bit and float converter](/tools/modbus-float/) — it decodes all four orders side by side so you can spot the right one.
