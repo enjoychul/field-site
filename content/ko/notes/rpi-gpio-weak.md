@@ -5,6 +5,7 @@ slug: rpi-gpio-weak
 cat: g
 episode: 23
 date: 2026-12-12
+video: https://www.youtube.com/shorts/eYypPijMqQg
 summary: 라즈베리파이 핀 상태를 찍어 보면 기본이 풀다운이다. 현장에선 풀업으로 쓰는 게 낫지만 그걸로 끝이 아니다. 신호가 조금만 쇼크를 먹어도 오동작하거나 아예 안 먹힌다. 그래서 현장 선을 핀에 그대로 물리면 안 된다.
 links: [rpi-vs-plc, rpi-log-full, rpi-storage]
 ---

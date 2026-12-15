@@ -6,6 +6,7 @@ slug: rpi-gpio-weak
 cat: g
 episode: 23
 date: 2026-12-12
+video: https://www.youtube.com/shorts/eYypPijMqQg
 summary: Check a Raspberry Pi pin and it is pulled down by default. On site a pull-up is usually better, but that isn't the end of it. A small shock on the signal and the input either misbehaves or stops responding. So never wire field cables straight to the pins.
 links: [rpi-vs-plc, rpi-log-full, rpi-storage]
 ---
